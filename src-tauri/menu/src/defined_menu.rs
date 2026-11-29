@@ -1,5 +1,5 @@
 use super::menu_id::MenuId;
-use super::spec::PredefinedKind;
+use super::spec;
 use std::collections::HashMap;
 use tauri::menu::{Menu, MenuBuilder, MenuItem, MenuItemBuilder, SubmenuBuilder};
 use tauri::{AppHandle, Manager, Wry};
@@ -11,7 +11,7 @@ pub struct DefinedMenu {
 
 impl DefinedMenu {
     pub fn from_json(app: &AppHandle, json: &str) -> tauri::Result<Self> {
-        let def: crate::spec::Menu = serde_json::from_str(json).expect("Failed to parse menu JSON");
+        let def: spec::Menu = serde_json::from_str(json).expect("Failed to parse menu JSON");
         let mut items = HashMap::new();
         let mut builder = MenuBuilder::new(app);
 
@@ -24,12 +24,12 @@ impl DefinedMenu {
             let mut sub = SubmenuBuilder::new(app, &section.title);
             for entry in section.entries {
                 sub = match entry {
-                    crate::spec::Entry::Separator => sub.separator(),
-                    crate::spec::Entry::Predefined {
-                        kind: PredefinedKind::Close,
+                    spec::Entry::Separator => sub.separator(),
+                    spec::Entry::Predefined {
+                        kind: spec::PredefinedKind::Close,
                     } => sub.close_window(),
-                    crate::spec::Entry::Predefined {
-                        kind: PredefinedKind::Quit,
+                    spec::Entry::Predefined {
+                        kind: spec::PredefinedKind::Quit,
                     } => {
                         if cfg!(target_os = "macos") {
                             sub
@@ -37,7 +37,7 @@ impl DefinedMenu {
                             sub.quit()
                         }
                     }
-                    crate::spec::Entry::Item {
+                    spec::Entry::Item {
                         id,
                         label,
                         shortcut,

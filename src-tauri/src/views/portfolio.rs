@@ -1,6 +1,6 @@
 use super::{focus_window, launcher};
-use crate::portfolio::Portfolio;
 use crate::error::WishlezError;
+use crate::portfolio::Portfolio;
 use crate::state::{OpenPortfolios, WindowMenus};
 use std::sync::Arc;
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};

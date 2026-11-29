@@ -1,4 +1,4 @@
-use crate::menu_id::MenuId;
+use super::menu_id::MenuId;
 use serde::Deserialize;
 
 #[derive(Deserialize)]

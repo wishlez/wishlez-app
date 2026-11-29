@@ -1,9 +1,10 @@
 use super::WishlezError;
+use super::account_models;
 use super::sql::*;
 use super::traits::WithNewId;
 use rusqlite::named_params;
 
-pub use super::account_models::{Account, CreateOrUpdateAccountRequest};
+pub use account_models::{Account, CreateOrUpdateAccountRequest};
 
 pub fn create_account(
     tx: &rusqlite::Transaction,

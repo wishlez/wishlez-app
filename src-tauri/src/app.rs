@@ -34,8 +34,7 @@ pub fn handle_runtime_events(app: &tauri::AppHandle, event: tauri::RunEvent) {
 
     #[cfg(target_os = "macos")]
     if let tauri::RunEvent::Opened { urls } = &event {
-        urls
-            .iter()
+        urls.iter()
             .filter_map(|url| url.to_file_path().ok())
             .collect::<Vec<_>>()
             .into_iter()

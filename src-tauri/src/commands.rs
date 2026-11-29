@@ -25,7 +25,7 @@ macro_rules! extend_core_commands {
     };
 }
 
-pub(super) use extend_core_commands;
+pub(crate) use extend_core_commands;
 
 core_command!(account::read_accounts() -> Vec<Account>);
 core_command!(account::read_account(id: String) -> Account);

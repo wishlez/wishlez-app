@@ -1,7 +1,7 @@
+use crate::views::launcher;
 use std::sync::Mutex;
 use tauri::{AppHandle, Emitter, Manager, menu::MenuEvent};
 use wishlez_menu::MenuId;
-use crate::views::launcher;
 
 #[derive(Default)]
 pub struct ActiveWindow(Mutex<Option<String>>);

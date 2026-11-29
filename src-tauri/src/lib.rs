@@ -31,8 +31,8 @@ pub fn run() {
         // frontend handlers
         //
         .invoke_handler(tauri::generate_handler![
-            menu::set_menu_enabled,
-            menu::reset_menu,
+            menu::set_portfolio_menu_enabled,
+            menu::reset_portfolio_menu,
             views::portfolio::create_portfolio,
             views::portfolio::access_portfolio,
             data::account::create_account,

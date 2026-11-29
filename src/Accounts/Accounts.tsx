@@ -1,3 +1,4 @@
+import {DataTable, DataTableFeatures} from '@/components/DataTable.tsx';
 import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';
 import type {Account} from '@/components/types/Account.ts';
@@ -5,15 +6,25 @@ import {Button} from '@/components/ui/button.tsx';
 import {Tabs, TabsList, TabsTrigger} from '@/components/ui/tabs.tsx';
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
+import {usePortfolioNavToggle} from '@/components/usePortfolioNavToggle.ts';
 import {IconPlus} from '@tabler/icons-react';
+import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
 import {FC, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
+
+const columnHelper = createColumnHelper<DataTableFeatures, Account>();
+
+const accountColumns = columnHelper.columns([
+    columnHelper.accessor('name', {header: 'Name'}),
+    columnHelper.accessor('accountType', {header: 'Type'})
+]);
 
 export const Accounts: FC = () => {
     const {t} = useTranslation();
     const [accounts, setAccounts] = useState<Account[]>([]);
     const [activeTab, setActiveTab] = useState<'user' | 'builtin' | 'all'>('user');
+    const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
     const createAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_create);
 
@@ -25,6 +36,11 @@ export const Accounts: FC = () => {
     const filteredAccounts = activeTab === 'all' ?
         accounts :
         accounts.filter(account => account.isBuiltIn === showBuiltin);
+
+    const selected = filteredAccounts.find(account => rowSelection[account.id]);
+
+    usePortfolioNavToggle(PortfolioMenuEvent.account_edit, selected != null && !selected.isBuiltIn);
+    usePortfolioNavToggle(PortfolioMenuEvent.account_delete, selected != null && !selected.isBuiltIn);
 
     return (
         <Tabs defaultValue={activeTab} onValueChange={(value) => setActiveTab(value)}>
@@ -44,14 +60,12 @@ export const Accounts: FC = () => {
                     </Button>
                 }
             >
-                <ul className="flex flex-col gap-1">
-                    {filteredAccounts.map(account => (
-                        <li key={account.id} className="flex justify-between">
-                            <span>{account.name}</span>
-                            <span className="text-sm text-muted-foreground">{account.accountType}</span>
-                        </li>
-                    ))}
-                </ul>
+                <DataTable
+                    columns={accountColumns}
+                    data={filteredAccounts}
+                    getRowId={account => account.id}
+                    rowSelection={rowSelection}
+                    onRowSelectionChange={setRowSelection}/>
             </Layout>
         </Tabs>
     );

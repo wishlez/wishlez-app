@@ -1,5 +1,6 @@
 import {Toaster} from '@/components/ui/toast.tsx';
 import {Portfolio} from '@/src/Views/Portfolio.tsx';
+import {invoke} from '@tauri-apps/api/core';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import {HashRouter} from 'react-router';
@@ -15,6 +16,8 @@ if (import.meta.env.PROD) {
         event.preventDefault();
     }, {capture: true});
 }
+
+await invoke('reset_portfolio_menu').catch(console.error);
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>

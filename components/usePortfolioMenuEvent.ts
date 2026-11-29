@@ -7,6 +7,8 @@ export const MenuEventPrefix = 'menu:';
 export const PortfolioMenuEvent: {
     [key in MenuId]: key
 } = {
+    account_delete: 'account_delete',
+    account_edit: 'account_edit',
     file_create: 'file_create',
     file_open: 'file_open',
     file_open_launcher: 'file_open_launcher',

@@ -34,7 +34,7 @@ pub fn handle_event(app: &AppHandle, event: MenuEvent) {
 }
 
 #[tauri::command]
-pub fn set_menu_enabled(
+pub fn set_portfolio_menu_enabled(
     window: tauri::WebviewWindow,
     menus: tauri::State<crate::state::WindowMenus>,
     id: MenuId,
@@ -47,7 +47,7 @@ pub fn set_menu_enabled(
 }
 
 #[tauri::command]
-pub fn reset_menu(
+pub fn reset_portfolio_menu(
     window: tauri::WebviewWindow,
     menus: tauri::State<crate::state::WindowMenus>,
 ) -> tauri::Result<()> {

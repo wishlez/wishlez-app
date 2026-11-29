@@ -1,31 +1,25 @@
+use crate::state;
 use crate::views::{launcher, portfolio};
-use crate::{state, views};
 use tauri::Manager;
 
-fn get_portfolio_path(args: impl IntoIterator<Item = String>) -> Option<String> {
-    args.into_iter().skip(1).find(|arg| {
-        std::path::Path::new(arg)
-            .extension()
-            .is_some_and(|ext| ext.eq_ignore_ascii_case("wfolio"))
-    })
+fn is_portfolio_file(path: &str) -> bool {
+    std::path::Path::new(path)
+        .extension()
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("wfolio"))
 }
 
 pub fn handle_singleton(app: &tauri::AppHandle, args: Vec<String>, cwd: String) {
-    let app = app.clone();
+    match args.into_iter().find(|arg| is_portfolio_file(arg)) {
+        Some(path) => {
+            let path = std::path::Path::new(&cwd)
+                .join(path)
+                .to_string_lossy()
+                .into_owned();
 
-    tauri::async_runtime::spawn(async move {
-        let _ = match get_portfolio_path(args) {
-            Some(path) => {
-                let path = std::path::Path::new(&cwd)
-                    .join(path)
-                    .to_string_lossy()
-                    .into_owned();
-
-                portfolio::open(&app, path)
-            }
-            None => launcher::open_launcher(&app),
-        };
-    });
+            portfolio::open(app, path);
+        }
+        None => launcher::open(app),
+    };
 }
 
 pub fn handle_runtime_events(app: &tauri::AppHandle, event: tauri::RunEvent) {
@@ -35,10 +29,21 @@ pub fn handle_runtime_events(app: &tauri::AppHandle, event: tauri::RunEvent) {
         ..
     } = &event
     {
-        let app = app.clone();
-        tauri::async_runtime::spawn(async move {
-            let _ = launcher::open_launcher(&app);
-        });
+        launcher::open(app);
+    }
+
+    #[cfg(target_os = "macos")]
+    if let tauri::RunEvent::Opened { urls } = &event {
+        urls
+            .iter()
+            .filter_map(|url| url.to_file_path().ok())
+            .collect::<Vec<_>>()
+            .into_iter()
+            .for_each(|path| {
+                if is_portfolio_file(path.to_string_lossy().as_ref()) {
+                    portfolio::open(app, path.to_string_lossy().to_string());
+                }
+            });
     }
 
     if let tauri::RunEvent::ExitRequested {
@@ -47,18 +52,18 @@ pub fn handle_runtime_events(app: &tauri::AppHandle, event: tauri::RunEvent) {
         && app.state::<state::ReopenLauncher>().take_request()
     {
         api.prevent_exit();
-        let app = app.clone();
-        tauri::async_runtime::spawn(async move {
-            let _ = launcher::open_launcher(&app);
-        });
+        launcher::open(app);
     }
 }
 
 pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
-    match get_portfolio_path(std::env::args()) {
-        Some(path) => views::portfolio::open(app.handle(), path)?,
-        None => launcher::open_launcher(app.handle())?,
-    }
+    let args = std::env::args().skip(1);
+    let app = app.handle();
+
+    match args.into_iter().find(|arg| is_portfolio_file(arg)) {
+        Some(path) => portfolio::open_sync(&app, path),
+        None => launcher::open_sync(&app),
+    };
 
     Ok(())
 }

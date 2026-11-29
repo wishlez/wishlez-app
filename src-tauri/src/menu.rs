@@ -1,6 +1,7 @@
 use std::sync::Mutex;
 use tauri::{AppHandle, Emitter, Manager, menu::MenuEvent};
 use wishlez_menu::MenuId;
+use crate::views::launcher;
 
 #[derive(Default)]
 pub struct ActiveWindow(Mutex<Option<String>>);
@@ -16,10 +17,7 @@ impl ActiveWindow {
 
 pub fn handle_event(app: &AppHandle, event: MenuEvent) {
     if event.id().as_ref() == MenuId::FileOpenLauncher.as_str() {
-        let app = app.clone();
-        tauri::async_runtime::spawn(async move {
-            let _ = crate::views::launcher::open_launcher(&app);
-        });
+        launcher::open(app);
         return;
     }
 

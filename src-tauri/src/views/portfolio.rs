@@ -55,7 +55,7 @@ fn open_portfolio(app: &AppHandle, path: String, portfolio: Portfolio) -> tauri:
     Ok(())
 }
 
-pub fn open(app: &AppHandle, path: String) -> tauri::Result<()> {
+fn open_portfolio_window(app: &AppHandle, path: String) -> tauri::Result<()> {
     if focus_window_if_already_open(app, &path)? {
         return Ok(());
     }
@@ -64,9 +64,23 @@ pub fn open(app: &AppHandle, path: String) -> tauri::Result<()> {
         Ok(portfolio) => open_portfolio(app, path, portfolio),
         Err(error) => {
             eprintln!("Failed to open portfolio at {path}: {error}");
-            launcher::open_launcher(app)
+            launcher::open_sync(&app);
+            Ok(())
         }
     }
+}
+
+pub fn open_sync(app: &AppHandle, path: String) {
+    if let Err(error) = open_portfolio_window(&app, path.clone()) {
+        eprintln!("Failed to open portfolio {path}: {error}");
+    }
+}
+
+pub fn open(app: &AppHandle, path: String) {
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        open_sync(&app, path);
+    });
 }
 
 #[tauri::command]

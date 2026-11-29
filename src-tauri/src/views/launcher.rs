@@ -6,7 +6,7 @@ use wishlez_menu::LauncherMenu;
 
 pub(super) const LAUNCHER: &str = "launcher";
 
-pub fn open_launcher(app: &AppHandle) -> tauri::Result<()> {
+fn open_launcher(app: &AppHandle) -> tauri::Result<()> {
     if let Some(window) = app.get_webview_window(LAUNCHER) {
         return focus_window(&window);
     }
@@ -23,4 +23,17 @@ pub fn open_launcher(app: &AppHandle) -> tauri::Result<()> {
     app.state::<WindowMenus>().set_launcher(menu);
 
     Ok(())
+}
+
+pub fn open_sync(app: &AppHandle) {
+    if let Err(error) = open_launcher(&app) {
+        eprintln!("Failed to open launcher: {error}");
+    }
+}
+
+pub fn open(app: &AppHandle) {
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        open_sync(&app);
+    });
 }

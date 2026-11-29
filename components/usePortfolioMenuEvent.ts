@@ -7,13 +7,17 @@ export const MenuEventPrefix = 'menu:';
 export const PortfolioMenuEvent: {
     [key in MenuId]: key
 } = {
-    account_delete: 'account_delete',
-    account_edit: 'account_edit',
     file_create: 'file_create',
     file_open: 'file_open',
     file_open_launcher: 'file_open_launcher',
     account_list: 'account_list',
-    account_create: 'account_create'
+    account_create: 'account_create',
+    account_edit: 'account_edit',
+    account_delete: 'account_delete',
+    tag_list: 'tag_list',
+    tag_create: 'tag_create',
+    tag_edit: 'tag_edit',
+    tag_delete: 'tag_delete'
 };
 
 export const usePortfolioMenuEvent = <T>(id: MenuId, handler: TauriEventHandler<T>): void => {

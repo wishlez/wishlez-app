@@ -10,6 +10,11 @@ pub enum MenuId {
     AccountCreate,
     AccountEdit,
     AccountDelete,
+    //
+    TagList,
+    TagCreate,
+    TagEdit,
+    TagDelete,
 }
 
 impl MenuId {

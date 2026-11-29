@@ -13,7 +13,7 @@ export const usePortfolioNavHandler = (id: MenuId, {
 } = {}) => {
     const navigate = useNavigate();
 
-    const paramString = params.map(param => `/${param}`).join('');
+    const paramString = params.map(param => `/${encodeURIComponent(param)}`).join('');
     const queryString = query ? '?' + new URLSearchParams(query).toString() : '';
     const path = `/${id}${paramString}${queryString}`;
 

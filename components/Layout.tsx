@@ -23,17 +23,17 @@ export const Layout: FC<LayoutProps> = (props) => {
         <>
             <header
                 className={cn(
-                    'grid grid-cols-3 items-center',
+                    'grid grid-cols-[1fr_auto] items-center gap-y-8',
                     'mbe-4'
                 )}
             >
-                <div className={'flex justify-self-start'}>
+                <div className={'flex justify-self-start col-span-2'}>
                     <Button
                         aria-label={t('portfolio.go_to_dashboard')}
                         onClick={() => navigate(backPath)}
                         size={'icon-lg'}
                         className={cn(
-                            'me-2',
+                            'me-4',
                             {'hidden': props.hideBackButton}
                         )}
                         variant={'outline'}
@@ -42,8 +42,12 @@ export const Layout: FC<LayoutProps> = (props) => {
                     </Button>
                     <h1>{props.title}</h1>
                 </div>
-                <div className={'justify-self-center-safe'}>{props.views}</div>
-                <div className={'justify-self-end-safe'}>{props.actions}</div>
+                {(props.views || props.actions) && (
+                    <>
+                        <div>{props.views}</div>
+                        <div>{props.actions}</div>
+                    </>
+                )}
             </header>
             <article>
                 {props.children}

@@ -13,24 +13,24 @@ import {IconPlus} from '@tabler/icons-react';
 import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
 import {ask} from '@tauri-apps/plugin-dialog';
-import {FC, useCallback, useEffect, useState} from 'react';
+import {FC, useCallback, useEffect, useMemo, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 
 const columnHelper = createColumnHelper<DataTableFeatures, Account>();
-
-const accountColumns = columnHelper.columns([
-    columnHelper.accessor('name', {
-        header: 'Name',
-        cell: info => <AccountName account={info.row.original}/>
-    }),
-    columnHelper.accessor('accountType', {header: 'Type'})
-]);
 
 export const Accounts: FC = () => {
     const {t} = useTranslation();
     const [accounts, setAccounts] = useState<Account[]>([]);
     const [activeTab, setActiveTab] = useState<'user' | 'builtin' | 'all'>('user');
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+
+    const columns = useMemo(() => columnHelper.columns([
+        columnHelper.accessor('name', {
+            header: t('accounts.columns.name'),
+            cell: info => <AccountName account={info.row.original}/>
+        }),
+        columnHelper.accessor('accountType', {header: t('accounts.columns.type')})
+    ]), [t]);
 
     const showBuiltin = activeTab === 'builtin';
     const filteredAccounts = activeTab === 'all' ?
@@ -94,7 +94,7 @@ export const Accounts: FC = () => {
                 }
             >
                 <DataTable
-                    columns={accountColumns}
+                    columns={columns}
                     data={filteredAccounts}
                     getRowId={account => account.id}
                     rowSelection={rowSelection}

@@ -12,7 +12,8 @@
     "code_0004": "The selected portfolio file is corrupted or invalid",
     "code_0005": "Failed to open the selected portfolio file",
     "code_0006": "Unable to access portfolio within the current window context",
-    "code_0010": "Account name is required and must be from 1 to 100 characters"
+    "code_0010": "Account name is required and must be from 1 to 100 characters",
+    "code_0011": "Tag name is required and must be from 1 to 100 characters"
   },
   "accounts": {
     "list_title": "Accounts",
@@ -30,11 +31,32 @@
       "account_type_expense": "Expense",
       "account_type_equity": "Equity"
     },
+    "columns": {
+      "name": "Name",
+      "type": "Type"
+    },
     "delete_account": "Delete Account...",
     "delete_title": "Delete Account",
     "delete_confirmation": "Delete the account \"{{accountName}}\" and all its transactions? This action cannot be undone.",
     "edit_account": "Edit Account...",
     "edit_title": "Edit \"{{accountName}}\""
+  },
+  "tags": {
+    "list_title": "Tags",
+    "create_tag": "Create Tag",
+    "update_tag": "Rename Tag",
+    "form": {
+      "name": "Tag Name"
+    },
+    "columns": {
+      "name": "Name",
+      "transactions": "Transactions"
+    },
+    "delete_tag": "Delete Tag...",
+    "delete_title": "Delete Tag",
+    "delete_confirmation": "Delete the tag \"{{tagName}}\"? It will be removed from {{count}} transaction(s), which are kept. This action cannot be undone.",
+    "edit_tag": "Rename Tag...",
+    "edit_title": "Rename \"{{tagName}}\""
   },
   "launcher": {
     "create": "Create",

@@ -1,4 +1,5 @@
 use wishlez_core::account::{Account, CreateOrUpdateAccountRequest};
+use wishlez_core::tag::{CreateOrUpdateTagRequest, Tag};
 
 macro_rules! core_command {
     ($module:ident :: $name:ident ( $($arg:ident : $ty:ty),* ) -> $ret:ty) => {
@@ -20,6 +21,11 @@ macro_rules! extend_core_commands {
             $crate::commands::create_account,
             $crate::commands::update_account,
             $crate::commands::delete_account,
+            $crate::commands::read_tags,
+            $crate::commands::read_tag,
+            $crate::commands::create_tag,
+            $crate::commands::update_tag,
+            $crate::commands::delete_tag,
             $($extra),*
         ]
     };
@@ -32,3 +38,9 @@ core_command!(account::read_account(id: String) -> Account);
 core_command!(account::create_account(request: CreateOrUpdateAccountRequest) -> ());
 core_command!(account::update_account(request: CreateOrUpdateAccountRequest) -> ());
 core_command!(account::delete_account(id: String) -> ());
+
+core_command!(tag::read_tags() -> Vec<Tag>);
+core_command!(tag::read_tag(name: String) -> Tag);
+core_command!(tag::create_tag(request: CreateOrUpdateTagRequest) -> ());
+core_command!(tag::update_tag(name: String, request: CreateOrUpdateTagRequest) -> ());
+core_command!(tag::delete_tag(name: String) -> ());

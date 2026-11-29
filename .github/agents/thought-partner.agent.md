@@ -103,9 +103,9 @@ supplement. List concrete problems first, with file and line, their impact, and 
 silently fix. If none, say so and note remaining uncertainty.
 
 Also check conventions in changed Rust files, reported as minor findings after real problems:
-- Imports: `super::` for siblings inside a sub-crate (`core/`, `menu/`) and inside an app folder module (`state/`,
-  `views/`); `crate::` everywhere else, including flat app-level files; never `super::` at the flat app level. Flag
-  mixed forms in one file.
+- Imports: sub-crates (`core/`, `menu/`) use only `super::` (never `crate::`); app folder modules (`state/`,
+  `views/`) use `super::` for siblings inside the folder and `crate::` for references outside it; flat app-level files
+  (`src-tauri/src/*.rs`) use only `crate::` (never `super::`). Flag violations and mixed forms in one file.
 - Visibility (`pub`, `pub(crate)`, `pub(super)`) that doesn't match how the item is used.
 - Migration rule: flag added custom error handling, codes, or validation the old code didn't have.
 

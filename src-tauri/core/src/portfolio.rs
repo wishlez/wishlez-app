@@ -1,8 +1,8 @@
 use super::WishlezError;
 use super::sql::*;
-use crate::account::create_account;
-use crate::account_models::{BuiltinAccountId, CreateOrUpdateAccountRequest};
-use crate::account_type_models::AccountType;
+use super::account::create_account;
+use super::account_models::{BuiltinAccountId, CreateOrUpdateAccountRequest};
+use super::account_type_models::AccountType;
 
 pub const SCHEMA_VERSION: i32 = 1;
 

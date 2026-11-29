@@ -63,6 +63,36 @@
           "enabled": false
         }
       ]
+    },
+    {
+      "title": "Tags",
+      "entries": [
+        {
+          "type": "item",
+          "id": "tag_list",
+          "label": "View Tags"
+        },
+        {
+          "type": "item",
+          "id": "tag_create",
+          "label": "Create Tag..."
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "item",
+          "id": "tag_edit",
+          "label": "Rename Tag...",
+          "enabled": false
+        },
+        {
+          "type": "item",
+          "id": "tag_delete",
+          "label": "Delete Tag...",
+          "enabled": false
+        }
+      ]
     }
   ]
 }

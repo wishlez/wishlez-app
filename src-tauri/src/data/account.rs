@@ -44,3 +44,17 @@ pub fn create_account(
         Ok(())
     })
 }
+
+#[tauri::command]
+pub fn delete_account(portfolio: CurrentPortfolio, id: String) -> Result<(), WishlezError> {
+    portfolio.with_tx(|tx| {
+        let deleted = tx.execute(DELETE_ACCOUNT, named_params!(":id": &id))?;
+        if deleted == 0 {
+            return Err(WishlezError::GeneralError {
+                code: "0007".to_string(),
+                message: "Account not found or is built-in".to_string(),
+            });
+        }
+        Ok(())
+    })
+}

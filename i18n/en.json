@@ -1,7 +1,8 @@
 {
   "common": {
     "reset": "Reset",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "delete": "Delete"
   },
   "errors": {
     "code": "An unknown error occurred",
@@ -10,7 +11,8 @@
     "code_0003": "Failed to create a new portfolio",
     "code_0004": "The selected portfolio file is corrupted or invalid",
     "code_0005": "Failed to open the selected portfolio file",
-    "code_0006": "Unable to access portfolio within the current window context"
+    "code_0006": "Unable to access portfolio within the current window context",
+    "code_0007": "Account not found or is built-in for deletion"
   },
   "accounts": {
     "list_title": "Accounts",
@@ -27,7 +29,12 @@
       "account_type_income": "Income",
       "account_type_expense": "Expense",
       "account_type_equity": "Equity"
-    }
+    },
+    "delete_account": "Delete Account...",
+    "delete_title": "Delete Account",
+    "delete_confirmation": "Delete the account \"{{accountName}}\" and all its transactions? This action cannot be undone.",
+    "edit_account": "Edit Account...",
+    "edit_title": "Edit \"{{accountName}}\""
   },
   "launcher": {
     "create": "Create",

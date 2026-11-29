@@ -1,22 +1,28 @@
+import {AccountName} from '@/components/AccountName.tsx';
 import {DataTable, DataTableFeatures} from '@/components/DataTable.tsx';
 import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';
 import type {Account} from '@/components/types/Account.ts';
 import {Button} from '@/components/ui/button.tsx';
+import {ContextMenuItem} from '@/components/ui/context-menu.tsx';
 import {Tabs, TabsList, TabsTrigger} from '@/components/ui/tabs.tsx';
-import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
+import {PortfolioMenuEvent, usePortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
 import {usePortfolioNavToggle} from '@/components/usePortfolioNavToggle.ts';
 import {IconPlus} from '@tabler/icons-react';
 import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
-import {FC, useEffect, useState} from 'react';
+import {ask} from '@tauri-apps/plugin-dialog';
+import {FC, useCallback, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 
 const columnHelper = createColumnHelper<DataTableFeatures, Account>();
 
 const accountColumns = columnHelper.columns([
-    columnHelper.accessor('name', {header: 'Name'}),
+    columnHelper.accessor('name', {
+        header: 'Name',
+        cell: info => <AccountName account={info.row.original}/>
+    }),
     columnHelper.accessor('accountType', {header: 'Type'})
 ]);
 
@@ -26,12 +32,6 @@ export const Accounts: FC = () => {
     const [activeTab, setActiveTab] = useState<'user' | 'builtin' | 'all'>('user');
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
-    const createAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_create);
-
-    useEffect(() => {
-        invoke<Account[]>('read_accounts').then(setAccounts).catch(showError);
-    }, []);
-
     const showBuiltin = activeTab === 'builtin';
     const filteredAccounts = activeTab === 'all' ?
         accounts :
@@ -39,6 +39,33 @@ export const Accounts: FC = () => {
 
     const selected = filteredAccounts.find(account => rowSelection[account.id]);
 
+    const createAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_create);
+
+    const loadAccounts = useCallback(() => {
+        invoke<Account[]>('read_accounts').then(setAccounts).catch(showError);
+    }, []);
+
+    const deleteAccount = useCallback(async () => {
+        if (selected == null || selected.isBuiltIn) return;
+
+        if (await ask(t('accounts.delete_confirmation', {accountName: selected.name}), {
+            title: t('accounts.delete_title'),
+            kind: 'error',
+            okLabel: t('common.delete'),
+            cancelLabel: t('common.cancel')
+        })) {
+            try {
+                await invoke('delete_account', {id: selected.id});
+                setRowSelection({});
+                loadAccounts();
+            } catch (error) {
+                showError(error);
+            }
+        }
+    }, [selected, t, loadAccounts]);
+
+    useEffect(loadAccounts, [loadAccounts]);
+    usePortfolioMenuEvent(PortfolioMenuEvent.account_delete, deleteAccount);
     usePortfolioNavToggle(PortfolioMenuEvent.account_edit, selected != null && !selected.isBuiltIn);
     usePortfolioNavToggle(PortfolioMenuEvent.account_delete, selected != null && !selected.isBuiltIn);
 
@@ -65,7 +92,14 @@ export const Accounts: FC = () => {
                     data={filteredAccounts}
                     getRowId={account => account.id}
                     rowSelection={rowSelection}
-                    onRowSelectionChange={setRowSelection}/>
+                    onRowSelectionChange={setRowSelection}
+                    rowMenu={(account) => (
+                        <>
+                            <ContextMenuItem disabled={account.isBuiltIn}>{t('accounts.edit_account')}</ContextMenuItem>
+                            <ContextMenuItem disabled={account.isBuiltIn} onClick={deleteAccount}>{t('accounts.delete_account')}</ContextMenuItem>
+                        </>
+                    )}
+                />
             </Layout>
         </Tabs>
     );

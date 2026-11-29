@@ -1,5 +1,7 @@
+import {ContextMenu, ContextMenuContent, ContextMenuTrigger} from '@/components/ui/context-menu.tsx';
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@/components/ui/table';
 import {ColumnDef, columnVisibilityFeature, type OnChangeFn, RowData, rowSelectionFeature, RowSelectionState, tableFeatures, useTable} from '@tanstack/react-table';
+import {ReactNode} from 'react';
 
 const dataTableFeatures = tableFeatures({
     columnVisibilityFeature,
@@ -14,6 +16,7 @@ type DataTableProps<TData extends RowData> = {
     getRowId: (row: TData) => string;
     rowSelection: RowSelectionState;
     onRowSelectionChange: OnChangeFn<RowSelectionState>;
+    rowMenu?: (row: TData) => ReactNode;
 }
 
 export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
@@ -47,20 +50,30 @@ export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) =
                 </TableHeader>
                 <TableBody>
                     {table.getRowModel().rows?.length ? (
-                        table.getRowModel().rows.map((row) => (
-                            <TableRow
-                                key={row.id}
-                                data-state={row.getIsSelected() && 'selected'}
-                                onClick={() => row.toggleSelected(true)}
-                                className="cursor-pointer"
-                            >
-                                {row.getVisibleCells().map((cell) => (
-                                    <TableCell key={cell.id}>
-                                        <table.FlexRender cell={cell}/>
-                                    </TableCell>
-                                ))}
-                            </TableRow>
-                        ))
+                        table.getRowModel().rows.map((row) => {
+                            const tableRow = (
+                                <TableRow
+                                    key={row.id}
+                                    data-state={row.getIsSelected() && 'selected'}
+                                    onClick={() => row.toggleSelected(true)}
+                                    onContextMenu={() => row.toggleSelected(true)}
+                                    className="cursor-pointer"
+                                >
+                                    {row.getVisibleCells().map((cell) => (
+                                        <TableCell key={cell.id}>
+                                            <table.FlexRender cell={cell}/>
+                                        </TableCell>
+                                    ))}
+                                </TableRow>
+                            );
+
+                            return props.rowMenu ? (
+                                <ContextMenu key={row.id}>
+                                    <ContextMenuTrigger render={tableRow}/>
+                                    <ContextMenuContent>{props.rowMenu(row.original)}</ContextMenuContent>
+                                </ContextMenu>
+                            ) : tableRow;
+                        })
                     ) : (
                         <TableRow>
                             <TableCell colSpan={props.columns.length} className="h-24 text-center">

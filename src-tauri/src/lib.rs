@@ -37,6 +37,7 @@ pub fn run() {
             views::portfolio::access_portfolio,
             data::account::create_account,
             data::account::read_accounts,
+            data::account::delete_account,
         ])
         //
         // application build

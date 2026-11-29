@@ -1,12 +1,15 @@
-#[derive(serde::Serialize, ts_rs::TS)]
+#[derive(serde::Serialize, serde::Deserialize, ts_rs::TS, Eq, PartialEq, Hash, Clone, Copy)]
 #[serde(rename_all = "snake_case")]
 #[ts(export)]
 pub enum MenuId {
     FileCreate,
     FileOpen,
     FileOpenLauncher,
+    //
     AccountList,
     AccountCreate,
+    AccountEdit,
+    AccountDelete,
 }
 
 impl MenuId {

@@ -1,15 +1,6 @@
-use tauri::{AppHandle, Emitter, Manager, menu::MenuEvent};
-
-mod build;
-pub mod launcher;
-mod menu_id;
-pub mod portfolio;
-mod spec;
-
-pub use build::build;
-
-use crate::menu::menu_id::MenuId;
 use std::sync::Mutex;
+use tauri::{AppHandle, Emitter, Manager, menu::MenuEvent};
+use wishlez_menu::MenuId;
 
 #[derive(Default)]
 pub struct ActiveWindow(Mutex<Option<String>>);
@@ -40,4 +31,28 @@ pub fn handle_event(app: &AppHandle, event: MenuEvent) {
     if let Err(error) = app.emit_to(label.as_str(), &name, ()) {
         eprintln!("Failed to emit {name}: {error}");
     }
+}
+
+#[tauri::command]
+pub fn set_menu_enabled(
+    window: tauri::WebviewWindow,
+    menus: tauri::State<crate::state::WindowMenus>,
+    id: MenuId,
+    enabled: bool,
+) -> tauri::Result<()> {
+    if let Some(menu) = menus.portfolio(window.label()) {
+        menu.set_enabled(id, enabled)?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
+pub fn reset_menu(
+    window: tauri::WebviewWindow,
+    menus: tauri::State<crate::state::WindowMenus>,
+) -> tauri::Result<()> {
+    if let Some(menu) = menus.portfolio(window.label()) {
+        menu.reset()?;
+    }
+    Ok(())
 }

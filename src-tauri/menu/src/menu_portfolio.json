@@ -1,0 +1,68 @@
+{
+  "sections": [
+    {
+      "title": "File",
+      "entries": [
+        {
+          "type": "item",
+          "id": "file_create",
+          "label": "New"
+        },
+        {
+          "type": "item",
+          "id": "file_open",
+          "label": "Open"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "item",
+          "id": "file_open_launcher",
+          "label": "Open Launcher"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "predefined",
+          "kind": "close"
+        },
+        {
+          "type": "predefined",
+          "kind": "quit"
+        }
+      ]
+    },
+    {
+      "title": "Accounts",
+      "entries": [
+        {
+          "type": "item",
+          "id": "account_list",
+          "label": "View Accounts"
+        },
+        {
+          "type": "item",
+          "id": "account_create",
+          "label": "Create Account..."
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "item",
+          "id": "account_edit",
+          "label": "Edit Account...",
+          "enabled": false
+        },
+        {
+          "type": "item",
+          "id": "account_delete",
+          "label": "Delete Account...",
+          "enabled": false
+        }
+      ]
+    }
+  ]
+}

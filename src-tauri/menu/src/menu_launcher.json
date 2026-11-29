@@ -1,0 +1,26 @@
+{
+  "sections": [
+    {
+      "title": "File",
+      "entries": [
+        {
+          "type": "item",
+          "id": "file_create",
+          "label": "New"
+        },
+        {
+          "type": "item",
+          "id": "file_open",
+          "label": "Open"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "predefined",
+          "kind": "quit"
+        }
+      ]
+    }
+  ]
+}

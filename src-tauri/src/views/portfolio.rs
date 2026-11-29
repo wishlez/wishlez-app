@@ -1,9 +1,10 @@
 use super::{focus_window, launcher};
 use crate::data::portfolio::Portfolio;
 use crate::error::WishlezError;
-use crate::menu;
-use crate::state::OpenPortfolios;
+use crate::state::{OpenPortfolios, WindowMenus};
+use std::sync::Arc;
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
+use wishlez_menu::PortfolioMenu;
 
 fn focus_window_if_already_open(app: &AppHandle, path: &str) -> tauri::Result<bool> {
     if let Some(window) = app
@@ -41,13 +42,9 @@ fn open_portfolio(app: &AppHandle, path: String, portfolio: Portfolio) -> tauri:
         }
     };
 
-    let menu = menu::build(app, &menu::portfolio::menu())?;
-
-    #[cfg(target_os = "macos")]
-    app.set_menu(menu)?;
-
-    #[cfg(not(target_os = "macos"))]
-    window.set_menu(menu)?;
+    let menu = Arc::new(PortfolioMenu::new(app)?);
+    menu.attach(&window)?;
+    app.state::<WindowMenus>().insert_portfolio(&label, menu);
 
     focus_window(&window)?;
 

@@ -15,6 +15,7 @@ pub fn run() {
         .manage(menu::ActiveWindow::default())
         .manage(state::OpenPortfolios::default())
         .manage(state::ReopenLauncher::default())
+        .manage(state::WindowMenus::default())
         //
         // plugins
         //
@@ -30,6 +31,8 @@ pub fn run() {
         // frontend handlers
         //
         .invoke_handler(tauri::generate_handler![
+            menu::set_menu_enabled,
+            menu::reset_menu,
             views::portfolio::create_portfolio,
             views::portfolio::access_portfolio,
             data::account::create_account,

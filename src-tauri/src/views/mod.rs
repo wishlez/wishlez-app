@@ -22,22 +22,25 @@ pub fn handle_event(window: &tauri::Window, event: &tauri::WindowEvent) {
             app.state::<menu::ActiveWindow>().set(window.label());
 
             #[cfg(target_os = "macos")]
-            {
-                let spec = if window.label() == launcher::LAUNCHER {
-                    menu::launcher::menu()
-                } else if window.label().starts_with("portfolio-") {
-                    menu::portfolio::menu()
+            if let Some(view) = app.get_webview_window(window.label()) {
+                let menus = app.state::<state::WindowMenus>();
+                let result = if window.label() == launcher::LAUNCHER {
+                    menus.launcher().map(|menu| menu.attach(&view))
                 } else {
-                    return;
+                    menus
+                        .portfolio(window.label())
+                        .map(|menu| menu.attach(&view))
                 };
 
-                if let Err(err) = menu::build(&app, &spec).and_then(|menu| app.set_menu(menu)) {
+                if let Some(Err(err)) = result {
                     eprintln!("Failed to set menu: {:?}", err);
                 }
             }
         }
         tauri::WindowEvent::Destroyed if window.label().starts_with("portfolio-") => {
             let app = window.app_handle();
+            app.state::<state::WindowMenus>()
+                .remove_portfolio(window.label());
 
             if app
                 .state::<state::OpenPortfolios>()

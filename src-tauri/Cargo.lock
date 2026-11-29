@@ -4883,6 +4883,17 @@ dependencies = [
  "thiserror 2.0.21",
  "ts-rs",
  "uuid",
+ "wishlez-menu",
+]
+
+[[package]]
+name = "wishlez-menu"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tauri",
+ "ts-rs",
 ]
 
 [[package]]

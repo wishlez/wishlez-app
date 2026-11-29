@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Export types" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
     <option name="buildProfileId" value="test" />
-    <option name="command" value="test export_bindings" />
+    <option name="command" value="test --workspace export_bindings" />
     <option name="workingDirectory" value="file://$PROJECT_DIR$/src-tauri" />
     <envs />
     <option name="emulateTerminal" value="true" />

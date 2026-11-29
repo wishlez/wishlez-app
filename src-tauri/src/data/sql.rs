@@ -7,4 +7,6 @@ pub const CREATE_TRANSACTIONS_TAGS: &str = include_str!("sql/create_transactions
 
 pub const INSERT_ACCOUNT: &str = include_str!("sql/insert_account.sql");
 pub const SELECT_ACCOUNTS: &str = include_str!("sql/select_accounts.sql");
+pub const SELECT_ACCOUNT: &str = include_str!("sql/select_account.sql");
+pub const UPDATE_ACCOUNT: &str = include_str!("sql/update_account.sql");
 pub const DELETE_ACCOUNT: &str = include_str!("sql/delete_account.sql");

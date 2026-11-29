@@ -64,9 +64,15 @@ export const Accounts: FC = () => {
         }
     }, [selected, t, loadAccounts]);
 
+    const editAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_edit, {
+        enabled: Boolean(selected),
+        params: selected ? [selected.id] : []
+    });
+
     useEffect(loadAccounts, [loadAccounts]);
     usePortfolioMenuEvent(PortfolioMenuEvent.account_delete, deleteAccount);
-    usePortfolioNavToggle(PortfolioMenuEvent.account_edit, selected != null && !selected.isBuiltIn);
+    usePortfolioMenuEvent(PortfolioMenuEvent.account_edit, editAccount);
+    usePortfolioNavToggle(PortfolioMenuEvent.account_edit, selected != null);
     usePortfolioNavToggle(PortfolioMenuEvent.account_delete, selected != null && !selected.isBuiltIn);
 
     return (
@@ -93,9 +99,10 @@ export const Accounts: FC = () => {
                     getRowId={account => account.id}
                     rowSelection={rowSelection}
                     onRowSelectionChange={setRowSelection}
+                    onRowDoubleClick={editAccount}
                     rowMenu={(account) => (
                         <>
-                            <ContextMenuItem disabled={account.isBuiltIn}>{t('accounts.edit_account')}</ContextMenuItem>
+                            <ContextMenuItem onClick={editAccount}>{t('accounts.edit_account')}</ContextMenuItem>
                             <ContextMenuItem disabled={account.isBuiltIn} onClick={deleteAccount}>{t('accounts.delete_account')}</ContextMenuItem>
                         </>
                     )}

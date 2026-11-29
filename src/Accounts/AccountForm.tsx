@@ -1,5 +1,5 @@
 import {accountTypes, accountTypeSchema} from '@/components/accountTypes.ts';
-import {showError} from '@/components/showError.ts';
+import {showError, toCode} from '@/components/showError.ts';
 import type {AccountType} from '@/components/types/AccountType.ts';
 import {Button} from '@/components/ui/button.tsx';
 import {Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet} from '@/components/ui/field.tsx';
@@ -23,6 +23,7 @@ type AccountFormProps = {
     onSubmit: (values: FormValues) => Promise<void>;
     defaultValues?: FormValues;
     submitButtonText: string;
+    isBuiltIn?: boolean;
 };
 
 export const AccountForm: FC<AccountFormProps> = (props) => {
@@ -52,7 +53,7 @@ export const AccountForm: FC<AccountFormProps> = (props) => {
                 <Field data-invalid={!!errors.name}>
                     <FieldLabel htmlFor="name">{t('accounts.form.name')}</FieldLabel>
                     <Input id="name" autoFocus {...register('name')}/>
-                    {errors.name && <FieldError>{t('accounts.form.name_error')}</FieldError>}
+                    {errors.name && <FieldError>{t('errors.code', toCode(10))}</FieldError>}
                 </Field>
 
                 <FieldSet>
@@ -63,8 +64,8 @@ export const AccountForm: FC<AccountFormProps> = (props) => {
                         render={({field}) => (
                             <RadioGroup value={field.value} onValueChange={field.onChange}>
                                 {accountTypes.map(label => (
-                                    <div key={label} className="flex items-center gap-2">
-                                        <RadioGroupItem value={label} id={`accountType-${label}`}/>
+                                    <div key={label} className="flex items-center gap-2 group" data-disabled={props.isBuiltIn}>
+                                        <RadioGroupItem id={`accountType-${label}`} disabled={props.isBuiltIn} value={label}/>
                                         <Label htmlFor={`accountType-${label}`}>{t('accounts.form.account_type', {context: label.toLowerCase() as Lowercase<AccountType>})}</Label>
                                     </div>
                                 ))}

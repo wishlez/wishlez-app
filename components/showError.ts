@@ -12,6 +12,8 @@ const isTauriError = (error: unknown): error is TauriError => {
     return typeof error === 'object' && error !== null && 'code' in error && 'message' in error;
 };
 
+export const toCode = (code: number) => ({context: code.toString().padStart(4, '0')});
+
 export const showError: ShowError = (error, code = 0) => {
     if (isTauriError(error)) {
         console.error(`Tauri Error [${error.code}]: ${error.message}`);
@@ -24,7 +26,7 @@ export const showError: ShowError = (error, code = 0) => {
         console.error('An error occurred', error);
 
         toast.add({
-            title: i18n.t('errors.code', {context: code.toString().padStart(4, '0')}),
+            title: i18n.t('errors.code', toCode(code)),
             type: 'error'
         });
     }

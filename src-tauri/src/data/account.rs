@@ -35,12 +35,52 @@ pub async fn read_accounts(portfolio: CurrentPortfolio) -> Result<Vec<Account>, 
 }
 
 #[tauri::command]
+pub async fn read_account(portfolio: CurrentPortfolio, id: String) -> Result<Account, WishlezError> {
+    portfolio.with_tx(|tx| {
+        let mut stmt = tx.prepare(SELECT_ACCOUNT)?;
+        let account = stmt
+            .query_map(named_params!(":id": &id), |row| Account::try_from(row))?
+            .next()
+            .ok_or(WishlezError::GeneralError {
+                code: "0009".to_string(),
+                message: "Account not found".to_string(),
+            })??;
+
+        Ok(account)
+    })
+}
+
+#[tauri::command]
 pub fn create_account(
     portfolio: CurrentPortfolio,
     request: CreateOrUpdateAccountRequest,
 ) -> Result<(), WishlezError> {
     portfolio.with_tx(|tx| {
         create_account_with_tx(&tx, request.with_new_id().0)?;
+        Ok(())
+    })
+}
+
+#[tauri::command]
+pub fn update_account(
+    portfolio: CurrentPortfolio,
+    request: CreateOrUpdateAccountRequest,
+) -> Result<(), WishlezError> {
+    portfolio.with_tx(|tx| {
+        let updated = tx.execute(
+            UPDATE_ACCOUNT,
+            named_params! {
+                ":id": &request.id,
+                ":name": &request.name,
+                ":account_type": &request.account_type
+            },
+        )?;
+        if updated == 0 {
+            return Err(WishlezError::GeneralError {
+                code: "0008".to_string(),
+                message: "Account not found".to_string(),
+            });
+        }
         Ok(())
     })
 }

@@ -16,6 +16,7 @@ type DataTableProps<TData extends RowData> = {
     getRowId: (row: TData) => string;
     rowSelection: RowSelectionState;
     onRowSelectionChange: OnChangeFn<RowSelectionState>;
+    onRowDoubleClick?: (row: TData) => void;
     rowMenu?: (row: TData) => ReactNode;
 }
 
@@ -57,6 +58,7 @@ export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) =
                                     data-state={row.getIsSelected() && 'selected'}
                                     onClick={() => row.toggleSelected(true)}
                                     onContextMenu={() => row.toggleSelected(true)}
+                                    onDoubleClick={() => props.onRowDoubleClick?.(row.original)}
                                     className="cursor-pointer"
                                 >
                                     {row.getVisibleCells().map((cell) => (

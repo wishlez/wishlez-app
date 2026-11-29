@@ -1,10 +1,13 @@
 use super::account_type_models::*;
-use crate::traits::WithNewId;
+use super::traits::WithNewId;
 use rusqlite::Row;
 
-#[derive(serde::Serialize, ts_rs::TS)]
-#[serde(rename_all = "camelCase")]
-#[ts(export)]
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize),
+    serde(rename_all = "camelCase")
+)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
 pub struct Account {
     pub id: String,
     pub name: String,
@@ -41,9 +44,13 @@ impl BuiltinAccountId {
     }
 }
 
-#[derive(Clone, serde::Serialize, serde::Deserialize, ts_rs::TS)]
-#[serde(rename_all = "camelCase")]
-#[ts(export)]
+#[derive(Clone)]
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(rename_all = "camelCase")
+)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
 pub struct CreateOrUpdateAccountRequest {
     pub id: Option<String>,
     pub name: String,

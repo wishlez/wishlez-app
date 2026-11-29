@@ -12,9 +12,6 @@
     "code_0004": "The selected portfolio file is corrupted or invalid",
     "code_0005": "Failed to open the selected portfolio file",
     "code_0006": "Unable to access portfolio within the current window context",
-    "code_0007": "Account not found or is built-in for deletion",
-    "code_0008": "Account not found for updating",
-    "code_0009": "Account not found",
     "code_0010": "Account name is required and must be from 1 to 100 characters"
   },
   "accounts": {

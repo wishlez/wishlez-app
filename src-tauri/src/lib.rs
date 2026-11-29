@@ -1,9 +1,9 @@
 mod app;
-mod data;
+mod commands;
 mod error;
 mod menu;
+mod portfolio;
 mod state;
-mod traits;
 mod views;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -30,17 +30,13 @@ pub fn run() {
         //
         // frontend handlers
         //
-        .invoke_handler(tauri::generate_handler![
+        .invoke_handler(commands::extend_core_commands!(
+            tauri::generate_handler;
             menu::set_portfolio_menu_enabled,
             menu::reset_portfolio_menu,
             views::portfolio::create_portfolio,
             views::portfolio::access_portfolio,
-            data::account::create_account,
-            data::account::read_accounts,
-            data::account::read_account,
-            data::account::update_account,
-            data::account::delete_account,
-        ])
+        ))
         //
         // application build
         //

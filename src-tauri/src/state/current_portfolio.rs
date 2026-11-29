@@ -1,5 +1,5 @@
 use super::OpenPortfolios;
-use crate::data::portfolio::Portfolio;
+use crate::portfolio::Portfolio;
 use crate::error::WishlezError;
 use std::sync::{Arc, Mutex};
 use tauri::ipc::{CommandArg, CommandItem, InvokeError};

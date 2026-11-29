@@ -10,25 +10,29 @@ name = "wishlez_desktop_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [workspace]
-members = [
-    "menu",
-]
+members = ["core", "menu"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
 wishlez-menu = { path = "menu" }
-tauri = { version = "2", features = [] }
+wishlez-core = { path = "core", features = ["serde", "ts"] }
+serde = { workspace = true }
+rusqlite = { workspace = true }
+uuid = { workspace = true }
+tauri = { workspace = true }
+tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
+thiserror = "2.0.21"
+
+[workspace.dependencies]
+tauri = { version = "2", features = [] }
+ts-rs = "12.0.1"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tauri-plugin-dialog = "2"
-rusqlite = { version = "0.43.0", features = ["bundled"] }
-thiserror = "2.0.21"
 uuid = { version = "1.29.2", features = ["v7"] }
-ts-rs = "12.0.1"
-
 
 [profile.release]
 codegen-units = 1

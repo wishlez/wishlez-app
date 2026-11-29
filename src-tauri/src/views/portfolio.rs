@@ -1,5 +1,5 @@
 use super::{focus_window, launcher};
-use crate::data::portfolio::Portfolio;
+use crate::portfolio::Portfolio;
 use crate::error::WishlezError;
 use crate::state::{OpenPortfolios, WindowMenus};
 use std::sync::Arc;

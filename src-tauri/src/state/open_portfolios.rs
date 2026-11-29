@@ -1,4 +1,4 @@
-use crate::data::portfolio::Portfolio;
+use crate::portfolio::Portfolio;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 

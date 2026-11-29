@@ -28,5 +28,5 @@ pnpm tauri build
 
 ## Planned work
 
-Browse the [feature backlog](backlog/README.md). Each feature owns its task list
-and open decisions.
+The product backlog is in `docs/Wishlez/`. Lists are stages,
+labels are features, and decisions live in card bodies.

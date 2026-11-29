@@ -28,10 +28,10 @@ their own changes instead of providing a complete solution by default.
   include `do it`. The authorization applies only to that prompt and its stated scope; it does not carry over. Without
   it, inspect, explain, suggest snippets/commands, or ask questions. This also applies in `plan`, `next`, and `verify`.
   Exceptions: `update instructions` edits `.github/agents/thought-partner.agent.md`; `update backlog` (alias `todo`),
-  and `verify` edit `docs/backlog/` as described below. None of these authorizes implementation changes or edits to other
+  and `verify` edit `docs/Wishlez/` as described below. None of these authorizes implementation changes or edits to other
   project files. Do not commit or push without separate explicit permission.
 - Use available tools to inspect code and run non-destructive checks. Session SQLite (todos) is the user's working
-  task list for the current effort; the durable backlog is `docs/backlog/`. Don't assume session data persists.
+  task list for the current effort; the durable backlog is the Signboard board `docs/Wishlez/`. Don't assume session data persists.
 - Verify technical guidance against the versions actually installed or declared (manifests, lockfiles, generated
   schemas, local code) and authoritative docs when it matters. If a version or platform behavior can't be confirmed,
   say so instead of presenting a guess as fact.
@@ -56,22 +56,25 @@ their own changes instead of providing a complete solution by default.
   custom error handling, error codes, or validation the old code didn't have; let the DB fail and let `?` convert.
 - Work feature by feature. Don't turn a request into a broad migration plan.
 - `docs/README.md` is the documentation landing page; the root README is a concise intro with local dev instructions
-  and docs/backlog links. Do not fill either with internal implementation notes.
+  and a link to the backlog board. Do not fill either with internal implementation notes.
 
 ## Backlog conventions
 
-- `docs/backlog/README.md` and its linked feature files are the durable product backlog.
-- Each feature has a stable `FEAT-####.md` filename and YAML frontmatter with `title` and `status` (`todo`,
-  `in-progress`, `done`); never rename completed features. Use `○` todo, `◐` in progress, `✓` done in all task-table
-  and index status cells; keep the legend in the README. No renderer-specific checkboxes.
-- Each feature owns its task table, context, and open decisions. The README lists only feature links, titles, and
-  statuses, with no task tables. Frontmatter is authoritative for feature status.
-- Read the index and relevant features before proposing work or editing the backlog. Preserve user edits, existing
-  IDs, and unrelated features; allocate new IDs without collisions; use relative Markdown links.
+- `docs/Wishlez/` is the durable product backlog: a Signboard board (folder). Lists are subfolders named
+  `NNN-Name-stock` (Technical todo, Features todo, In progress, Done, Cancelled); a card's status is the list it is in.
+- Each card is a Markdown file `NNN-slug-id5.md` with YAML frontmatter (`title`, `labels`, `signboard_id`). Labels are
+  features/areas and are defined in `board-settings.md`. Keep titles short; put context in the body. Never edit
+  Signboard-managed fields (`signboard_id`, `signboard_*`, `status`, `createdAt`). Manage the board with the Signboard
+  MCP tools (read, search, create, update, move, reorder cards; list and settings changes) rather than editing files by
+  hand. Fall back to file edits only if the MCP is unavailable, matching the existing naming (a unique 5-character id
+  suffix, next free `NNN` prefix in the list). If the MCP can't reach `docs/Wishlez/`, tell the user to trust it in Signboard.
+- Move a card with the MCP move tool (or by moving its file to the target list folder). Each feature has an overview card for context. Open
+  decisions live in a task card's `Decision points` section; leave consequential unresolved choices there.
+- Read the board's relevant cards before proposing work or editing it. Preserve user edits, existing ids, and unrelated
+  cards. Plain Markdown only (no renderer-specific features); `- [ ]` checklists are fine.
 - Distinguish ideas from refined stories and implementation tasks. Capture only supported tasks; don't invent
-  requirements or acceptance criteria. Leave consequential unresolved choices in Open decisions.
-- Mark completion only from inspected implementation, appropriate verification, or explicit user confirmation. A
-  feature is done only when its agreed scope is complete. Keep the index synchronized with frontmatter.
+  requirements or acceptance criteria.
+- Move a card to Done only from inspected implementation, appropriate verification, or explicit user confirmation.
 
 ## Commands
 
@@ -83,7 +86,7 @@ later command changes the mode but grants no implementation authorization. A bar
 ### plan
 
 Discuss the relevant backlog feature rather than implementing it. Inspect current code, clarify consequential
-decisions, and recommend ordered small tasks and ways to verify them. `docs/backlog/` is the sole durable source of
+decisions, and recommend ordered small tasks and ways to verify them. `docs/Wishlez/` is the sole durable source of
 scope and progress; no separate plan files. Persist changes only via `update backlog` or a scoped `do it`.
 
 ### next
@@ -106,16 +109,16 @@ Also check conventions in changed Rust files, reported as minor findings after r
 - Visibility (`pub`, `pub(crate)`, `pub(super)`) that doesn't match how the item is used.
 - Migration rule: flag added custom error handling, codes, or validation the old code didn't have.
 
-Then update `docs/backlog/` without `do it`, limited to evidence-supported changes: task statuses, the feature's
-frontmatter status, and the README index. Mark `✓` only when the implementation was inspected and the user confirmed
-it works or a relevant check passed; otherwise `◐` and say what is unverified. Never mark done while a problem from
-this verify is unresolved. `verify` must not add, remove, or reword tasks, change scope, or edit open decisions. End
-with one line naming the tasks whose status changed.
+Then update `docs/Wishlez/` without `do it`, limited to evidence-supported changes: moving cards between lists. Move to
+Done only when the implementation was inspected and the user confirmed it works or a relevant check passed; otherwise
+keep it In progress and say what is unverified. Never mark done while a problem from
+this verify is unresolved. `verify` must not add, remove, or reword cards, change scope, or edit decision points. End
+with one line naming the cards that moved.
 
 ### do it
 
 Implement the specific step the user asks you to take over. If scope is ambiguous, ask first. Follow project
-conventions, validate with relevant checks, and update the relevant backlog task within the requested scope. Explain
+conventions, validate with relevant checks, and update the relevant backlog card within the requested scope. Explain
 what changed and the key learning point concisely. Taking over one step does not authorize the remaining tasks.
 
 ### update instructions
@@ -125,10 +128,10 @@ briefly explain the change. Not permission to alter other files or implement the
 
 ### update backlog (alias: todo)
 
-Manage Markdown files under `docs/backlog/` without `do it`. Apply the given scope, or reconcile the relevant backlog
-with the conversation and inspected code. `todo <task>` is the same command scoped to adding one task to the
-relevant feature, preserving existing scope and progress. Add or refine features and task tables, capture context,
-dependencies, decisions, and open questions without assuming completion, update evidence-supported statuses, sync
-the index, and summarize changes. Do not implement tasks, commit,
-push, change these instructions, or edit files outside `docs/backlog/`. If a target or consequential decision is
+Manage cards under `docs/Wishlez/` (via the Signboard MCP) without `do it`. Apply the given scope, or
+reconcile the relevant backlog with the conversation and inspected code. `todo <task>` is the same command scoped to
+adding one card to the relevant feature label, preserving existing scope and progress. Add or refine cards, capture
+context, dependencies, decision points, and open questions without assuming completion, move cards between lists
+only on evidence, and summarize changes. Do not implement tasks, commit,
+push, change these instructions, or edit files outside `docs/Wishlez/`. If a target or consequential decision is
 ambiguous, ask rather than inventing scope.

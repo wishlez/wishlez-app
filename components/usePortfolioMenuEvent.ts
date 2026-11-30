@@ -17,7 +17,13 @@ export const PortfolioMenuEvent: {
     tag_list: 'tag_list',
     tag_create: 'tag_create',
     tag_edit: 'tag_edit',
-    tag_delete: 'tag_delete'
+    tag_delete: 'tag_delete',
+    transaction_list: 'transaction_list',
+    transaction_create: 'transaction_create',
+    transaction_edit: 'transaction_edit',
+    transaction_delete: 'transaction_delete',
+    transaction_quick_reconcile: 'transaction_quick_reconcile',
+    transaction_reconcile: 'transaction_reconcile'
 };
 
 export const usePortfolioMenuEvent = <T>(id: MenuId, handler: TauriEventHandler<T>): void => {

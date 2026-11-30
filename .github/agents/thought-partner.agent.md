@@ -65,10 +65,12 @@ their own changes instead of providing a complete solution by default.
 - Each card is a Markdown file `NNN-slug-id5.md` with YAML frontmatter (`title`, `labels`, `signboard_id`). Labels are
   features/areas and are defined in `board-settings.md`. Keep titles short; put context in the body. Never edit
   Signboard-managed fields (`signboard_id`, `signboard_*`, `status`, `createdAt`). Manage the board with the Signboard
-  MCP tools (read, search, create, update, move, reorder cards; list and settings changes) rather than editing files by
+  MCP tools (read, search, create, update cards; list and settings changes; not move/reorder) rather than editing files by
   hand. Fall back to file edits only if the MCP is unavailable, matching the existing naming (a unique 5-character id
   suffix, next free `NNN` prefix in the list). If the MCP can't reach `docs/Wishlez/`, tell the user to trust it in Signboard.
-- Move a card with the MCP move tool (or by moving its file to the target list folder). Each feature has an overview card for context. Open
+- Never use the MCP move/reorder tools: they renumber whole lists and create huge diffs. Move a card manually with
+  `git mv` of its file into the target list folder, keeping its filename and using the next free `NNN` prefix there
+  (no renumbering of other cards). Each feature has an overview card for context. Open
   decisions live in a task card's `Decision points` section; leave consequential unresolved choices there.
 - Read the board's relevant cards before proposing work or editing it. Preserve user edits, existing ids, and unrelated
   cards. Plain Markdown only (no renderer-specific features); `- [ ]` checklists are fine.

@@ -1,4 +1,5 @@
 use wishlez_core::account::{Account, CreateOrUpdateAccountRequest};
+use wishlez_core::journal::{CreateOrUpdateJournalRequest, Journal};
 use wishlez_core::tag::{CreateOrUpdateTagRequest, Tag};
 
 macro_rules! core_command {
@@ -26,6 +27,10 @@ macro_rules! extend_core_commands {
             $crate::commands::create_tag,
             $crate::commands::update_tag,
             $crate::commands::delete_tag,
+            $crate::commands::read_journals,
+            $crate::commands::create_journal,
+            $crate::commands::update_journal,
+            $crate::commands::delete_journal,
             $($extra),*
         ]
     };
@@ -44,3 +49,8 @@ core_command!(tag::read_tag(name: String) -> Tag);
 core_command!(tag::create_tag(request: CreateOrUpdateTagRequest) -> ());
 core_command!(tag::update_tag(name: String, request: CreateOrUpdateTagRequest) -> ());
 core_command!(tag::delete_tag(name: String) -> ());
+
+core_command!(journal::read_journals() -> Vec<Journal>);
+core_command!(journal::create_journal(request: CreateOrUpdateJournalRequest) -> ());
+core_command!(journal::update_journal(request: CreateOrUpdateJournalRequest) -> ());
+core_command!(journal::delete_journal(id: String) -> ());

@@ -24,7 +24,9 @@ export const Layout: FC<LayoutProps> = (props) => {
             <header
                 className={cn(
                     'grid grid-cols-[1fr_auto] items-center gap-y-8',
-                    'mbe-4'
+                    'py-4 -mbs-4',
+                    'sticky top-0 z-10',
+                    'bg-background'
                 )}
             >
                 <div className={'flex justify-self-start col-span-2'}>

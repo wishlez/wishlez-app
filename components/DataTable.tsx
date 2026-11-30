@@ -5,7 +5,8 @@ import {ReactNode} from 'react';
 
 const dataTableFeatures = tableFeatures({
     columnVisibilityFeature,
-    rowSelectionFeature
+    rowSelectionFeature,
+    columnMeta: {} as { className?: string }
 });
 
 export type DataTableFeatures = typeof dataTableFeatures;
@@ -39,7 +40,7 @@ export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) =
                         <TableRow key={headerGroup.id}>
                             {headerGroup.headers.map((header) => {
                                 return (
-                                    <TableHead key={header.id}>
+                                    <TableHead key={header.id} className={header.column.columnDef.meta?.className}>
                                         {header.isPlaceholder ? null : (
                                             <table.FlexRender header={header}/>
                                         )}
@@ -59,10 +60,10 @@ export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) =
                                     onClick={() => row.toggleSelected(true)}
                                     onContextMenu={() => row.toggleSelected(true)}
                                     onDoubleClick={() => props.onRowDoubleClick?.(row.original)}
-                                    className="cursor-pointer"
+                                    className={'cursor-pointer'}
                                 >
                                     {row.getVisibleCells().map((cell) => (
-                                        <TableCell key={cell.id}>
+                                        <TableCell key={cell.id} className={cell.column.columnDef.meta?.className}>
                                             <table.FlexRender cell={cell}/>
                                         </TableCell>
                                     ))}

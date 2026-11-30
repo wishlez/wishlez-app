@@ -1,4 +1,4 @@
-import {AccountName} from '@/components/AccountName.tsx';
+import {AccountName} from '@/src/Accounts/AccountName.tsx';
 import {DataTable, DataTableFeatures} from '@/components/DataTable.tsx';
 import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';

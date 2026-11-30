@@ -15,6 +15,13 @@ pub enum MenuId {
     TagCreate,
     TagEdit,
     TagDelete,
+    //
+    TransactionList,
+    TransactionCreate,
+    TransactionEdit,
+    TransactionDelete,
+    TransactionQuickReconcile,
+    TransactionReconcile,
 }
 
 impl MenuId {

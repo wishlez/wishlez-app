@@ -35,6 +35,51 @@
       ]
     },
     {
+      "title": "Transactions",
+      "entries": [
+        {
+          "type": "item",
+          "id": "transaction_list",
+          "label": "View Transactions"
+        },
+        {
+          "type": "item",
+          "id": "transaction_create",
+          "label": "Create Transaction..."
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "item",
+          "id": "transaction_edit",
+          "label": "Edit Transaction...",
+          "enabled": false
+        },
+        {
+          "type": "item",
+          "id": "transaction_delete",
+          "label": "Delete Transaction...",
+          "enabled": false
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "item",
+          "id": "transaction_quick_reconcile",
+          "label": "Quick Reconcile",
+          "enabled": false
+        },
+        {
+          "type": "item",
+          "id": "transaction_reconcile",
+          "label": "Reconcile...",
+          "enabled": false
+        }
+      ]
+    },
+    {
       "title": "Accounts",
       "entries": [
         {

@@ -3,13 +3,13 @@ import {showError} from '@/components/showError.ts';
 import {CreateOrUpdateTransactionRequest} from '@/components/types/CreateOrUpdateTransactionRequest.ts';
 import {Transaction} from '@/components/types/Transaction.ts';
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
-import {TransactionForm} from '@/src/Transactions/TransactionForm.tsx';
+import {TransactionEntryForm} from '@/src/Transactions/TransactionEntryForm.tsx';
 import {invoke} from '@tauri-apps/api/core';
 import {FC, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useNavigate, useParams} from 'react-router';
 
-export const TransactionEdit: FC = () => {
+export const TransactionEntryEdit: FC = () => {
     const {t} = useTranslation();
     const navigate = useNavigate();
     const {id} = useParams();
@@ -24,7 +24,7 @@ export const TransactionEdit: FC = () => {
     return (
         <Layout parent={PortfolioMenuEvent.transaction_list} title={t('transactions.edit_title', {description: transaction?.description})}>
             {transaction && (
-                <TransactionForm
+                <TransactionEntryForm
                     key={transaction.id}
                     defaultValues={{
                         description: transaction.description,

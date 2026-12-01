@@ -4,9 +4,9 @@ import {Button} from '@/components/ui/button.tsx';
 import {Calendar} from '@/components/ui/calendar.tsx';
 import {Field, FieldError, FieldGroup, FieldLabel} from '@/components/ui/field.tsx';
 import {Input} from '@/components/ui/input.tsx';
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select.tsx';
 import {Separator} from '@/components/ui/separator.tsx';
 import {ToggleGroup, ToggleGroupItem} from '@/components/ui/toggle-group.tsx';
+import {AccountSelect} from '@/src/Accounts/AccountSelect.tsx';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {invoke} from '@tauri-apps/api/core';
 import {FC, useEffect, useState} from 'react';
@@ -19,17 +19,18 @@ const schema = z.object({
     accountId: z.string().min(1),
     date: z.date(),
     amount: z.number().positive(),
-    type: z.enum(['credit', 'debit'])
-});
+    action: z.enum(['spent', 'earned', 'transferred']),
+    toAccountId: z.string().nullable()
+}).refine((values) => values.action !== 'transferred' || (!!values.toAccountId && values.accountId !== values.toAccountId), {path: ['toAccountId']});
 
 type FormValues = z.infer<typeof schema>;
-type TransactionFormProps = {
+type TransactionQuickFormProps = {
     onSubmit: (values: FormValues) => Promise<void>;
     defaultValues?: FormValues;
     submitButtonText: string;
 };
 
-export const TransactionForm: FC<TransactionFormProps> = (props) => {
+export const TransactionQuickForm: FC<TransactionQuickFormProps> = (props) => {
     const {t} = useTranslation();
     const [accounts, setAccounts] = useState<Account[]>([]);
 
@@ -38,7 +39,9 @@ export const TransactionForm: FC<TransactionFormProps> = (props) => {
         handleSubmit,
         control,
         reset,
-        formState: {errors, isSubmitting}
+        formState: {errors, isSubmitting},
+        setValue,
+        watch
     } = useForm<FormValues>({
         resolver: zodResolver(schema),
         defaultValues: props.defaultValues ?? {
@@ -46,9 +49,15 @@ export const TransactionForm: FC<TransactionFormProps> = (props) => {
             accountId: '',
             date: new Date(),
             amount: 0,
-            type: 'debit'
+            action: 'spent',
+            toAccountId: null
         }
     });
+
+    const accountId = watch('accountId');
+    const action = watch('action');
+    const userAccounts = accounts.filter((a) => !a.isBuiltIn);
+    const toAccounts = userAccounts.filter((a) => a.id !== accountId);
 
     useEffect(() => {
         invoke<Account[]>('read_accounts').then(setAccounts).catch(showError);
@@ -71,30 +80,23 @@ export const TransactionForm: FC<TransactionFormProps> = (props) => {
                     {errors.description && <FieldError>{t('errors.code', toCode(12))}</FieldError>}
                 </Field>
 
-                <Field data-invalid={!!errors.accountId}>
-                    <FieldLabel>{t('transactions.form.account')}</FieldLabel>
-                    <Controller
-                        control={control}
-                        name={'accountId'}
-                        render={({field}) => (
-                            <Select
-                                items={accounts.map((a) => ({value: a.id, label: a.name}))}
-                                value={field.value}
-                                onValueChange={(next) => next && field.onChange(next)}
-                            >
-                                <SelectTrigger className={'w-full'}>
-                                    <SelectValue placeholder={t('transactions.form.account_placeholder')}/>
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {accounts.map((a) => (
-                                        <SelectItem key={a.id} value={a.id}>{a.name}</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        )}
-                    />
-                    {errors.accountId && <FieldError>{t('errors.code', toCode(15))}</FieldError>}
-                </Field>
+                <Controller
+                    control={control}
+                    name={'accountId'}
+                    render={({field}) => (
+                        <AccountSelect
+                            error={errors.accountId ? t('errors.code', toCode(15)) : ''}
+                            label={t('transactions.form.account')}
+                            placeholder={t('transactions.form.account_placeholder')}
+                            accounts={userAccounts}
+                            value={field.value}
+                            onChange={(next) => {
+                                field.onChange(next);
+                                setValue('toAccountId', null);
+                            }}
+                        />
+                    )}
+                />
 
                 <Field data-invalid={!!errors.date}>
                     <FieldLabel>{t('transactions.form.date')}</FieldLabel>
@@ -123,22 +125,40 @@ export const TransactionForm: FC<TransactionFormProps> = (props) => {
                 </Field>
 
                 <Field>
-                    <FieldLabel>{t('transactions.form.type')}</FieldLabel>
+                    <FieldLabel>{t('transactions.form.action')}</FieldLabel>
                     <Controller
                         control={control}
-                        name={'type'}
+                        name={'action'}
                         render={({field}) => (
                             <ToggleGroup
                                 variant={'outline'}
                                 value={[field.value]}
                                 onValueChange={([next]) => next && field.onChange(next)}
                             >
-                                <ToggleGroupItem value={'credit'}>{t('transactions.form.credit')}</ToggleGroupItem>
-                                <ToggleGroupItem value={'debit'}>{t('transactions.form.debit')}</ToggleGroupItem>
+                                <ToggleGroupItem value={'spent'}>{t('transactions.form.spent')}</ToggleGroupItem>
+                                <ToggleGroupItem value={'earned'}>{t('transactions.form.earned')}</ToggleGroupItem>
+                                <ToggleGroupItem value={'transferred'}>{t('transactions.form.transferred')}</ToggleGroupItem>
                             </ToggleGroup>
                         )}
                     />
                 </Field>
+
+                {action === 'transferred' && (
+                    <Controller
+                        control={control}
+                        name={'toAccountId'}
+                        render={({field}) => (
+                            <AccountSelect
+                                error={errors.toAccountId ? t('errors.code', toCode(15)) : ''}
+                                label={t('transactions.form.to_account')}
+                                placeholder={t('transactions.form.account_placeholder')}
+                                accounts={toAccounts}
+                                value={field.value}
+                                onChange={field.onChange}
+                            />
+                        )}
+                    />
+                )}
 
                 <Separator/>
 

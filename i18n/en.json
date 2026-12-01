@@ -73,11 +73,16 @@
       "description": "Description",
       "account_placeholder": "Select an account",
       "account": "Account",
+      "to_account": "To Account",
       "date": "Date",
       "amount": "Amount",
       "type": "Type",
       "credit": "Credit",
-      "debit": "Debit"
+      "debit": "Debit",
+      "action": "Action",
+      "spent": "Spent",
+      "earned": "Earned",
+      "transferred": "Transferred"
     },
     "columns": {
       "description": "Description",

@@ -8,7 +8,8 @@ import {Accounts} from '@/src/Accounts/Accounts.tsx';
 import {TagCreate} from '@/src/Tags/TagCreate.tsx';
 import {TagEdit} from '@/src/Tags/TagEdit.tsx';
 import {Tags} from '@/src/Tags/Tags.tsx';
-import {TransactionEdit} from '@/src/Transactions/TransactionEdit.tsx';
+import {TransactionEntryEdit} from '@/src/Transactions/TransactionEntryEdit.tsx';
+import {TransactionQuickCreate} from '@/src/Transactions/TransactionQuickCreate.tsx';
 import {Transactions} from '@/src/Transactions/Transactions.tsx';
 import {FC} from 'react';
 import {Route, Routes} from 'react-router';
@@ -28,7 +29,8 @@ export const Portfolio: FC = () => {
                 <Route path={`/${PortfolioMenuEvent.tag_create}`} element={<TagCreate/>}/>
                 <Route path={`/${PortfolioMenuEvent.tag_edit}/:name`} element={<TagEdit/>}/>
                 <Route path={`/${PortfolioMenuEvent.transaction_list}`} element={<Transactions/>}/>
-                <Route path={`/${PortfolioMenuEvent.transaction_edit}/:id`} element={<TransactionEdit/>}/>
+                <Route path={`/${PortfolioMenuEvent.transaction_create}`} element={<TransactionQuickCreate/>}/>
+                <Route path={`/${PortfolioMenuEvent.transaction_edit}/:id`} element={<TransactionEntryEdit/>}/>
             </Routes>
             <Toaster/>
         </>

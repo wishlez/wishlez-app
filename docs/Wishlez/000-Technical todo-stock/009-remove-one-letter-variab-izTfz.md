@@ -20,13 +20,14 @@ Out of scope: `const {t} = useTranslation()`. It is the i18next idiom and not ou
 
 ## Frontend (suggested during the transaction form work)
 
-- [ ] `src/Transactions/TransactionQuickForm.tsx:59` `(a) => !a.isBuiltIn` -> `account`
-- [ ] `src/Transactions/TransactionQuickForm.tsx:60` `(a) => a.id !== accountId` -> `account`
-- [ ] `src/Transactions/TransactionQuickForm.tsx:69` `catch (e)` -> `error`
-- [ ] `src/Transactions/TransactionEntryForm.tsx:60` `catch (e)` -> `error`
+Line numbers refreshed on 2026-12-01.
+
+- [ ] `src/Transactions/TransactionQuickForm.tsx:60` `(a) => !a.isBuiltIn` -> `account`
+- [ ] `src/Transactions/TransactionQuickForm.tsx:61` `(a) => a.id !== accountId` -> `account`
+- [ ] `src/Transactions/TransactionQuickForm.tsx:70` `catch (e)` -> `error`
+- [ ] `src/Transactions/TransactionEntryForm.tsx:61` `catch (e)` -> `error`
 - [ ] `src/Tags/TagForm.tsx:38` `catch (e)` -> `error`
 - [ ] `src/Accounts/AccountForm.tsx:45` `catch (e)` -> `error`
-
 ## Rust (probably ported from the old repo; review before changing)
 
 - [ ] `src-tauri/core/src/journal.rs:28` `|mut t|` -> `transaction`

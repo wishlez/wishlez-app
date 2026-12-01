@@ -61,7 +61,7 @@ export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) =
                                     onClick={() => props.multiRowSelection ? row.toggleSelected() : row.toggleSelected(true)}
                                     onContextMenu={() => props.multiRowSelection ? row.toggleSelected() : row.toggleSelected(true)}
                                     onDoubleClick={() => props.onRowDoubleClick?.(row.original)}
-                                    className={'cursor-pointer'}
+                                    className={'cursor-pointer data-[state=selected]:bg-primary/35'}
                                 >
                                     {row.getVisibleCells().map((cell) => (
                                         <TableCell key={cell.id} className={cell.column.columnDef.meta?.className}>

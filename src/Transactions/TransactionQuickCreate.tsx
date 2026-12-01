@@ -6,17 +6,16 @@ import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {TransactionDetailedForm} from '@/src/Transactions/TransactionDetailedForm.tsx';
 import {TransactionQuickForm} from '@/src/Transactions/TransactionQuickForm.tsx';
 import {invoke} from '@tauri-apps/api/core';
-import {FC, useState} from 'react';
+import {FC} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router';
 
 export const TransactionQuickCreate: FC = () => {
     const {t} = useTranslation();
     const navigate = useNavigate();
-    const [mode, setMode] = useState<'simple' | 'detailed'>('simple');
 
     return (
-        <Tabs defaultValue={mode} onValueChange={(value) => setMode(value)}>
+        <Tabs defaultValue={'simple'}>
             <Layout
                 parent={PortfolioMenuEvent.transaction_list}
                 views={(

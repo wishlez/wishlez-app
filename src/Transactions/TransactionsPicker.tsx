@@ -29,6 +29,7 @@ export const TransactionsPicker: FC<TransactionsPickerProps> = (props) => {
             return;
         }
         setRowSelection({});
+        setTransactions([]);
         invoke<Transaction[]>('read_non_journal_transactions').then(setTransactions).catch(showError);
     }, [props.open]);
 
@@ -77,7 +78,7 @@ export const TransactionsPicker: FC<TransactionsPickerProps> = (props) => {
                 </div>
                 <DialogFooter>
                     <Button type="button" variant={'secondary'} onClick={() => props.onOpenChange(false)}>{t('common.cancel')}</Button>
-                    <Button type="button" onClick={select}>{t('transactions.select_transactions')}</Button>
+                    <Button type="button" onClick={select}>{t('transactions.select_n_transactions', {count: Object.keys(rowSelection).length})}</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

@@ -75,7 +75,9 @@
     "add_existing_transactions": "Add Existing Transactions",
     "create_transaction": "Create Transaction",
     "update_transaction": "Update Transaction",
-    "select_transactions": "Select Transactions",
+    "select_n_transactions_zero": "Select Transactions",
+    "select_n_transactions_one": "Select Transaction",
+    "select_n_transactions_other": "Select {{count}} Transactions",
     "form": {
       "simple": "Simple",
       "detailed": "Detailed",

@@ -22,9 +22,11 @@ pub const SELECT_JOURNALS: &str = include_str!("sql/select_journals.sql");
 pub const UPDATE_JOURNAL: &str = include_str!("sql/update_journal.sql");
 pub const DELETE_JOURNAL: &str = include_str!("sql/delete_journal.sql");
 
-pub const SELECT_NON_JOURNAL_TRANSACTIONS: &str = include_str!("sql/select_non_journal_transactions.sql");
+pub const SELECT_TRANSACTION: &str = include_str!("sql/select_transaction.sql");
 pub const UPSERT_TRANSACTION: &str = include_str!("sql/upsert_transaction.sql");
 pub const DELETE_TRANSACTION: &str = include_str!("sql/delete_transaction.sql");
+pub const SELECT_NON_JOURNAL_TRANSACTIONS: &str =
+    include_str!("sql/select_non_journal_transactions.sql");
 
 pub const INSERT_TRANSACTION_TAG: &str = include_str!("sql/insert_transaction_tag.sql");
 pub const SELECT_TRANSACTION_TAGS: &str = include_str!("sql/select_transaction_tags.sql");

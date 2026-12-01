@@ -4,26 +4,33 @@ import {useCallback} from 'react';
 
 export const MenuEventPrefix = 'menu:';
 
+type FrontendMenuId = 'journal_edit';
+
 export const PortfolioMenuEvent: {
-    [key in MenuId]: key
+    [key in MenuId | FrontendMenuId]: key
 } = {
     file_create: 'file_create',
     file_open: 'file_open',
     file_open_launcher: 'file_open_launcher',
+    //
     account_list: 'account_list',
     account_create: 'account_create',
     account_edit: 'account_edit',
     account_delete: 'account_delete',
+    //
     tag_list: 'tag_list',
     tag_create: 'tag_create',
     tag_edit: 'tag_edit',
     tag_delete: 'tag_delete',
+    //
     transaction_list: 'transaction_list',
     transaction_create: 'transaction_create',
     transaction_edit: 'transaction_edit',
     transaction_delete: 'transaction_delete',
     transaction_quick_reconcile: 'transaction_quick_reconcile',
-    transaction_reconcile: 'transaction_reconcile'
+    transaction_reconcile: 'transaction_reconcile',
+    //
+    journal_edit: 'journal_edit'
 };
 
 export const usePortfolioMenuEvent = <T>(id: MenuId, handler: TauriEventHandler<T>): void => {

@@ -1,6 +1,7 @@
 use wishlez_core::account::{Account, CreateOrUpdateAccountRequest};
 use wishlez_core::journal::{CreateOrUpdateJournalRequest, Journal};
 use wishlez_core::tag::{CreateOrUpdateTagRequest, Tag};
+use wishlez_core::transaction::{CreateOrUpdateTransactionRequest, Transaction};
 
 macro_rules! core_command {
     ($module:ident :: $name:ident ( $($arg:ident : $ty:ty),* ) -> $ret:ty) => {
@@ -22,15 +23,22 @@ macro_rules! extend_core_commands {
             $crate::commands::create_account,
             $crate::commands::update_account,
             $crate::commands::delete_account,
+            //
             $crate::commands::read_tags,
             $crate::commands::read_tag,
             $crate::commands::create_tag,
             $crate::commands::update_tag,
             $crate::commands::delete_tag,
+            //
             $crate::commands::read_journals,
             $crate::commands::create_journal,
             $crate::commands::update_journal,
             $crate::commands::delete_journal,
+            //
+            $crate::commands::read_non_journal_transactions,
+            $crate::commands::read_transaction,
+            $crate::commands::update_transaction,
+            $crate::commands::delete_transaction,
             $($extra),*
         ]
     };
@@ -54,3 +62,8 @@ core_command!(journal::read_journals() -> Vec<Journal>);
 core_command!(journal::create_journal(request: CreateOrUpdateJournalRequest) -> ());
 core_command!(journal::update_journal(request: CreateOrUpdateJournalRequest) -> ());
 core_command!(journal::delete_journal(id: String) -> ());
+
+core_command!(transaction::read_non_journal_transactions() -> Vec<Transaction>);
+core_command!(transaction::read_transaction(id: String) -> Transaction);
+core_command!(transaction::update_transaction(request: CreateOrUpdateTransactionRequest) -> ());
+core_command!(transaction::delete_transaction(id: String) -> ());

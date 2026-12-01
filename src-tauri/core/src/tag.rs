@@ -9,7 +9,10 @@ pub fn create_tag(
     tx: &rusqlite::Transaction,
     request: CreateOrUpdateTagRequest,
 ) -> Result<(), WishlezError> {
-    tx.execute(INSERT_TAG, named_params!(":name": &request.name.to_lowercase()))?;
+    tx.execute(
+        INSERT_TAG,
+        named_params!(":name": &request.name.to_lowercase()),
+    )?;
     Ok(())
 }
 

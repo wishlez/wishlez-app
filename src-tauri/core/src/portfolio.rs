@@ -1,8 +1,8 @@
 use super::WishlezError;
-use super::sql::*;
 use super::account::create_account;
 use super::account_models::{BuiltinAccountId, CreateOrUpdateAccountRequest};
 use super::account_type_models::AccountType;
+use super::sql::*;
 
 pub const SCHEMA_VERSION: i32 = 1;
 

@@ -1,15 +1,17 @@
-import {MenuId} from '@/components/types/MenuId.ts';
+import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {useCallback} from 'react';
 import {useNavigate} from 'react-router';
 
-export const usePortfolioNavHandler = (id: MenuId, {
-    enabled = true,
-    params = [],
-    query = undefined
-}: {
+type UsePortfolioNavHandler = (id: keyof typeof PortfolioMenuEvent, options?: {
     enabled?: boolean;
     params?: string[];
     query?: ConstructorParameters<typeof URLSearchParams>[0];
+}) => () => void;
+
+export const usePortfolioNavHandler: UsePortfolioNavHandler = (id, {
+    enabled = true,
+    params = [],
+    query = undefined
 } = {}) => {
     const navigate = useNavigate();
 

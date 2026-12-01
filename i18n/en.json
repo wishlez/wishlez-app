@@ -15,7 +15,10 @@
     "code_0005": "Failed to open the selected portfolio file",
     "code_0006": "Unable to access portfolio within the current window context",
     "code_0010": "Account name is required and must be from 1 to 100 characters",
-    "code_0011": "Tag name is required and must be from 1 to 100 characters"
+    "code_0011": "Tag name is required and must be from 1 to 100 characters",
+    "code_0012": "Description is required and must be from 1 to 100 characters",
+    "code_0013": "A date is required",
+    "code_0014": "Amount must be greater than zero"
   },
   "accounts": {
     "list_title": "Accounts",
@@ -64,6 +67,18 @@
     "list_title": "Transactions",
     "account_one": "{{name}}",
     "account_other": "Many",
+    "create_transaction": "Create Transaction",
+    "update_transaction": "Update Transaction",
+    "form": {
+      "description": "Description",
+      "account_placeholder": "Select an account",
+      "account": "Account",
+      "date": "Date",
+      "amount": "Amount",
+      "type": "Type",
+      "credit": "Credit",
+      "debit": "Debit"
+    },
     "columns": {
       "description": "Description",
       "date": "Date",
@@ -73,7 +88,9 @@
     "warning": {
       "orphaned": "This transaction is uncategorized. Reconcile it.",
       "unbalanced": "This transaction doesn't balance. The amounts across its accounts must add up to zero."
-    }
+    },
+    "edit_transaction": "Edit Transaction...",
+    "edit_title": "Edit \"{{description}}\""
   },
   "launcher": {
     "create": "Create",

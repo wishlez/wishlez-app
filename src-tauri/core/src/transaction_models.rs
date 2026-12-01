@@ -43,6 +43,15 @@ impl TryFrom<&Row<'_>> for Transaction {
     }
 }
 
+impl MapTags for Transaction {
+    type Output = Transaction;
+    fn map_tags(self, tx: &rusqlite::Transaction) -> Result<Transaction, WishlezError> {
+        let mut transaction = self;
+        transaction.tags = read_transaction_tags(tx, transaction.id.clone())?;
+        Ok(transaction)
+    }
+}
+
 impl MapTags for Vec<Transaction> {
     type Output = Vec<Transaction>;
     fn map_tags(self, tx: &rusqlite::Transaction) -> Result<Vec<Transaction>, WishlezError> {

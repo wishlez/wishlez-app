@@ -1,5 +1,5 @@
-import i18n from '@/i18n/i18n.ts';
 import {toast} from '@/components/ui/toast.tsx';
+import i18n from '@/i18n/i18n.ts';
 
 type TauriError = {
     code: string;

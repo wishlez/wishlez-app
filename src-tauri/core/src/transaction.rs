@@ -1,9 +1,12 @@
 use super::WishlezError;
 use super::sql::*;
-use super::transaction_models::*;
+use super::transaction_models;
+use super::transaction_models::MapTags;
 use super::transaction_tag::*;
 use super::transaction_tag_models::*;
 use rusqlite::named_params;
+
+pub use transaction_models::{CreateOrUpdateTransactionRequest, Transaction};
 
 pub fn create_transactions(
     tx: &rusqlite::Transaction,
@@ -31,6 +34,20 @@ pub fn read_non_journal_transactions(
         .map_tags(tx)?;
 
     Ok(transactions)
+}
+
+pub fn read_transaction(
+    tx: &rusqlite::Transaction,
+    id: String,
+) -> Result<Transaction, WishlezError> {
+    let mut stmt = tx.prepare(SELECT_TRANSACTION)?;
+    let transaction = stmt
+        .query_row(named_params! { ":id": &id }, |row| {
+            Transaction::try_from(row)
+        })?
+        .map_tags(tx)?;
+
+    Ok(transaction)
 }
 
 pub fn update_transaction(

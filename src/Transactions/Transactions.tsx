@@ -3,13 +3,15 @@ import {DateText} from '@/components/DateText.tsx';
 import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';
 import type {Journal} from '@/components/types/Journal.ts';
+import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
+import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
 import {TransactionAccounts} from '@/src/Transactions/TransactionAccounts.tsx';
 import {TransactionAmount} from '@/src/Transactions/TransactionAmount.tsx';
 import {TransactionRow} from '@/src/Transactions/TransactionRow.ts';
 import {TransactionRowWarning} from '@/src/Transactions/TransactionRowWarning.tsx';
 import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
-import {FC, useEffect, useMemo, useState} from 'react';
+import {FC, useCallback, useEffect, useMemo, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 
 const columnHelper = createColumnHelper<DataTableFeatures, TransactionRow>();
@@ -21,7 +23,7 @@ const toRows = (journals: Journal[]): TransactionRow[] =>
 
 export const Transactions: FC = () => {
     const {t} = useTranslation();
-    const [rows, setRows] = useState<TransactionRow[]>([]);
+    const [transactions, setTransactions] = useState<TransactionRow[]>([]);
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
     const columns = useMemo(() => columnHelper.columns([
@@ -33,7 +35,7 @@ export const Transactions: FC = () => {
         columnHelper.accessor(row => row.transactions[0].date, {
             id: 'date',
             header: t('transactions.columns.date'),
-            cell: info => <DateText>{info.getValue()}</DateText>,
+            cell: info => <DateText>{info.getValue()}</DateText>
         }),
         columnHelper.display({
             id: 'account',
@@ -50,21 +52,45 @@ export const Transactions: FC = () => {
             id: 'warning',
             header: '',
             cell: info => <TransactionRowWarning row={info.row.original}/>
-        }),
+        })
     ]), [t]);
 
-    useEffect(() => {
-        invoke<Journal[]>('read_journals').then(journals => setRows(toRows(journals))).catch(showError);
+    const selected = transactions.find(row => rowSelection[row.id]);
+
+    const loadTransactions = useCallback(() => {
+        invoke<Journal[]>('read_journals').then(journals => setTransactions(toRows(journals))).catch(showError);
     }, []);
+
+    const editNonJournalTransaction = usePortfolioNavHandler(PortfolioMenuEvent.transaction_edit, {
+        enabled: Boolean(selected && selected.journal == null),
+        params: selected ? [selected.id] : []
+    });
+
+    const editJournalTransaction = usePortfolioNavHandler(PortfolioMenuEvent.journal_edit, {
+        enabled: Boolean(selected && selected.journal),
+        params: selected && selected.journal ? [selected.journal.id as string] : [],
+        query: {mode: 'detailed'}
+    });
+
+    const editTransaction = (row: TransactionRow) => {
+        if (row.journal == null) {
+            editNonJournalTransaction();
+        } else {
+            editJournalTransaction();
+        }
+    };
+
+    useEffect(loadTransactions, [loadTransactions]);
 
     return (
         <Layout title={t('transactions.list_title')}>
             <DataTable
                 columns={columns}
-                data={rows}
+                data={transactions}
                 getRowId={row => row.id}
                 rowSelection={rowSelection}
                 onRowSelectionChange={setRowSelection}
+                onRowDoubleClick={editTransaction}
             />
         </Layout>
     );

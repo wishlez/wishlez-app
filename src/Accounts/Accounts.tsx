@@ -103,7 +103,7 @@ export const Accounts: FC = () => {
                     rowMenu={(account) => (
                         <>
                             <ContextMenuItem onClick={editAccount}>{t('accounts.edit_account')}</ContextMenuItem>
-                            <ContextMenuItem disabled={account.isBuiltIn} onClick={deleteAccount}>{t('accounts.delete_account')}</ContextMenuItem>
+                            <ContextMenuItem variant={'destructive'} disabled={account.isBuiltIn} onClick={deleteAccount}>{t('accounts.delete_account')}</ContextMenuItem>
                         </>
                     )}
                 />

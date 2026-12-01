@@ -19,6 +19,7 @@ type DataTableProps<TData extends RowData> = {
     onRowSelectionChange: OnChangeFn<RowSelectionState>;
     onRowDoubleClick?: (row: TData) => void;
     rowMenu?: (row: TData) => ReactNode;
+    multiRowSelection?: boolean;
 }
 
 export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
@@ -27,7 +28,7 @@ export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) =
         data: props.data,
         columns: props.columns,
         getRowId: props.getRowId,
-        enableMultiRowSelection: false,
+        enableMultiRowSelection: props.multiRowSelection ?? false,
         state: {rowSelection: props.rowSelection},
         onRowSelectionChange: props.onRowSelectionChange
     });
@@ -57,8 +58,8 @@ export const DataTable = <TData extends RowData>(props: DataTableProps<TData>) =
                                 <TableRow
                                     key={row.id}
                                     data-state={row.getIsSelected() && 'selected'}
-                                    onClick={() => row.toggleSelected(true)}
-                                    onContextMenu={() => row.toggleSelected(true)}
+                                    onClick={() => props.multiRowSelection ? row.toggleSelected() : row.toggleSelected(true)}
+                                    onContextMenu={() => props.multiRowSelection ? row.toggleSelected() : row.toggleSelected(true)}
                                     onDoubleClick={() => props.onRowDoubleClick?.(row.original)}
                                     className={'cursor-pointer'}
                                 >

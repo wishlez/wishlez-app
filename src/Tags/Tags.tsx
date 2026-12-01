@@ -84,7 +84,7 @@ export const Tags: FC = () => {
                 rowMenu={() => (
                     <>
                         <ContextMenuItem onClick={editTag}>{t('tags.edit_tag')}</ContextMenuItem>
-                        <ContextMenuItem onClick={deleteTag}>{t('tags.delete_tag')}</ContextMenuItem>
+                        <ContextMenuItem variant={'destructive'} onClick={deleteTag}>{t('tags.delete_tag')}</ContextMenuItem>
                     </>
                 )}
             />

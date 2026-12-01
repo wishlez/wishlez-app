@@ -1,6 +1,7 @@
 import {Account} from '@/components/types/Account.ts';
 import {Field, FieldError, FieldLabel} from '@/components/ui/field.tsx';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select.tsx';
+import {AccountName} from '@/src/Accounts/AccountName.tsx';
 import {FC} from 'react';
 
 type AccountSelectProps = {
@@ -25,7 +26,9 @@ export const AccountSelect: FC<AccountSelectProps> = (props) => (
             </SelectTrigger>
             <SelectContent>
                 {props.accounts.map((account) => (
-                    <SelectItem key={account.id} value={account.id}>{account.name}</SelectItem>
+                    <SelectItem key={account.id} value={account.id}>
+                        <AccountName account={account}/>
+                    </SelectItem>
                 ))}
             </SelectContent>
         </Select>

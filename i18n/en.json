@@ -2,6 +2,7 @@
   "common": {
     "amount": "{{value, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}",
     "date": "{{value, datetime(dateStyle: medium)}}",
+    "add": "Add",
     "reset": "Reset",
     "cancel": "Cancel",
     "delete": "Delete"
@@ -18,7 +19,10 @@
     "code_0011": "Tag name is required and must be from 1 to 100 characters",
     "code_0012": "Description is required and must be from 1 to 100 characters",
     "code_0013": "A date is required",
-    "code_0014": "Amount must be greater than zero"
+    "code_0014": "Amount must be greater than zero",
+    "code_0015": "An account is required",
+    "code_0016": "Add at least one transaction",
+    "code_0017": "The total must be zero"
   },
   "accounts": {
     "list_title": "Accounts",
@@ -67,9 +71,14 @@
     "list_title": "Transactions",
     "account_one": "{{name}}",
     "account_other": "Many",
+    "add_transaction": "Add Transaction",
+    "add_existing_transactions": "Add Existing Transactions",
     "create_transaction": "Create Transaction",
     "update_transaction": "Update Transaction",
+    "select_transactions": "Select Transactions",
     "form": {
+      "simple": "Simple",
+      "detailed": "Detailed",
       "description": "Description",
       "account_placeholder": "Select an account",
       "account": "Account",
@@ -82,7 +91,8 @@
       "action": "Action",
       "spent": "Spent",
       "earned": "Earned",
-      "transferred": "Transferred"
+      "transferred": "Transferred",
+      "total": "Total"
     },
     "columns": {
       "description": "Description",
@@ -94,6 +104,7 @@
       "orphaned": "This transaction is uncategorized. Reconcile it.",
       "unbalanced": "This transaction doesn't balance. The amounts across its accounts must add up to zero."
     },
+    "delete_transaction": "Delete Transaction...",
     "edit_transaction": "Edit Transaction...",
     "edit_title": "Edit \"{{description}}\""
   },

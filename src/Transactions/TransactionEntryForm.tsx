@@ -22,14 +22,15 @@ const schema = z.object({
     type: z.enum(['credit', 'debit'])
 });
 
-type FormValues = z.infer<typeof schema>;
-type TransactionFormProps = {
-    onSubmit: (values: FormValues) => Promise<void>;
-    defaultValues?: FormValues;
+export type TransactionEntryFormValues = z.infer<typeof schema>;
+
+type TransactionEntryFormProps = {
+    onSubmit: (values: TransactionEntryFormValues) => Promise<void>;
+    defaultValues?: TransactionEntryFormValues;
     submitButtonText: string;
 };
 
-export const TransactionEntryForm: FC<TransactionFormProps> = (props) => {
+export const TransactionEntryForm: FC<TransactionEntryFormProps> = (props) => {
     const {t} = useTranslation();
     const [accounts, setAccounts] = useState<Account[]>([]);
 
@@ -39,7 +40,7 @@ export const TransactionEntryForm: FC<TransactionFormProps> = (props) => {
         control,
         reset,
         formState: {errors, isSubmitting}
-    } = useForm<FormValues>({
+    } = useForm<TransactionEntryFormValues>({
         resolver: zodResolver(schema),
         defaultValues: props.defaultValues ?? {
             description: '',

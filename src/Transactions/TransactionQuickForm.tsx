@@ -24,6 +24,7 @@ const schema = z.object({
 }).refine((values) => values.action !== 'transferred' || (!!values.toAccountId && values.accountId !== values.toAccountId), {path: ['toAccountId']});
 
 type FormValues = z.infer<typeof schema>;
+
 type TransactionQuickFormProps = {
     onSubmit: (values: FormValues) => Promise<void>;
     defaultValues?: FormValues;

@@ -108,9 +108,13 @@
     },
     "delete_transaction": "Delete Transaction...",
     "edit_transaction": "Edit Transaction...",
+    "quick_reconcile": "Quick Reconcile",
     "edit_title": "Edit \"{{description}}\"",
-    "detach_title": "Remove from journal",
-    "detach_confirmation": "\"{{description}}\" will be removed from this journal now and become a standalone transaction. Continue?"
+    "delete_title": "Delete",
+    "delete_entry_confirmation": "Delete the transaction \"{{description}}\"? This action cannot be undone.",
+    "delete_confirmation": "Unpack the transaction \"{{description}}\"? Its entries will become unbalanced transactions.",
+    "detach_title": "Remove from transaction",
+    "detach_confirmation": "\"{{description}}\" will be removed from this transaction now and become a unbalanced entry. Continue?"
   },
   "launcher": {
     "create": "Create",

@@ -17,5 +17,4 @@ signboard_uri: signboard://open-card?id=g2tjf
 - Quick Reconcile (replaces Mark as Spent/Earned): amount < 0 balances against Cash Expenses, amount > 0 against Cash Incomes.
 
 ## Decision points
-
-- Whether the Simple/Detailed form toggle is dropped.
+- Resolved: the create form keeps Simple/Detailed tabs (Simple = Quick form, Detailed = journal balance table).

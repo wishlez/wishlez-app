@@ -1,3 +1,4 @@
+import {QuickReconcile, QuickReconcileSchema} from '@/components/quickReconcileTransaction.ts';
 import {showError, toCode} from '@/components/showError.ts';
 import {Account} from '@/components/types/Account.ts';
 import {Button} from '@/components/ui/button.tsx';
@@ -12,22 +13,10 @@ import {invoke} from '@tauri-apps/api/core';
 import {FC, useEffect, useState} from 'react';
 import {Controller, useForm} from 'react-hook-form';
 import {useTranslation} from 'react-i18next';
-import {z} from 'zod';
-
-const schema = z.object({
-    description: z.string().trim().min(1).max(100),
-    accountId: z.string().min(1),
-    date: z.date(),
-    amount: z.number().positive(),
-    action: z.enum(['spent', 'earned', 'transferred']),
-    toAccountId: z.string().nullable()
-}).refine((values) => values.action !== 'transferred' || (!!values.toAccountId && values.accountId !== values.toAccountId), {path: ['toAccountId']});
-
-type FormValues = z.infer<typeof schema>;
 
 type TransactionQuickFormProps = {
-    onSubmit: (values: FormValues) => Promise<void>;
-    defaultValues?: FormValues;
+    onSubmit: (values: QuickReconcile) => Promise<void>;
+    defaultValues?: QuickReconcile;
     submitButtonText: string;
 };
 
@@ -43,8 +32,8 @@ export const TransactionQuickForm: FC<TransactionQuickFormProps> = (props) => {
         formState: {errors, isSubmitting},
         setValue,
         watch
-    } = useForm<FormValues>({
-        resolver: zodResolver(schema),
+    } = useForm<QuickReconcile>({
+        resolver: zodResolver(QuickReconcileSchema),
         defaultValues: props.defaultValues ?? {
             description: '',
             accountId: '',

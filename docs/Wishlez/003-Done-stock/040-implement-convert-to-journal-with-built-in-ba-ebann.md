@@ -10,8 +10,8 @@ signboard_uri: signboard://open-card?id=ebann
 ---
 Quick Reconcile menu item (single item; sign of the amount picks the built-in account). Menu item exists but is inert.
 
-- [ ] Enable only when the selection is orphaned transactions
-- [ ] Backend command, ported from the old `AutoJournal.swift`
+- [x] Enable only when the selection is orphaned transactions
+- [x] Frontend-only, ported from the old `AutoJournal.swift`: builds the request and calls `create_journal`
 
 ## Decision points
 

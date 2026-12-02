@@ -3,7 +3,7 @@ import type {CreateOrUpdateTransactionRequest} from '@/components/types/CreateOr
 import {Button} from '@/components/ui/button.tsx';
 import {Field, FieldError, FieldGroup, FieldLabel} from '@/components/ui/field.tsx';
 import {Input} from '@/components/ui/input.tsx';
-import {TransactionsTableInput} from '@/src/Transactions/TransactionsTableInput.tsx';
+import {TransactionsTableInput, TransactionsTableInputProps} from '@/src/Transactions/TransactionsTableInput.tsx';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {FC} from 'react';
 import {Controller, useForm} from 'react-hook-form';
@@ -23,6 +23,7 @@ type TransactionDetailedFormProps = {
     onSubmit: (values: TransactionDetailedFormValues) => Promise<void>;
     defaultValues?: TransactionDetailedFormValues;
     submitButtonText: string;
+    onSavedRowDelete?: TransactionsTableInputProps['onSavedRowDelete'];
 };
 
 export const TransactionDetailedForm: FC<TransactionDetailedFormProps> = (props) => {
@@ -62,7 +63,11 @@ export const TransactionDetailedForm: FC<TransactionDetailedFormProps> = (props)
                         name={'transactions'}
                         render={({field}) => (
                             <>
-                                <TransactionsTableInput value={field.value} onChange={field.onChange}/>
+                                <TransactionsTableInput
+                                    value={field.value}
+                                    onChange={field.onChange}
+                                    onSavedRowDelete={props.onSavedRowDelete}
+                                />
                                 {errors.transactions && (
                                     <FieldError>{t('errors.code', toCode(field.value.length === 0 ? 16 : 17))}</FieldError>
                                 )}

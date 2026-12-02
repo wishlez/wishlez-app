@@ -5,6 +5,7 @@ import {showError} from '@/components/showError.ts';
 import type {Transaction} from '@/components/types/Transaction.ts';
 import {Button} from '@/components/ui/button.tsx';
 import {Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle} from '@/components/ui/dialog.tsx';
+import {AccountName} from '@/src/Accounts/AccountName.tsx';
 import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
 import {FC, useEffect, useMemo, useState} from 'react';
@@ -46,7 +47,8 @@ export const TransactionsPicker: FC<TransactionsPickerProps> = (props) => {
         }),
         columnHelper.accessor((transaction) => transaction.account.name, {
             id: 'account',
-            header: t('transactions.columns.account')
+            header: t('transactions.columns.account'),
+            cell: (info) => <AccountName account={info.row.original.account}/>
         }),
         columnHelper.accessor('amount', {
             header: t('transactions.columns.amount'),

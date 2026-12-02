@@ -4,7 +4,7 @@ import {useCallback} from 'react';
 
 export const MenuEventPrefix = 'menu:';
 
-type FrontendMenuId = 'journal_edit';
+type FrontendMenuId = 'transaction_entry_edit';
 
 export const PortfolioMenuEvent: {
     [key in MenuId | FrontendMenuId]: key
@@ -30,7 +30,7 @@ export const PortfolioMenuEvent: {
     transaction_quick_reconcile: 'transaction_quick_reconcile',
     transaction_reconcile: 'transaction_reconcile',
     //
-    journal_edit: 'journal_edit'
+    transaction_entry_edit: 'transaction_entry_edit',
 };
 
 export const usePortfolioMenuEvent = <T>(id: MenuId, handler: TauriEventHandler<T>): void => {

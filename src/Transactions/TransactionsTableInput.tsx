@@ -8,6 +8,7 @@ import {Transaction} from '@/components/types/Transaction.ts';
 import {Button} from '@/components/ui/button.tsx';
 import {ContextMenuItem} from '@/components/ui/context-menu.tsx';
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog.tsx';
+import {AccountName} from '@/src/Accounts/AccountName.tsx';
 import {TransactionEntryForm, TransactionEntryFormValues} from '@/src/Transactions/TransactionEntryForm.tsx';
 import {TransactionsPicker} from '@/src/Transactions/TransactionsPicker.tsx';
 import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
@@ -17,9 +18,10 @@ import {useTranslation} from 'react-i18next';
 
 const columnHelper = createColumnHelper<DataTableFeatures, CreateOrUpdateTransactionRequest>();
 
-type TransactionsTableInputProps = {
+export type TransactionsTableInputProps = {
     value: CreateOrUpdateTransactionRequest[];
     onChange: (value: CreateOrUpdateTransactionRequest[]) => void;
+    onSavedRowDelete?: (row: CreateOrUpdateTransactionRequest) => Promise<boolean>;
 };
 
 export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) => {
@@ -75,7 +77,11 @@ export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) =
         setIsEntryOpen(false);
     };
 
-    const deleteTransaction = (row: CreateOrUpdateTransactionRequest) => {
+    const deleteTransaction = async (row: CreateOrUpdateTransactionRequest) => {
+        if (row.journalId != null && props.onSavedRowDelete && !(await props.onSavedRowDelete(row))) {
+            return;
+        }
+
         props.onChange(props.value.filter((candidate) => candidate.id !== row.id));
         setRowSelection({});
     };
@@ -91,7 +97,8 @@ export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) =
         }),
         columnHelper.accessor((transaction) => accounts.find((account) => account.id === transaction.accountId)?.name ?? '', {
             id: 'account',
-            header: t('transactions.columns.account')
+            header: t('transactions.columns.account'),
+            cell: (info) => <AccountName account={accounts.find((account) => account.id === info.row.original.accountId)}/>
         }),
         columnHelper.accessor('amount', {
             header: t('transactions.columns.amount'),

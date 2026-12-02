@@ -61,15 +61,14 @@ export const Transactions: FC = () => {
         invoke<Journal[]>('read_journals').then(journals => setTransactions(toRows(journals))).catch(showError);
     }, []);
 
-    const editNonJournalTransaction = usePortfolioNavHandler(PortfolioMenuEvent.transaction_edit, {
+    const editNonJournalTransaction = usePortfolioNavHandler(PortfolioMenuEvent.transaction_entry_edit, {
         enabled: Boolean(selected && selected.journal == null),
         params: selected ? [selected.id] : []
     });
 
-    const editJournalTransaction = usePortfolioNavHandler(PortfolioMenuEvent.journal_edit, {
+    const editJournalTransaction = usePortfolioNavHandler(PortfolioMenuEvent.transaction_edit, {
         enabled: Boolean(selected && selected.journal),
-        params: selected && selected.journal ? [selected.journal.id as string] : [],
-        query: {mode: 'detailed'}
+        params: selected && selected.journal ? [selected.journal.id as string] : []
     });
 
     const editTransaction = (row: TransactionRow) => {

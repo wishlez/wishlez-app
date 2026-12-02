@@ -28,7 +28,11 @@ impl TryFrom<&Row<'_>> for Account {
     }
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize), serde(rename_all = "kebab-case"))]
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize),
+    serde(rename_all = "kebab-case")
+)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
 pub enum BuiltinAccountId {
     CashExpenses,

@@ -1,7 +1,7 @@
 use super::WishlezError;
 use super::sql::*;
+use super::tag_models::MapTags;
 use super::transaction_models;
-use super::transaction_models::MapTags;
 use super::transaction_tag::*;
 use super::transaction_tag_models::*;
 use rusqlite::named_params;

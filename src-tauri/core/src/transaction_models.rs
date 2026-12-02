@@ -1,6 +1,5 @@
-use super::WishlezError;
 use super::account_models::Account;
-use super::transaction_tag::read_transaction_tags;
+use super::tag_models::WithTags;
 use rusqlite::Row;
 
 #[cfg_attr(
@@ -16,11 +15,6 @@ pub struct Transaction {
     pub date: String,
     pub account: Account,
     pub tags: Vec<String>,
-}
-
-pub trait MapTags {
-    type Output;
-    fn map_tags(self, tx: &rusqlite::Transaction) -> Result<Self::Output, WishlezError>;
 }
 
 impl TryFrom<&Row<'_>> for Transaction {
@@ -43,24 +37,13 @@ impl TryFrom<&Row<'_>> for Transaction {
     }
 }
 
-impl MapTags for Transaction {
-    type Output = Transaction;
-    fn map_tags(self, tx: &rusqlite::Transaction) -> Result<Transaction, WishlezError> {
-        let mut transaction = self;
-        transaction.tags = read_transaction_tags(tx, transaction.id.clone())?;
-        Ok(transaction)
+impl WithTags for Transaction {
+    fn tagged_id(&self) -> &str {
+        &self.id
     }
-}
 
-impl MapTags for Vec<Transaction> {
-    type Output = Vec<Transaction>;
-    fn map_tags(self, tx: &rusqlite::Transaction) -> Result<Vec<Transaction>, WishlezError> {
-        self.into_iter()
-            .map(|mut transaction| {
-                transaction.tags = read_transaction_tags(tx, transaction.id.clone())?;
-                Ok(transaction)
-            })
-            .collect()
+    fn set_tags(&mut self, tags: Vec<String>) {
+        self.tags = tags;
     }
 }
 
@@ -82,19 +65,13 @@ impl TryFrom<&Row<'_>> for TransactionExtended {
     }
 }
 
-impl MapTags for Vec<TransactionExtended> {
-    type Output = Vec<TransactionExtended>;
-    fn map_tags(
-        self,
-        tx: &rusqlite::Transaction,
-    ) -> Result<Vec<TransactionExtended>, WishlezError> {
-        self.into_iter()
-            .map(|mut transaction_extended| {
-                transaction_extended.transaction.tags =
-                    read_transaction_tags(tx, transaction_extended.transaction.id.clone())?;
-                Ok(transaction_extended)
-            })
-            .collect::<Result<Vec<TransactionExtended>, WishlezError>>()
+impl WithTags for TransactionExtended {
+    fn tagged_id(&self) -> &str {
+        &self.transaction.id
+    }
+
+    fn set_tags(&mut self, tags: Vec<String>) {
+        self.transaction.tags = tags;
     }
 }
 

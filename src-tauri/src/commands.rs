@@ -31,6 +31,7 @@ macro_rules! extend_core_commands {
             $crate::commands::delete_tag,
             //
             $crate::commands::read_journals,
+            $crate::commands::read_journal,
             $crate::commands::create_journal,
             $crate::commands::update_journal,
             $crate::commands::delete_journal,
@@ -59,6 +60,7 @@ core_command!(tag::update_tag(name: String, request: CreateOrUpdateTagRequest) -
 core_command!(tag::delete_tag(name: String) -> ());
 
 core_command!(journal::read_journals() -> Vec<Journal>);
+core_command!(journal::read_journal(id: String) -> Journal);
 core_command!(journal::create_journal(request: CreateOrUpdateJournalRequest) -> ());
 core_command!(journal::update_journal(request: CreateOrUpdateJournalRequest) -> ());
 core_command!(journal::delete_journal(id: String) -> ());

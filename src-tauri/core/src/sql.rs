@@ -19,6 +19,7 @@ pub const DELETE_TAG: &str = include_str!("sql/delete_tag.sql");
 
 pub const INSERT_JOURNAL: &str = include_str!("sql/insert_journal.sql");
 pub const SELECT_JOURNALS: &str = include_str!("sql/select_journals.sql");
+pub const SELECT_JOURNAL: &str = include_str!("sql/select_journal.sql");
 pub const UPDATE_JOURNAL: &str = include_str!("sql/update_journal.sql");
 pub const DELETE_JOURNAL: &str = include_str!("sql/delete_journal.sql");
 

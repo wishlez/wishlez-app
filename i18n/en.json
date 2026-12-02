@@ -69,7 +69,7 @@
   },
   "transactions": {
     "list_title": "Transactions",
-    "account_one": "{{name}}",
+    "account_one": "<accountName />",
     "account_other": "Many",
     "add_transaction": "Add Transaction",
     "add_existing_transactions": "Add Existing Transactions",
@@ -108,7 +108,9 @@
     },
     "delete_transaction": "Delete Transaction...",
     "edit_transaction": "Edit Transaction...",
-    "edit_title": "Edit \"{{description}}\""
+    "edit_title": "Edit \"{{description}}\"",
+    "detach_title": "Remove from journal",
+    "detach_confirmation": "\"{{description}}\" will be removed from this journal now and become a standalone transaction. Continue?"
   },
   "launcher": {
     "create": "Create",

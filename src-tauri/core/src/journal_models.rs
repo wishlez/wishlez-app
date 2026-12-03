@@ -15,12 +15,12 @@ pub struct Journal {
     pub transactions: Vec<Transaction>,
 }
 
-pub trait MapTransactions {
-    fn map_transactions(self) -> Vec<Journal>;
+pub trait IntoJournals {
+    fn into_journals(self) -> Vec<Journal>;
 }
 
-impl MapTransactions for Vec<TransactionExtended> {
-    fn map_transactions(self) -> Vec<Journal> {
+impl IntoJournals for Vec<TransactionExtended> {
+    fn into_journals(self) -> Vec<Journal> {
         let mut journals: Vec<Journal> = Vec::new();
 
         for flat in self {

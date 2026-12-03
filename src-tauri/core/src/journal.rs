@@ -1,6 +1,6 @@
 use super::WishlezError;
 use super::journal_models;
-use super::journal_models::MapTransactions;
+use super::journal_models::IntoJournals;
 use super::sql::*;
 use super::tag_models::MapTags;
 use super::traits::WithNewId;
@@ -46,7 +46,7 @@ pub fn read_journals(tx: &rusqlite::Transaction) -> Result<Vec<Journal>, Wishlez
         .query_map([], |row| TransactionExtended::try_from(row))?
         .collect::<Result<Vec<TransactionExtended>, _>>()?
         .map_tags(tx)?
-        .map_transactions();
+        .into_journals();
 
     Ok(result)
 }
@@ -59,7 +59,7 @@ pub fn read_journal(tx: &rusqlite::Transaction, id: String) -> Result<Journal, W
         })?
         .collect::<Result<Vec<TransactionExtended>, _>>()?
         .map_tags(tx)?
-        .map_transactions()
+        .into_journals()
         .into_iter()
         .next()
         .ok_or(rusqlite::Error::QueryReturnedNoRows)?;

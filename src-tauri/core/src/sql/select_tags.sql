@@ -1,3 +1,3 @@
-SELECT name, (SELECT COUNT(*) FROM transactions_tags tt WHERE tt.tag = tags.name) AS transaction_count
+SELECT name
 FROM tags
 ORDER BY name;

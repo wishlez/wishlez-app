@@ -1,7 +1,6 @@
 use crate::error::WishlezError;
 use rusqlite::Connection;
-
-const SCHEMA_VERSION: i32 = 1;
+use wishlez_core::portfolio::SCHEMA_VERSION;
 
 pub struct Portfolio {
     conn: Connection,

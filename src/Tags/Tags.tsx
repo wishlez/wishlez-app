@@ -23,7 +23,10 @@ export const Tags: FC = () => {
 
     const columns = useMemo(() => columnHelper.columns([
         columnHelper.accessor('name', {header: t('tags.columns.name')}),
-        columnHelper.accessor('transactionCount', {header: t('tags.columns.transactions')})
+        columnHelper.accessor(tag => tag.transactions?.length, {
+            id: 'transactions',
+            header: t('tags.columns.transactions')
+        })
     ]), [t]);
 
     const selected = tags.find(tag => rowSelection[tag.name]);
@@ -37,7 +40,7 @@ export const Tags: FC = () => {
     const deleteTag = useCallback(async () => {
         if (selected == null) return;
 
-        if (await ask(t('tags.delete_confirmation', {tagName: selected.name, count: selected.transactionCount}), {
+        if (await ask(t('tags.delete_confirmation', {tagName: selected.name, count: selected.transactions?.length}), {
             title: t('tags.delete_title'),
             kind: 'error',
             okLabel: t('common.delete'),

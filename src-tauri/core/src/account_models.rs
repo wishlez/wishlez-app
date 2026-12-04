@@ -1,5 +1,8 @@
+use super::WithNewId;
 use super::account_type_models::*;
-use super::traits::WithNewId;
+use super::sql::*;
+use super::transaction_models::Transaction;
+use super::transaction_traits::WithTransactions;
 use rusqlite::Row;
 
 #[cfg_attr(
@@ -13,6 +16,7 @@ pub struct Account {
     pub name: String,
     pub account_type: AccountType,
     pub is_built_in: bool,
+    pub transactions: Option<Vec<Transaction>>,
 }
 
 impl TryFrom<&Row<'_>> for Account {
@@ -24,7 +28,20 @@ impl TryFrom<&Row<'_>> for Account {
             name: row.get("name")?,
             account_type: row.get("account_type")?,
             is_built_in: row.get("is_built_in")?,
+            transactions: None,
         })
+    }
+}
+
+impl WithTransactions for Account {
+    const SELECT_TRANSACTIONS: &'static str = SELECT_TRANSACTIONS_OF_ACCOUNT;
+
+    fn owner_id(&self) -> Option<&str> {
+        Some(&self.id)
+    }
+
+    fn set_transactions(&mut self, transactions: Vec<Transaction>) {
+        self.transactions = Some(transactions);
     }
 }
 

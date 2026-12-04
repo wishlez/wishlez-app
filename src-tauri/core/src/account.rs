@@ -1,7 +1,7 @@
 use super::WishlezError;
+use super::WithNewId;
 use super::account_models;
 use super::sql::*;
-use super::traits::WithNewId;
 use rusqlite::named_params;
 
 pub use account_models::{Account, CreateOrUpdateAccountRequest};

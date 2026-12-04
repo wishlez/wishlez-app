@@ -8,7 +8,7 @@ type TransactionAccountProps = {
 };
 
 export const TransactionAccount: FC<TransactionAccountProps> = ({transactions}) => {
-    const names = new Map(transactions.map(tx => [tx.account.id, tx.account]));
+    const names = new Map(transactions.map(tx => [tx.account?.id, tx.account]));
 
     return (
         <Trans

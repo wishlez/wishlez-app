@@ -1,7 +1,8 @@
-use super::traits::WithNewId;
-use super::transaction_models::{
-    CreateOrUpdateTransactionRequest, Transaction, TransactionExtended,
-};
+use super::WithNewId;
+use super::sql::*;
+use super::transaction_models::{CreateOrUpdateTransactionRequest, Transaction};
+use super::transaction_traits::WithTransactions;
+use rusqlite::Row;
 
 #[cfg_attr(
     feature = "serde",
@@ -12,32 +13,30 @@ use super::transaction_models::{
 pub struct Journal {
     pub id: Option<String>,
     pub description: Option<String>,
-    pub transactions: Vec<Transaction>,
+    pub transactions: Option<Vec<Transaction>>,
 }
 
-pub trait IntoJournals {
-    fn into_journals(self) -> Vec<Journal>;
+impl TryFrom<&Row<'_>> for Journal {
+    type Error = rusqlite::Error;
+
+    fn try_from(row: &Row<'_>) -> Result<Self, Self::Error> {
+        Ok(Journal {
+            id: row.get("id")?,
+            description: row.get("description")?,
+            transactions: None,
+        })
+    }
 }
 
-impl IntoJournals for Vec<TransactionExtended> {
-    fn into_journals(self) -> Vec<Journal> {
-        let mut journals: Vec<Journal> = Vec::new();
+impl WithTransactions for Journal {
+    const SELECT_TRANSACTIONS: &'static str = SELECT_TRANSACTIONS_OF_JOURNAL;
 
-        for flat in self {
-            let transaction = flat.transaction;
+    fn owner_id(&self) -> Option<&str> {
+        self.id.as_deref()
+    }
 
-            if let Some(journal) = journals.iter_mut().find(|j| j.id == flat.journal_id) {
-                journal.transactions.push(transaction);
-            } else {
-                journals.push(Journal {
-                    id: flat.journal_id,
-                    description: flat.journal_description,
-                    transactions: vec![transaction],
-                });
-            }
-        }
-
-        journals
+    fn set_transactions(&mut self, transactions: Vec<Transaction>) {
+        self.transactions = Some(transactions);
     }
 }
 

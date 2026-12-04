@@ -1,5 +1,8 @@
 use super::account_models::Account;
-use super::tag_models::WithTags;
+use super::account_traits::WithAccount;
+use super::journal_models::Journal;
+use super::tag_traits::WithTags;
+use super::journal_traits::WithJournal;
 use rusqlite::Row;
 
 #[cfg_attr(
@@ -13,8 +16,11 @@ pub struct Transaction {
     pub description: String,
     pub amount: i64,
     pub date: String,
-    pub account: Account,
-    pub tags: Vec<String>,
+    pub account_id: String,
+    pub journal_id: Option<String>,
+    pub tags: Option<Vec<String>>,
+    pub account: Option<Account>,
+    pub journal: Option<Journal>,
 }
 
 impl TryFrom<&Row<'_>> for Transaction {
@@ -26,13 +32,11 @@ impl TryFrom<&Row<'_>> for Transaction {
             description: row.get("description")?,
             amount: row.get("amount")?,
             date: row.get("date")?,
-            account: Account {
-                id: row.get("account_id")?,
-                name: row.get("account_name")?,
-                account_type: row.get("account_type")?,
-                is_built_in: row.get("account_is_built_in")?,
-            },
-            tags: vec![],
+            account_id: row.get("account_id")?,
+            journal_id: row.get("journal_id")?,
+            tags: None,
+            account: None,
+            journal: None,
         })
     }
 }
@@ -43,35 +47,27 @@ impl WithTags for Transaction {
     }
 
     fn set_tags(&mut self, tags: Vec<String>) {
-        self.tags = tags;
+        self.tags = Some(tags);
     }
 }
 
-pub struct TransactionExtended {
-    pub journal_id: Option<String>,
-    pub journal_description: Option<String>,
-    pub transaction: Transaction,
-}
+impl WithAccount for Transaction {
+    fn account_id(&self) -> &str {
+        &self.account_id
+    }
 
-impl TryFrom<&Row<'_>> for TransactionExtended {
-    type Error = rusqlite::Error;
-
-    fn try_from(row: &Row<'_>) -> Result<Self, Self::Error> {
-        Ok(TransactionExtended {
-            journal_id: row.get("journal_id")?,
-            journal_description: row.get("journal_description")?,
-            transaction: Transaction::try_from(row)?,
-        })
+    fn set_account(&mut self, account: Account) {
+        self.account = Some(account);
     }
 }
 
-impl WithTags for TransactionExtended {
-    fn tagged_id(&self) -> &str {
-        &self.transaction.id
+impl WithJournal for Transaction {
+    fn journal_id(&self) -> Option<&str> {
+        self.journal_id.as_deref()
     }
 
-    fn set_tags(&mut self, tags: Vec<String>) {
-        self.transaction.tags = tags;
+    fn set_journal(&mut self, journal: Journal) {
+        self.journal = Some(journal);
     }
 }
 

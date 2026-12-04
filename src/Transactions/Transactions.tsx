@@ -23,8 +23,8 @@ const columnHelper = createColumnHelper<DataTableFeatures, TransactionRow>();
 
 const toRows = (journals: Journal[]): TransactionRow[] =>
     journals.flatMap((journal): TransactionRow[] => journal.id == null
-        ? journal.transactions.map(tx => ({id: tx.id, journal: null, transactions: [tx]}))
-        : [{id: journal.id, journal, transactions: journal.transactions}]);
+        ? journal.transactions?.map(tx => ({id: tx.id, journal: null, transactions: [tx]})) ?? []
+        : [{id: journal.id, journal, transactions: journal.transactions ?? []}]);
 
 export const Transactions: FC = () => {
     const {t} = useTranslation();
@@ -100,9 +100,9 @@ export const Transactions: FC = () => {
             description: orphan.description,
             amount: orphan.amount,
             date: orphan.date,
-            accountId: orphan.account.id,
+            accountId: orphan.accountId,
             journalId: null,
-            approvedTags: orphan.tags
+            approvedTags: orphan.tags ?? []
         }, BuiltInAccountIds[orphan.amount < 0 ? 'cash-expenses' : 'cash-incomes']);
 
         try {

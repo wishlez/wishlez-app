@@ -31,7 +31,7 @@ export const TransactionsPicker: FC<TransactionsPickerProps> = (props) => {
         }
         setRowSelection({});
         setTransactions([]);
-        invoke<Transaction[]>('read_non_journal_transactions').then(setTransactions).catch(showError);
+        invoke<Transaction[]>('read_transactions_without_journal').then(setTransactions).catch(showError);
     }, [props.open]);
 
     const available = transactions.filter((transaction) => !props.excludeIds.includes(transaction.id));
@@ -45,7 +45,7 @@ export const TransactionsPicker: FC<TransactionsPickerProps> = (props) => {
             header: t('transactions.columns.date'),
             cell: (info) => <DateText>{info.getValue()}</DateText>
         }),
-        columnHelper.accessor((transaction) => transaction.account.name, {
+        columnHelper.accessor((transaction) => transaction.account?.name, {
             id: 'account',
             header: t('transactions.columns.account'),
             cell: (info) => <AccountName account={info.row.original.account}/>

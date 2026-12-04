@@ -1,6 +1,7 @@
 use super::WishlezError;
 use super::sql::*;
 use super::tag_models;
+use super::transaction_traits::MapTransactions;
 use rusqlite::named_params;
 
 pub use tag_models::{CreateOrUpdateTagRequest, Tag};
@@ -20,7 +21,8 @@ pub fn read_tags(tx: &rusqlite::Transaction) -> Result<Vec<Tag>, WishlezError> {
     let mut stmt = tx.prepare(SELECT_TAGS)?;
     let tags = stmt
         .query_map([], |row| Tag::try_from(row))?
-        .collect::<Result<Vec<Tag>, _>>()?;
+        .collect::<Result<Vec<Tag>, _>>()?
+        .map_transactions(tx)?;
 
     Ok(tags)
 }

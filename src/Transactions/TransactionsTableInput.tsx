@@ -51,9 +51,9 @@ export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) =
                 description: transaction.description,
                 amount: transaction.amount,
                 date: transaction.date,
-                accountId: transaction.account.id,
+                accountId: transaction.accountId,
                 journalId: null,
-                approvedTags: transaction.tags
+                approvedTags: transaction.tags ?? []
             }))
         ]);
     };

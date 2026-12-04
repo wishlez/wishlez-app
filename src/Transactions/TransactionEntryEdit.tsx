@@ -28,7 +28,7 @@ export const TransactionEntryEdit: FC = () => {
                     key={transaction.id}
                     defaultValues={{
                         description: transaction.description,
-                        accountId: transaction.account.id,
+                        accountId: transaction.accountId,
                         date: new Date(transaction.date),
                         amount: Math.abs(transaction.amount) / 100,
                         type: transaction.amount >= 0 ? 'credit' : 'debit'
@@ -41,7 +41,7 @@ export const TransactionEntryEdit: FC = () => {
                             date: values.date.toISOString(),
                             accountId: values.accountId,
                             journalId: null,
-                            approvedTags: transaction.tags
+                            approvedTags: transaction.tags ?? []
                         };
                         await invoke('update_transaction', {request});
                         navigate(`/${PortfolioMenuEvent.transaction_list}`);

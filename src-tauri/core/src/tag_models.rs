@@ -1,5 +1,6 @@
-use super::WishlezError;
-use super::transaction_tag::read_transaction_tags;
+use super::sql::*;
+use super::transaction_models::Transaction;
+use super::transaction_traits::WithTransactions;
 use rusqlite::Row;
 
 #[cfg_attr(
@@ -10,7 +11,7 @@ use rusqlite::Row;
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
 pub struct Tag {
     pub name: String,
-    pub transaction_count: i64,
+    pub transactions: Option<Vec<Transaction>>,
 }
 
 impl TryFrom<&Row<'_>> for Tag {
@@ -19,8 +20,20 @@ impl TryFrom<&Row<'_>> for Tag {
     fn try_from(row: &Row) -> Result<Self, Self::Error> {
         Ok(Tag {
             name: row.get("name")?,
-            transaction_count: row.get("transaction_count")?,
+            transactions: None,
         })
+    }
+}
+
+impl WithTransactions for Tag {
+    const SELECT_TRANSACTIONS: &'static str = SELECT_TRANSACTIONS_OF_TAGS;
+
+    fn owner_id(&self) -> Option<&str> {
+        Some(&self.name)
+    }
+
+    fn set_transactions(&mut self, transactions: Vec<Transaction>) {
+        self.transactions = Some(transactions);
     }
 }
 
@@ -33,30 +46,4 @@ impl TryFrom<&Row<'_>> for Tag {
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
 pub struct CreateOrUpdateTagRequest {
     pub name: String,
-}
-
-pub trait WithTags {
-    fn tagged_id(&self) -> &str;
-    fn set_tags(&mut self, tags: Vec<String>);
-}
-
-pub trait MapTags {
-    type Output;
-    fn map_tags(self, tx: &rusqlite::Transaction) -> Result<Self::Output, WishlezError>;
-}
-
-impl<Item: WithTags> MapTags for Item {
-    type Output = Item;
-    fn map_tags(mut self, tx: &rusqlite::Transaction) -> Result<Item, WishlezError> {
-        let tags = read_transaction_tags(tx, self.tagged_id().to_string())?;
-        self.set_tags(tags);
-        Ok(self)
-    }
-}
-
-impl<Item: WithTags> MapTags for Vec<Item> {
-    type Output = Vec<Item>;
-    fn map_tags(self, tx: &rusqlite::Transaction) -> Result<Vec<Item>, WishlezError> {
-        self.into_iter().map(|item| item.map_tags(tx)).collect()
-    }
 }

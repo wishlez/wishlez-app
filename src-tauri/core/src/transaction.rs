@@ -1,6 +1,7 @@
 use super::WishlezError;
+use super::account_traits::MapAccount;
 use super::sql::*;
-use super::tag_models::MapTags;
+use super::tag_traits::MapTags;
 use super::transaction_models;
 use super::transaction_tag::*;
 use super::transaction_tag_models::*;
@@ -24,14 +25,15 @@ pub fn create_transactions(
     Ok(())
 }
 
-pub fn read_non_journal_transactions(
+pub fn read_transactions_without_journal(
     tx: &rusqlite::Transaction,
 ) -> Result<Vec<Transaction>, WishlezError> {
-    let mut stmt = tx.prepare(SELECT_NON_JOURNAL_TRANSACTIONS)?;
+    let mut stmt = tx.prepare(SELECT_TRANSACTIONS_WITHOUT_JOURNAL)?;
     let transactions = stmt
         .query_map([], |row| Transaction::try_from(row))?
         .collect::<Result<Vec<Transaction>, _>>()?
-        .map_tags(tx)?;
+        .map_tags(tx)?
+        .map_account(tx)?;
 
     Ok(transactions)
 }
@@ -45,7 +47,8 @@ pub fn read_transaction(
         .query_row(named_params! { ":id": &id }, |row| {
             Transaction::try_from(row)
         })?
-        .map_tags(tx)?;
+        .map_tags(tx)?
+        .map_account(tx)?;
 
     Ok(transaction)
 }

@@ -46,15 +46,15 @@ export const TransactionEdit: FC = () => {
                     key={journal.id}
                     defaultValues={{
                         description: journal.description ?? '',
-                        transactions: journal.transactions.map((transaction) => ({
+                        transactions: journal.transactions?.map((transaction) => ({
                             id: transaction.id,
                             description: transaction.description,
                             amount: transaction.amount,
                             date: transaction.date,
-                            accountId: transaction.account.id,
+                            accountId: transaction.accountId,
                             journalId: journal.id,
-                            approvedTags: transaction.tags
-                        }))
+                            approvedTags: transaction.tags ?? []
+                        })) ?? []
                     }}
                     onSubmit={async (values) => {
                         const request: CreateOrUpdateJournalRequest = {

@@ -4,7 +4,7 @@ import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';
 import type {Account} from '@/components/types/Account.ts';
 import {Button} from '@/components/ui/button.tsx';
-import {ContextMenuItem} from '@/components/ui/context-menu.tsx';
+import {ContextMenuItem, ContextMenuSeparator} from '@/components/ui/context-menu.tsx';
 import {Tabs, TabsList, TabsTrigger} from '@/components/ui/tabs.tsx';
 import {PortfolioMenuEvent, usePortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
@@ -18,10 +18,12 @@ import {useTranslation} from 'react-i18next';
 
 const columnHelper = createColumnHelper<DataTableFeatures, Account>();
 
+type TabKey = 'user' | 'builtin' | 'all';
+
 export const Accounts: FC = () => {
     const {t} = useTranslation();
     const [accounts, setAccounts] = useState<Account[]>([]);
-    const [activeTab, setActiveTab] = useState<'user' | 'builtin' | 'all'>('user');
+    const [activeTab, setActiveTab] = useState<TabKey>('user');
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
     const columns = useMemo(() => columnHelper.columns([
@@ -69,6 +71,11 @@ export const Accounts: FC = () => {
         params: selected ? [selected.id] : []
     });
 
+    const openAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_details, {
+        enabled: Boolean(selected),
+        params: selected ? [selected.id] : []
+    });
+
     useEffect(loadAccounts, [loadAccounts]);
     usePortfolioMenuEvent(PortfolioMenuEvent.account_delete, deleteAccount);
     usePortfolioMenuEvent(PortfolioMenuEvent.account_edit, editAccount);
@@ -76,7 +83,7 @@ export const Accounts: FC = () => {
     usePortfolioNavToggle(PortfolioMenuEvent.account_delete, selected != null && !selected.isBuiltIn);
 
     return (
-        <Tabs defaultValue={activeTab} onValueChange={(value) => setActiveTab(value)}>
+        <Tabs value={activeTab} onValueChange={(value: TabKey) => setActiveTab(value)}>
             <Layout
                 title={t('accounts.list_title')}
                 views={
@@ -99,10 +106,12 @@ export const Accounts: FC = () => {
                     getRowId={account => account.id}
                     rowSelection={rowSelection}
                     onRowSelectionChange={setRowSelection}
-                    onRowDoubleClick={editAccount}
+                    onRowDoubleClick={openAccount}
                     rowMenu={(account) => (
                         <>
+                            <ContextMenuItem onClick={openAccount}>{t('accounts.view_account')}</ContextMenuItem>
                             <ContextMenuItem onClick={editAccount}>{t('accounts.edit_account')}</ContextMenuItem>
+                            <ContextMenuSeparator/>
                             <ContextMenuItem variant={'destructive'} disabled={account.isBuiltIn} onClick={deleteAccount}>{t('accounts.delete_account')}</ContextMenuItem>
                         </>
                     )}

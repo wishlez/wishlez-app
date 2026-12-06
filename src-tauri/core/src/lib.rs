@@ -13,10 +13,10 @@ mod transaction_traits;
 
 pub mod account;
 pub mod journal;
+mod journal_traits;
 pub mod portfolio;
 pub mod tag;
 pub mod transaction;
-mod journal_traits;
 
 pub(crate) use id_traits::WithNewId;
 pub(crate) type WishlezError = rusqlite::Error;

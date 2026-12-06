@@ -21,7 +21,7 @@ export type TransactionDetailedFormValues = z.infer<typeof schema>;
 
 type TransactionDetailedFormProps = {
     onSubmit: (values: TransactionDetailedFormValues) => Promise<void>;
-    defaultValues?: TransactionDetailedFormValues;
+    defaultValues?: Partial<TransactionDetailedFormValues>;
     submitButtonText: string;
     onSavedRowDelete?: TransactionsTableInputProps['onSavedRowDelete'];
 };
@@ -37,7 +37,7 @@ export const TransactionDetailedForm: FC<TransactionDetailedFormProps> = (props)
         formState: {errors, isSubmitting}
     } = useForm<TransactionDetailedFormValues>({
         resolver: zodResolver(schema),
-        defaultValues: props.defaultValues ?? {description: '', transactions: []}
+        defaultValues: {description: '', transactions: [], ...props.defaultValues}
     });
 
     const onSubmit = handleSubmit(async (values) => {

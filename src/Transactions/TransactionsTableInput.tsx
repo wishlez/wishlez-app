@@ -1,6 +1,4 @@
 import {AmountText} from '@/components/AmountText.tsx';
-import {DataTable, DataTableFeatures} from '@/components/DataTable.tsx';
-import {DateText} from '@/components/DateText.tsx';
 import {showError} from '@/components/showError.ts';
 import type {Account} from '@/components/types/Account.ts';
 import type {CreateOrUpdateTransactionRequest} from '@/components/types/CreateOrUpdateTransactionRequest.ts';
@@ -8,21 +6,29 @@ import {Transaction} from '@/components/types/Transaction.ts';
 import {Button} from '@/components/ui/button.tsx';
 import {ContextMenuItem} from '@/components/ui/context-menu.tsx';
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog.tsx';
-import {AccountName} from '@/src/Accounts/AccountName.tsx';
 import {TransactionEntryForm, TransactionEntryFormValues} from '@/src/Transactions/TransactionEntryForm.tsx';
 import {TransactionsPicker} from '@/src/Transactions/TransactionsPicker.tsx';
-import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
+import {TransactionsTable} from '@/src/Transactions/TransactionsTable.tsx';
+import {RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
 import {FC, useEffect, useMemo, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-
-const columnHelper = createColumnHelper<DataTableFeatures, CreateOrUpdateTransactionRequest>();
 
 export type TransactionsTableInputProps = {
     value: CreateOrUpdateTransactionRequest[];
     onChange: (value: CreateOrUpdateTransactionRequest[]) => void;
     onSavedRowDelete?: (row: CreateOrUpdateTransactionRequest) => Promise<boolean>;
 };
+
+const toCreateOrUpdateTransactionRequest = (transaction: Transaction): CreateOrUpdateTransactionRequest => ({
+    id: transaction.id,
+    description: transaction.description,
+    amount: transaction.amount,
+    date: transaction.date,
+    accountId: transaction.accountId,
+    journalId: transaction.journalId,
+    approvedTags: transaction.tags ?? []
+});
 
 export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) => {
     const {t} = useTranslation();
@@ -38,23 +44,23 @@ export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) =
 
     const total = props.value.reduce((sum, transaction) => sum + transaction.amount, 0);
 
-    const openEntry = (row: CreateOrUpdateTransactionRequest | null) => {
-        setEditing(row);
+    const displayRows: Transaction[] = useMemo(() => props.value.map((transaction) => ({
+        ...transaction,
+        id: transaction.id!,
+        account: accounts.find((account) => account.id === transaction.accountId) ?? null,
+        journal: null,
+        tags: transaction.approvedTags
+    })), [props.value, accounts]);
+
+    const openEntry = (row: Transaction | null) => {
+        setEditing(row && toCreateOrUpdateTransactionRequest(row));
         setIsEntryOpen(true);
     };
 
     const addExisting = (selected: Transaction[]) => {
         props.onChange([
             ...props.value,
-            ...selected.map((transaction): CreateOrUpdateTransactionRequest => ({
-                id: transaction.id,
-                description: transaction.description,
-                amount: transaction.amount,
-                date: transaction.date,
-                accountId: transaction.accountId,
-                journalId: null,
-                approvedTags: transaction.tags ?? []
-            }))
+            ...selected.map(toCreateOrUpdateTransactionRequest)
         ]);
     };
 
@@ -77,8 +83,9 @@ export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) =
         setIsEntryOpen(false);
     };
 
-    const deleteTransaction = async (row: CreateOrUpdateTransactionRequest) => {
-        if (row.journalId != null && props.onSavedRowDelete && !(await props.onSavedRowDelete(row))) {
+    const deleteTransaction = async (row: Transaction) => {
+        const request = toCreateOrUpdateTransactionRequest(row);
+        if (row.journalId != null && props.onSavedRowDelete && !(await props.onSavedRowDelete(request))) {
             return;
         }
 
@@ -86,33 +93,10 @@ export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) =
         setRowSelection({});
     };
 
-    const columns = useMemo(() => columnHelper.columns([
-        columnHelper.accessor('description', {
-            header: t('transactions.columns.description'),
-            meta: {className: 'w-full max-w-0 truncate'}
-        }),
-        columnHelper.accessor('date', {
-            header: t('transactions.columns.date'),
-            cell: (info) => <DateText>{info.getValue()}</DateText>
-        }),
-        columnHelper.accessor((transaction) => accounts.find((account) => account.id === transaction.accountId)?.name ?? '', {
-            id: 'account',
-            header: t('transactions.columns.account'),
-            cell: (info) => <AccountName account={accounts.find((account) => account.id === info.row.original.accountId)}/>
-        }),
-        columnHelper.accessor('amount', {
-            header: t('transactions.columns.amount'),
-            cell: (info) => <AmountText>{info.getValue() / 100}</AmountText>,
-            meta: {className: 'text-right'}
-        })
-    ]), [t, accounts]);
-
     return (
         <div className={'flex flex-col gap-2'} onSubmit={(event) => event.stopPropagation()}>
-            <DataTable
-                columns={columns}
-                data={props.value}
-                getRowId={(transaction) => transaction.id!}
+            <TransactionsTable
+                transactions={displayRows}
                 rowSelection={rowSelection}
                 onRowSelectionChange={setRowSelection}
                 onRowDoubleClick={openEntry}

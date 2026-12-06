@@ -4,7 +4,7 @@ import {useCallback} from 'react';
 
 export const MenuEventPrefix = 'menu:';
 
-type FrontendMenuId = 'transaction_entry_edit';
+type FrontendMenuId = 'transaction_entry_edit' | 'account_details';
 
 export const PortfolioMenuEvent: {
     [key in MenuId | FrontendMenuId]: key
@@ -30,6 +30,7 @@ export const PortfolioMenuEvent: {
     transaction_quick_reconcile: 'transaction_quick_reconcile',
     transaction_reconcile: 'transaction_reconcile',
     //
+    account_details: 'account_details',
     transaction_entry_edit: 'transaction_entry_edit',
 };
 

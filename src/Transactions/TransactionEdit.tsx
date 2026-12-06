@@ -3,6 +3,7 @@ import {showError} from '@/components/showError.ts';
 import type {CreateOrUpdateJournalRequest} from '@/components/types/CreateOrUpdateJournalRequest.ts';
 import {CreateOrUpdateTransactionRequest} from '@/components/types/CreateOrUpdateTransactionRequest.ts';
 import type {Journal} from '@/components/types/Journal.ts';
+import {useNavParent} from '@/components/useNavParent.ts';
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {TransactionDetailedForm} from '@/src/Transactions/TransactionDetailedForm.tsx';
 import {invoke} from '@tauri-apps/api/core';
@@ -16,6 +17,8 @@ export const TransactionEdit: FC = () => {
     const navigate = useNavigate();
     const {id} = useParams();
     const [journal, setJournal] = useState<Journal | null>(null);
+    const parent = PortfolioMenuEvent.transaction_list;
+    const navParent = useNavParent(parent);
 
     useEffect(() => {
         invoke<Journal>('read_journal', {id})
@@ -40,7 +43,7 @@ export const TransactionEdit: FC = () => {
     }, [t]);
 
     return (
-        <Layout parent={PortfolioMenuEvent.transaction_list} title={t('transactions.edit_title', {description: journal?.description})}>
+        <Layout parent={parent} title={t('transactions.edit_title', {description: journal?.description})}>
             {journal && (
                 <TransactionDetailedForm
                     key={journal.id}
@@ -67,7 +70,7 @@ export const TransactionEdit: FC = () => {
                         };
 
                         await invoke('update_journal', {request});
-                        navigate(`/${PortfolioMenuEvent.transaction_list}`);
+                        navigate(navParent);
                     }}
                     onSavedRowDelete={detachTransaction}
                     submitButtonText={t('transactions.update_transaction')}

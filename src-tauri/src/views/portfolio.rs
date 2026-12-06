@@ -31,7 +31,7 @@ fn open_portfolio(app: &AppHandle, path: String, portfolio: Portfolio) -> tauri:
     )
     .title(format!("Wishlez - {}", path))
     .inner_size(1200.0, 800.0)
-    .min_inner_size(320.0, 480.0)
+    .min_inner_size(800.0, 600.0)
     .build();
 
     let window = match result {

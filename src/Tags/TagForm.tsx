@@ -13,10 +13,10 @@ const schema = z.object({
     name: z.string().trim().min(1).max(100)
 });
 
-type FormValues = z.infer<typeof schema>;
+type TagFormValues = z.infer<typeof schema>;
 type TagFormProps = {
-    onSubmit: (values: FormValues) => Promise<void>;
-    defaultValues?: FormValues;
+    onSubmit: (values: TagFormValues) => Promise<void>;
+    defaultValues?: Partial<TagFormValues>;
     submitButtonText: string;
 };
 
@@ -27,9 +27,9 @@ export const TagForm: FC<TagFormProps> = (props) => {
         handleSubmit,
         reset,
         formState: {errors, isSubmitting}
-    } = useForm<FormValues>({
+    } = useForm<TagFormValues>({
         resolver: zodResolver(schema),
-        defaultValues: props.defaultValues ?? {name: ''}
+        defaultValues: {name: '', ...props.defaultValues}
     });
 
     const onSubmit = handleSubmit(async (values) => {

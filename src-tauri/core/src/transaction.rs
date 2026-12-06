@@ -6,7 +6,6 @@ use super::transaction_models;
 use super::transaction_tag::*;
 use super::transaction_tag_models::*;
 use rusqlite::named_params;
-
 pub use transaction_models::{CreateOrUpdateTransactionRequest, Transaction};
 
 pub fn create_transactions(

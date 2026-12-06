@@ -14,9 +14,10 @@ export const TransactionRowWarning: FC<{ row: TransactionRow }> = ({row}) => {
                 aria-label={message}
                 title={message}
                 className={'size-5 text-yellow-500'}
+                stroke={2}
             />
         );
-    } else if (row.transactions.reduce((sum, tx) => sum + Number(tx.amount), 0) !== 0) {
+    } else if (row.transactions.reduce((sum, transaction) => sum + Number(transaction.amount), 0) !== 0) {
         const message = t('transactions.warning.unbalanced');
 
         return (
@@ -24,6 +25,7 @@ export const TransactionRowWarning: FC<{ row: TransactionRow }> = ({row}) => {
                 aria-label={message}
                 title={message}
                 className={'size-5 text-yellow-500'}
+                stroke={2}
             />
         );
     }

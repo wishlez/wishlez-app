@@ -2,9 +2,9 @@ use super::WishlezError;
 use super::WithNewId;
 use super::account_models;
 use super::sql::*;
-use rusqlite::named_params;
-
+use super::transaction_traits::{MapTransactions, TransactionInclude};
 pub use account_models::{Account, CreateOrUpdateAccountRequest};
+use rusqlite::named_params;
 
 pub fn create_account(
     tx: &rusqlite::Transaction,
@@ -36,6 +36,15 @@ pub fn read_account(tx: &rusqlite::Transaction, id: String) -> Result<Account, W
     tx.query_row(SELECT_ACCOUNT, named_params!(":id": &id), |row| {
         Account::try_from(row)
     })
+}
+
+pub fn read_account_details(
+    tx: &rusqlite::Transaction,
+    id: String,
+) -> Result<Account, WishlezError> {
+    let account =
+        read_account(tx, id)?.map_transactions_including(tx, &TransactionInclude::new().tags())?;
+    Ok(account)
 }
 
 pub fn update_account(

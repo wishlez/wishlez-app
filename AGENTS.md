@@ -15,6 +15,8 @@ below; do not assume or document legacy-repo details (the user provides that con
 - Build UI in small steps.
 - The shadcn MCP (`@shadcn` registry) is installed; generated components live in `components/ui/`. Follow the
   `shadcn-ui` and `tailwind` skills.
+- `DataTable` selects the row on right-click (`onContextMenu`), so row-menu actions that use the selected row are
+  correct. Don't flag this in review.
 
 ## Backend
 

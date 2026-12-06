@@ -6,9 +6,8 @@ use super::journal_traits::{IntoJournals, MapJournal};
 use super::sql::*;
 use super::transaction_models::Transaction;
 use super::transaction_traits::{MapTransactions, TransactionInclude};
-use rusqlite::named_params;
-
 pub use journal_models::{CreateOrUpdateJournalRequest, Journal};
+use rusqlite::named_params;
 
 pub fn create_journal(
     tx: &rusqlite::Transaction,
@@ -53,11 +52,13 @@ pub fn read_journals(tx: &rusqlite::Transaction) -> Result<Vec<Journal>, Wishlez
     Ok(result)
 }
 
-pub(super) fn read_journal_row(tx: &rusqlite::Transaction, id: String) -> Result<Journal, WishlezError> {
-    let journal = tx
-        .query_row(SELECT_JOURNAL, named_params! { ":id": &id }, |row| {
-            Journal::try_from(row)
-        })?;
+pub(super) fn read_journal_row(
+    tx: &rusqlite::Transaction,
+    id: String,
+) -> Result<Journal, WishlezError> {
+    let journal = tx.query_row(SELECT_JOURNAL, named_params! { ":id": &id }, |row| {
+        Journal::try_from(row)
+    })?;
 
     Ok(journal)
 }

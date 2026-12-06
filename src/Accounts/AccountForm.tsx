@@ -18,10 +18,10 @@ const schema = z.object({
     accountType: accountTypeSchema
 });
 
-type FormValues = z.infer<typeof schema>;
+type AccountFormValues = z.infer<typeof schema>;
 type AccountFormProps = {
-    onSubmit: (values: FormValues) => Promise<void>;
-    defaultValues?: FormValues;
+    onSubmit: (values: AccountFormValues) => Promise<void>;
+    defaultValues?: Partial<AccountFormValues>;
     submitButtonText: string;
     isBuiltIn?: boolean;
 };
@@ -34,9 +34,9 @@ export const AccountForm: FC<AccountFormProps> = (props) => {
         control,
         reset,
         formState: {errors, isSubmitting}
-    } = useForm<FormValues>({
+    } = useForm<AccountFormValues>({
         resolver: zodResolver(schema),
-        defaultValues: props.defaultValues ?? {name: '', accountType: 'Asset'}
+        defaultValues: {name: '', accountType: 'Asset', ...props.defaultValues}
     });
 
     const onSubmit = handleSubmit(async (values) => {

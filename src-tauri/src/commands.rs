@@ -20,6 +20,7 @@ macro_rules! extend_core_commands {
         $($handler)::+![
             $crate::commands::read_accounts,
             $crate::commands::read_account,
+            $crate::commands::read_account_details,
             $crate::commands::create_account,
             $crate::commands::update_account,
             $crate::commands::delete_account,
@@ -49,6 +50,7 @@ pub(crate) use extend_core_commands;
 
 core_command!(account::read_accounts() -> Vec<Account>);
 core_command!(account::read_account(id: String) -> Account);
+core_command!(account::read_account_details(id: String) -> Account);
 core_command!(account::create_account(request: CreateOrUpdateAccountRequest) -> ());
 core_command!(account::update_account(request: CreateOrUpdateAccountRequest) -> ());
 core_command!(account::delete_account(id: String) -> ());

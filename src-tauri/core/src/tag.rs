@@ -3,7 +3,6 @@ use super::sql::*;
 use super::tag_models;
 use super::transaction_traits::MapTransactions;
 use rusqlite::named_params;
-
 pub use tag_models::{CreateOrUpdateTagRequest, Tag};
 
 pub fn create_tag(

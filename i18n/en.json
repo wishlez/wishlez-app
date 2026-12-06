@@ -5,7 +5,8 @@
     "add": "Add",
     "reset": "Reset",
     "cancel": "Cancel",
-    "delete": "Delete"
+    "delete": "Delete",
+    "all": "All"
   },
   "errors": {
     "code": "An unknown error occurred",
@@ -31,6 +32,10 @@
     "all_accounts": "All Accounts",
     "create_account": "Create Account",
     "update_account": "Update Account",
+    "name": {
+      "account_one": "<accountName />",
+      "account_other": "Many"
+    },
     "form": {
       "name": "Account Name",
       "account_type": "Account Type",
@@ -42,13 +47,15 @@
     },
     "columns": {
       "name": "Name",
-      "type": "Type"
+      "type": "Type",
+      "balance": "Balance"
     },
     "delete_account": "Delete Account...",
     "delete_title": "Delete Account",
     "delete_confirmation": "Delete the account \"{{accountName}}\" and all its transactions? This action cannot be undone.",
     "edit_account": "Edit Account...",
-    "edit_title": "Edit \"{{accountName}}\""
+    "edit_title": "Edit \"{{accountName}}\"",
+    "view_account": "View Account"
   },
   "tags": {
     "list_title": "Tags",
@@ -69,8 +76,8 @@
   },
   "transactions": {
     "list_title": "Transactions",
-    "account_one": "<accountName />",
-    "account_other": "Many",
+    "untagged": "Untagged",
+    "unbalanced": "Unbalanced",
     "add_transaction": "Add Transaction",
     "add_existing_transactions": "Add Existing Transactions",
     "create_transaction": "Create Transaction",
@@ -109,6 +116,7 @@
     "delete_transaction": "Delete Transaction...",
     "edit_transaction": "Edit Transaction...",
     "quick_reconcile": "Quick Reconcile",
+    "quick_reconcile_success": "Transaction has been reconciled successfully.",
     "edit_title": "Edit \"{{description}}\"",
     "delete_title": "Delete",
     "delete_entry_confirmation": "Delete the transaction \"{{description}}\"? This action cannot be undone.",
@@ -124,6 +132,10 @@
     "introduction": "Create a new portfolio or open an existing one to get started"
   },
   "portfolio": {
-    "go_to_dashboard": "Go to Dashboard"
+    "go_to_dashboard": "Go to Dashboard",
+    "overview": "Overview",
+    "accounts": "Accounts",
+    "transactions": "Transactions",
+    "tags": "Tags"
   }
 }

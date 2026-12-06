@@ -7,7 +7,7 @@ type TransactionAmountProps = { row: TransactionRow };
 export const TransactionAmount: FC<TransactionAmountProps> = ({row}) => {
     const amount = row.journal == null
         ? row.transactions[0].amount
-        : row.transactions.reduce((sum, tx) => sum + Math.max(tx.amount, 0), 0);
+        : row.transactions.reduce((sum, transaction) => sum + Math.max(transaction.amount, 0), 0);
 
     return <AmountText>{amount / 100}</AmountText>;
 };

@@ -1,8 +1,8 @@
 use super::account_models::Account;
 use super::account_traits::WithAccount;
 use super::journal_models::Journal;
-use super::tag_traits::WithTags;
 use super::journal_traits::WithJournal;
+use super::tag_traits::WithTags;
 use rusqlite::Row;
 
 #[cfg_attr(

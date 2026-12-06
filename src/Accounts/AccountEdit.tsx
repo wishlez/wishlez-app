@@ -2,6 +2,7 @@ import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';
 import {Account} from '@/components/types/Account.ts';
 import {CreateOrUpdateAccountRequest} from '@/components/types/CreateOrUpdateAccountRequest.ts';
+import {useNavParent} from '@/components/useNavParent.ts';
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {AccountForm} from '@/src/Accounts/AccountForm.tsx';
 import {invoke} from '@tauri-apps/api/core';
@@ -14,6 +15,8 @@ export const AccountEdit: FC = () => {
     const navigate = useNavigate();
     const {id} = useParams();
     const [account, setAccount] = useState<Account | null>(null);
+    const parent = PortfolioMenuEvent.account_list;
+    const navParent = useNavParent(parent);
 
     useEffect(() => {
         invoke<Account>('read_account', {id})
@@ -22,7 +25,7 @@ export const AccountEdit: FC = () => {
     }, [id]);
 
     return (
-        <Layout parent={PortfolioMenuEvent.account_list} title={t('accounts.edit_title', {accountName: account?.name})}>
+        <Layout parent={parent} title={t('accounts.edit_title', {accountName: account?.name})}>
             {account && (
                 <AccountForm
                     key={account.id}
@@ -31,7 +34,7 @@ export const AccountEdit: FC = () => {
                     onSubmit={async (values) => {
                         const request: CreateOrUpdateAccountRequest = {id: account.id, isBuiltIn: account.isBuiltIn, ...values};
                         await invoke('update_account', {request});
-                        navigate(`/${PortfolioMenuEvent.account_list}`);
+                        navigate(navParent);
                     }}
                     submitButtonText={t('accounts.update_account')}
                 />

@@ -1,17 +1,12 @@
-import {AmountText} from '@/components/AmountText.tsx';
-import {DataTable, DataTableFeatures} from '@/components/DataTable.tsx';
-import {DateText} from '@/components/DateText.tsx';
 import {showError} from '@/components/showError.ts';
 import type {Transaction} from '@/components/types/Transaction.ts';
 import {Button} from '@/components/ui/button.tsx';
 import {Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle} from '@/components/ui/dialog.tsx';
-import {AccountName} from '@/src/Accounts/AccountName.tsx';
-import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
+import {TransactionsTable} from '@/src/Transactions/TransactionsTable.tsx';
+import {RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
-import {FC, useEffect, useMemo, useState} from 'react';
+import {FC, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-
-const columnHelper = createColumnHelper<DataTableFeatures, Transaction>();
 
 type TransactionsPickerProps = {
     open: boolean;
@@ -36,27 +31,6 @@ export const TransactionsPicker: FC<TransactionsPickerProps> = (props) => {
 
     const available = transactions.filter((transaction) => !props.excludeIds.includes(transaction.id));
 
-    const columns = useMemo(() => columnHelper.columns([
-        columnHelper.accessor('description', {
-            header: t('transactions.columns.description'),
-            meta: {className: 'w-full max-w-0 truncate'}
-        }),
-        columnHelper.accessor('date', {
-            header: t('transactions.columns.date'),
-            cell: (info) => <DateText>{info.getValue()}</DateText>
-        }),
-        columnHelper.accessor((transaction) => transaction.account?.name, {
-            id: 'account',
-            header: t('transactions.columns.account'),
-            cell: (info) => <AccountName account={info.row.original.account}/>
-        }),
-        columnHelper.accessor('amount', {
-            header: t('transactions.columns.amount'),
-            cell: (info) => <AmountText>{info.getValue() / 100}</AmountText>,
-            meta: {className: 'text-right'}
-        })
-    ]), [t]);
-
     const select = () => {
         props.onSelect(available.filter((transaction) => rowSelection[transaction.id]));
         props.onOpenChange(false);
@@ -69,10 +43,8 @@ export const TransactionsPicker: FC<TransactionsPickerProps> = (props) => {
                     <DialogTitle>{t('transactions.add_existing_transactions')}</DialogTitle>
                 </DialogHeader>
                 <div className={'overflow-y-auto'}>
-                    <DataTable
-                        columns={columns}
-                        data={available}
-                        getRowId={(transaction) => transaction.id}
+                    <TransactionsTable
+                        transactions={available}
                         rowSelection={rowSelection}
                         onRowSelectionChange={setRowSelection}
                         multiRowSelection

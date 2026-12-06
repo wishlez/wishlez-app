@@ -23,7 +23,7 @@ pub const UPDATE_JOURNAL: &str = include_str!("sql/update_journal.sql");
 pub const DELETE_JOURNAL: &str = include_str!("sql/delete_journal.sql");
 
 pub const UPSERT_TRANSACTION: &str = include_str!("sql/upsert_transaction.sql");
-pub const SELECT_TRANSACTIONS : &str = include_str!("sql/select_transactions.sql");
+pub const SELECT_TRANSACTIONS: &str = include_str!("sql/select_transactions.sql");
 pub const SELECT_TRANSACTION: &str = include_str!("sql/select_transaction.sql");
 pub const DELETE_TRANSACTION: &str = include_str!("sql/delete_transaction.sql");
 

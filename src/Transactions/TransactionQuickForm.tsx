@@ -16,7 +16,7 @@ import {useTranslation} from 'react-i18next';
 
 type TransactionQuickFormProps = {
     onSubmit: (values: QuickReconcile) => Promise<void>;
-    defaultValues?: QuickReconcile;
+    defaultValues?: Partial<QuickReconcile>;
     submitButtonText: string;
 };
 
@@ -34,13 +34,14 @@ export const TransactionQuickForm: FC<TransactionQuickFormProps> = (props) => {
         watch
     } = useForm<QuickReconcile>({
         resolver: zodResolver(QuickReconcileSchema),
-        defaultValues: props.defaultValues ?? {
+        defaultValues: {
             description: '',
             accountId: '',
             date: new Date(),
             amount: 0,
             action: 'spent',
-            toAccountId: null
+            toAccountId: null,
+            ...props.defaultValues
         }
     });
 

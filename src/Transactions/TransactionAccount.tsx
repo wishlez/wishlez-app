@@ -8,11 +8,11 @@ type TransactionAccountProps = {
 };
 
 export const TransactionAccount: FC<TransactionAccountProps> = ({transactions}) => {
-    const names = new Map(transactions.map(tx => [tx.account?.id, tx.account]));
+    const names = new Map(transactions.map(transaction => [transaction.account?.id, transaction.account]));
 
     return (
         <Trans
-            i18nKey={'transactions.account'}
+            i18nKey={'accounts.name.account'}
             values={{count: names.size}}
             components={{accountName: <AccountName account={names.values().next().value}/>}}
         />

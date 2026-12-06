@@ -10,9 +10,9 @@ export const TransactionAccounts: FC<TransactionAccountsProps> = ({row}) => {
 
     return (
         <span className={'inline-flex gap-2 items-center'}>
-            <TransactionAccount transactions={row.transactions.filter(tx => tx.amount < 0)}/>
+            <TransactionAccount transactions={row.transactions.filter(transaction => transaction.amount < 0)}/>
             {'→'}
-            <TransactionAccount transactions={row.transactions.filter(tx => tx.amount > 0)}/>
+            <TransactionAccount transactions={row.transactions.filter(transaction => transaction.amount > 0)}/>
         </span>
     );
 };

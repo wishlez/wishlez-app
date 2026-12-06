@@ -2,6 +2,7 @@ import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';
 import type {CreateOrUpdateTagRequest} from '@/components/types/CreateOrUpdateTagRequest.ts';
 import type {Tag} from '@/components/types/Tag.ts';
+import {useNavParent} from '@/components/useNavParent.ts';
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {TagForm} from '@/src/Tags/TagForm.tsx';
 import {invoke} from '@tauri-apps/api/core';
@@ -14,6 +15,8 @@ export const TagEdit: FC = () => {
     const navigate = useNavigate();
     const {name} = useParams();
     const [tag, setTag] = useState<Tag | null>(null);
+    const parent = PortfolioMenuEvent.tag_list;
+    const navParent = useNavParent(parent);
 
     useEffect(() => {
         invoke<Tag>('read_tag', {name})
@@ -22,7 +25,7 @@ export const TagEdit: FC = () => {
     }, [name]);
 
     return (
-        <Layout parent={PortfolioMenuEvent.tag_list} title={t('tags.edit_title', {tagName: tag?.name})}>
+        <Layout parent={parent} title={t('tags.edit_title', {tagName: tag?.name})}>
             {tag && (
                 <TagForm
                     key={tag.name}
@@ -30,7 +33,7 @@ export const TagEdit: FC = () => {
                     onSubmit={async (values) => {
                         const request: CreateOrUpdateTagRequest = {...values};
                         await invoke('update_tag', {name: tag.name, request});
-                        navigate(`/${PortfolioMenuEvent.tag_list}`);
+                        navigate(navParent);
                     }}
                     submitButtonText={t('tags.update_tag')}
                 />

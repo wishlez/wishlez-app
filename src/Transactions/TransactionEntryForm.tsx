@@ -26,7 +26,7 @@ export type TransactionEntryFormValues = z.infer<typeof schema>;
 
 type TransactionEntryFormProps = {
     onSubmit: (values: TransactionEntryFormValues) => Promise<void>;
-    defaultValues?: TransactionEntryFormValues;
+    defaultValues?: Partial<TransactionEntryFormValues>;
     submitButtonText: string;
 };
 
@@ -42,12 +42,13 @@ export const TransactionEntryForm: FC<TransactionEntryFormProps> = (props) => {
         formState: {errors, isSubmitting}
     } = useForm<TransactionEntryFormValues>({
         resolver: zodResolver(schema),
-        defaultValues: props.defaultValues ?? {
+        defaultValues: {
             description: '',
             accountId: '',
             date: new Date(),
             amount: 0,
-            type: 'debit'
+            type: 'debit',
+            ...props.defaultValues
         }
     });
 

@@ -27,3 +27,4 @@ Optional optimization, only if needed. Account details sums the balance in Rust 
 
 - Whether this is needed at all: measure first. A stored balance column is a last resort (kept in sync on every write).
 - Who decides current / needs-migration / unsupported: core (lean) or the app's `Portfolio::open`.
+- Where `SCHEMA_VERSION` and migrations live: core owns the constant and the app imports it (as in the migration support item above).

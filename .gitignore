@@ -26,3 +26,6 @@ dist-ssr
 # Generated files
 *.wfolio
 components/types
+
+# Rust
+target

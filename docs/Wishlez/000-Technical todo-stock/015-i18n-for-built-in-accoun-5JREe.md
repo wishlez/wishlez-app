@@ -13,7 +13,7 @@ activity:
   - type: created
     at: 2026-12-04T21:50:11.839Z
 ---
-Built-in accounts are seeded at portfolio creation with hard-coded English names (`src-tauri/core/src/portfolio.rs`, e.g. "Opening Balances"), so they are stored in the portfolio database in the language active at creation.
+Built-in accounts are seeded at portfolio creation with hard-coded English names (`src-core/src/portfolio.rs`, e.g. "Opening Balances"), so they are stored in the portfolio database in the language active at creation.
 
 - [ ] Decide where translation happens: translate built-in names in the UI by account id (keeps the DB neutral), or seed names from the active locale at creation
 

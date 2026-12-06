@@ -20,15 +20,15 @@ below; do not assume or document legacy-repo details (the user provides that con
 
 ## Backend
 
-- `src-tauri/` is a Cargo workspace; shared dependency versions live in `[workspace.dependencies]`.
-- `src-tauri/core/` (`wishlez-core`) holds DB operations, models, SQL, and schema/seeding as plain
+- `src-core/` (`wishlez-core`) holds DB operations, models, SQL, and schema/seeding as plain
   `fn(tx: &Transaction, ..) -> rusqlite::Result<T>` with no Tauri dependency; its `serde` and `ts` features gate the
   derives.
-- `src-tauri/menu/` is the menu crate.
+- ts-rs types export to `components/types` (gitignored). Run `pnpm types` after changing a model; a fresh checkout
+  needs it before `tsc`.
 - The app crate (`src-tauri/src/`) holds lifecycle, `views/`, `state/` (`CurrentPortfolio`), `commands.rs` (one-line
   `#[tauri::command]` wrappers calling core via `portfolio.with_tx`), and `error.rs`.
-- Rust import and visibility rules follow the `rust` skill. In this repo: `core/` and `menu/` are
-  sub-crates; `state/` and `views/` are app folder modules; `src-tauri/src/*.rs` are flat app files.
+- Rust import and visibility rules follow the `rust` skill. In this repo: `src-core/` and `src-tauri/menu/`
+  are sub-crates; `state/` and `views/` are app folder modules; `src-tauri/src/*.rs` are flat app files.
 
 ## Porting from the old app
 

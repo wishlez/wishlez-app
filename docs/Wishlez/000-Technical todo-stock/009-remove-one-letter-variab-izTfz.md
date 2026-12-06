@@ -30,8 +30,8 @@ Line numbers refreshed on 2026-12-01.
 - [ ] `src/Accounts/AccountForm.tsx:45` `catch (e)` -> `error`
 ## Rust (probably ported from the old repo; review before changing)
 
-- [ ] `src-tauri/core/src/journal.rs:28` `|mut t|` -> `transaction`
-- [ ] `src-tauri/core/src/journal_models.rs:29` `|j|` -> `journal`
+- [ ] `src-core/src/journal.rs:28` `|mut t|` -> `transaction`
+- [ ] `src-core/src/journal_models.rs:29` `|j|` -> `journal`
 - [ ] `src-tauri/menu/src/defined_menu.rs:48` `Some(s)` -> `shortcut_text` or similar
 - [ ] `src-tauri/src/error.rs:14,23,32` `from(e: ...)` -> `error`
 

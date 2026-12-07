@@ -65,7 +65,7 @@ core_command!(journal::read_journals() -> Vec<Journal>);
 core_command!(journal::read_journal(id: String) -> Journal);
 core_command!(journal::create_journal(request: CreateOrUpdateJournalRequest) -> ());
 core_command!(journal::update_journal(request: CreateOrUpdateJournalRequest) -> ());
-core_command!(journal::delete_journal(id: String) -> ());
+core_command!(journal::delete_journal(id: String, cascade: bool) -> ());
 
 core_command!(transaction::read_transactions_without_journal() -> Vec<Transaction>);
 core_command!(transaction::read_transaction(id: String) -> Transaction);

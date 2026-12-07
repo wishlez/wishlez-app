@@ -92,7 +92,18 @@ pub fn update_journal(
     Ok(())
 }
 
-pub fn delete_journal(tx: &rusqlite::Transaction, id: String) -> Result<(), WishlezError> {
+pub fn delete_journal(
+    tx: &rusqlite::Transaction,
+    id: String,
+    cascade: bool,
+) -> Result<(), WishlezError> {
+    if cascade {
+        tx.execute(DELETE_TRANSACTIONS_OF_JOURNAL, named_params! { ":id": &id })?;
+    }
+    tx.execute(
+        DELETE_TRANSACTIONS_BUILT_IN_JOURNAL,
+        named_params! { ":id": &id },
+    )?;
     tx.execute(DELETE_JOURNAL, named_params!(":id": &id))?;
     Ok(())
 }

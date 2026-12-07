@@ -3,6 +3,7 @@ import {DateText} from '@/components/DateText.tsx';
 import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';
 import type {Journal} from '@/components/types/Journal.ts';
+import {Button} from '@/components/ui/button.tsx';
 import {ContextMenuItem, ContextMenuSeparator} from '@/components/ui/context-menu.tsx';
 import {PortfolioMenuEvent, usePortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
@@ -13,6 +14,7 @@ import {TransactionRow} from '@/src/Transactions/TransactionRow.ts';
 import {TransactionRowWarning} from '@/src/Transactions/TransactionRowWarning.tsx';
 import {useDeleteTransaction} from '@/src/Transactions/useDeleteTransaction.ts';
 import {useQuickReconcile} from '@/src/Transactions/useQuickReconcile.ts';
+import {IconPlus} from '@tabler/icons-react';
 import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
 import {FC, useCallback, useEffect, useMemo, useState} from 'react';
@@ -61,6 +63,8 @@ export const Transactions: FC = () => {
 
     const selected = transactions.find(row => rowSelection[row.id]);
 
+    const createTransaction = usePortfolioNavHandler(PortfolioMenuEvent.transaction_create);
+
     const loadTransactions = useCallback(() => {
         invoke<Journal[]>('read_journals')
             .then(journals => setTransactions(toRows(journals)))
@@ -102,7 +106,15 @@ export const Transactions: FC = () => {
     usePortfolioNavToggle(PortfolioMenuEvent.transaction_quick_reconcile, selected != null && selected.journal == null);
 
     return (
-        <Layout title={t('transactions.list_title')}>
+        <Layout
+            title={t('transactions.list_title')}
+            actions={
+                <Button variant={'link'} onClick={createTransaction}>
+                    <IconPlus stroke={2}/>
+                    {t('transactions.create_transaction')}
+                </Button>
+            }
+        >
             <DataTable
                 columns={columns}
                 data={transactions}

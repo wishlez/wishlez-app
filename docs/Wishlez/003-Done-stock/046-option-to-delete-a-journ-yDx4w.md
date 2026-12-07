@@ -23,3 +23,7 @@ Deleting a journal needs a `[ ] Delete associated transactions` option in the co
 
 - Default state of the checkbox.
 - What happens to the non-built-in transactions when it is unchecked (they become standalone entries today).
+
+## Implemented
+
+Built as a three-button dialog (Unpack / Delete Entries / Cancel) instead of a checkbox, shown for every journal. `delete_journal` takes `cascade` and deletes the journal's transactions before the journal. Unpack keeps the entries as standalone transactions. The built-in rule is still open in 081.

@@ -16,4 +16,8 @@ Quick reconcile creates a journal with a built-in counter transaction. Deleting 
 
 Decided: the built-in transaction is deleted automatically along with its journal. No option needed for it.
 
-See 082 for the checkbox that covers the remaining transactions.
+The remaining transactions are covered by "Option to delete a journal's transactions" (Done).
+
+## Implemented
+
+`delete_journal` always deletes the journal's transactions on built-in accounts before deleting the journal, for both Unpack and Delete Entries.

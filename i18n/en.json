@@ -33,8 +33,9 @@
     "create_account": "Create Account",
     "update_account": "Update Account",
     "name": {
+      "account_zero": "<span>None</span>",
       "account_one": "<accountName />",
-      "account_other": "Many"
+      "account_other": "<span>Many</span>"
     },
     "form": {
       "name": "Account Name",
@@ -118,9 +119,13 @@
     "quick_reconcile": "Quick Reconcile",
     "quick_reconcile_success": "Transaction has been reconciled successfully.",
     "edit_title": "Edit \"{{description}}\"",
-    "delete_title": "Delete",
+    "unpack": "Unpack",
+    "delete_title": "Delete Transaction",
     "delete_entry_confirmation": "Delete the transaction \"{{description}}\"? This action cannot be undone.",
-    "delete_confirmation": "Unpack the transaction \"{{description}}\"? Its entries will become unbalanced transactions.",
+    "delete_confirmation": "How do you want handle the deletion of \"{{description}}\"?\n\nSelecting \"$t(transactions.unpack)\" will leave the entries as unbalanced transactions.\n\nSelecting \"$t(transactions.delete_entries)\" will delete all entries of this transaction along with it.\n\nThis action cannot be undone.",
+    "delete_entries": "Delete Entries",
+    "delete_entries_success_zero": "Transaction \"{{description}}\" has been unpacked successfully. All its entries have been removed and are now unbalanced.",
+    "delete_entries_success_other": "Transaction \"{{description}}\" has been deleted successfully along with {{count}} entries.",
     "detach_title": "Remove from transaction",
     "detach_confirmation": "\"{{description}}\" will be removed from this transaction now and become a unbalanced entry. Continue?"
   },

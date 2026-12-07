@@ -1,5 +1,5 @@
 import {AccountName} from '@/src/Accounts/AccountName.tsx';
-import {TransactionAccount} from '@/src/Transactions/TransactionAccount.tsx';
+import {AccountNamePlural} from '@/src/Accounts/AccountNamePlural.tsx';
 import type {TransactionRow} from '@/src/Transactions/TransactionRow.ts';
 import {FC} from 'react';
 
@@ -10,9 +10,9 @@ export const TransactionAccounts: FC<TransactionAccountsProps> = ({row}) => {
 
     return (
         <span className={'inline-flex gap-2 items-center'}>
-            <TransactionAccount transactions={row.transactions.filter(transaction => transaction.amount < 0)}/>
-            {'→'}
-            <TransactionAccount transactions={row.transactions.filter(transaction => transaction.amount > 0)}/>
+            <AccountNamePlural transactions={row.transactions.filter(transaction => transaction.amount < 0)}/>
+            <span>→</span>
+            <AccountNamePlural transactions={row.transactions.filter(transaction => transaction.amount > 0)}/>
         </span>
     );
 };

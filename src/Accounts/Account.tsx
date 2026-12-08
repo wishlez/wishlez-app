@@ -7,6 +7,7 @@ import {ContextMenuItem, ContextMenuSeparator} from '@/components/ui/context-men
 import {Tabs, TabsList, TabsTrigger} from '@/components/ui/tabs.tsx';
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
+import {usePortfolioNavPath} from '@/components/usePortfolioNavPath.ts';
 import {TransactionsTable} from '@/src/Transactions/TransactionsTable.tsx';
 import {useDeleteTransaction} from '@/src/Transactions/useDeleteTransaction.ts';
 import {useQuickReconcile} from '@/src/Transactions/useQuickReconcile.ts';
@@ -26,7 +27,7 @@ export const Account: FC = () => {
     const [account, setAccount] = useState<AccountModel | null>(null);
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
     const [activeTab, setActiveTab] = useState<TabKey>('all');
-    const accountDetails = `${PortfolioMenuEvent.account_details}/${account?.id}`;
+    const accountDetails = usePortfolioNavPath(PortfolioMenuEvent.account_details, {params: [account?.id ?? '']});
 
     const visibleTransactions = account?.transactions?.filter(transaction => {
         if (activeTab === 'untagged') {

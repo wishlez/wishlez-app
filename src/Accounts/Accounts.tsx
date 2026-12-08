@@ -1,4 +1,3 @@
-import {AccountName} from '@/src/Accounts/AccountName.tsx';
 import {DataTable, DataTableFeatures} from '@/components/DataTable.tsx';
 import {Layout} from '@/components/Layout.tsx';
 import {showError} from '@/components/showError.ts';
@@ -8,13 +7,16 @@ import {ContextMenuItem, ContextMenuSeparator} from '@/components/ui/context-men
 import {Tabs, TabsList, TabsTrigger} from '@/components/ui/tabs.tsx';
 import {PortfolioMenuEvent, usePortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
+import {usePortfolioNavPath} from '@/components/usePortfolioNavPath.ts';
 import {usePortfolioNavToggle} from '@/components/usePortfolioNavToggle.ts';
+import {AccountName} from '@/src/Accounts/AccountName.tsx';
 import {IconPlus} from '@tabler/icons-react';
 import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
 import {invoke} from '@tauri-apps/api/core';
 import {ask} from '@tauri-apps/plugin-dialog';
 import {FC, useCallback, useEffect, useMemo, useState} from 'react';
 import {useTranslation} from 'react-i18next';
+import {useSearchParams} from 'react-router';
 
 const columnHelper = createColumnHelper<DataTableFeatures, Account>();
 
@@ -22,9 +24,11 @@ type TabKey = 'user' | 'builtin' | 'all';
 
 export const Accounts: FC = () => {
     const {t} = useTranslation();
+    const [params, setParams] = useSearchParams();
     const [accounts, setAccounts] = useState<Account[]>([]);
-    const [activeTab, setActiveTab] = useState<TabKey>('user');
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+    const view: TabKey = params.get('view') as TabKey ?? 'user';
+    const accountsList = usePortfolioNavPath(PortfolioMenuEvent.account_list, {query: {view}});
 
     const columns = useMemo(() => columnHelper.columns([
         columnHelper.accessor('name', {
@@ -34,14 +38,16 @@ export const Accounts: FC = () => {
         columnHelper.accessor('accountType', {header: t('accounts.columns.type')})
     ]), [t]);
 
-    const showBuiltin = activeTab === 'builtin';
-    const filteredAccounts = activeTab === 'all' ?
+    const showBuiltin = view === 'builtin';
+    const filteredAccounts = view === 'all' ?
         accounts :
         accounts.filter(account => account.isBuiltIn === showBuiltin);
 
     const selected = filteredAccounts.find(account => rowSelection[account.id]);
 
-    const createAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_create);
+    const createAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_create, {
+        query: {parent: accountsList}
+    });
 
     const loadAccounts = useCallback(() => {
         invoke<Account[]>('read_accounts').then(setAccounts).catch(showError);
@@ -68,12 +74,14 @@ export const Accounts: FC = () => {
 
     const editAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_edit, {
         enabled: Boolean(selected),
-        params: selected ? [selected.id] : []
+        params: selected ? [selected.id] : [],
+        query: {parent: accountsList}
     });
 
     const openAccount = usePortfolioNavHandler(PortfolioMenuEvent.account_details, {
         enabled: Boolean(selected),
-        params: selected ? [selected.id] : []
+        params: selected ? [selected.id] : [],
+        query: {parent: accountsList}
     });
 
     useEffect(loadAccounts, [loadAccounts]);
@@ -83,7 +91,7 @@ export const Accounts: FC = () => {
     usePortfolioNavToggle(PortfolioMenuEvent.account_delete, selected != null && !selected.isBuiltIn);
 
     return (
-        <Tabs value={activeTab} onValueChange={(value: TabKey) => setActiveTab(value)}>
+        <Tabs value={view} onValueChange={(value) => setParams({view: value}, {replace: true})}>
             <Layout
                 title={t('accounts.list_title')}
                 views={

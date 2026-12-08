@@ -30,3 +30,15 @@ pnpm tauri build
 
 The product backlog is in `docs/Wishlez/`. Lists are stages,
 labels are features, and decisions live in card bodies.
+
+## Cutting a release
+
+Cutting a release is a multi-step process. The steps are:
+
+```bash
+release-plz update
+version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name=="wishlez") | .version')
+git commit -am "chore: release v${version}"
+git push origin main
+release-plz release --forge github --git-token "$(gh auth token --user Gopikrishna19)"
+```

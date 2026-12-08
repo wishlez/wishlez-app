@@ -1,23 +1,16 @@
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
+import {usePortfolioNavPath, UsePortfolioNavPathOptions} from '@/components/usePortfolioNavPath.ts';
 import {useCallback} from 'react';
 import {useNavigate} from 'react-router';
 
-type UsePortfolioNavHandler = (id: keyof typeof PortfolioMenuEvent, options?: {
-    enabled?: boolean;
-    params?: string[];
-    query?: ConstructorParameters<typeof URLSearchParams>[0];
-}) => () => void;
+type UsePortfolioNavHandler = (id: keyof typeof PortfolioMenuEvent, options?: { enabled?: boolean } & UsePortfolioNavPathOptions) => () => void;
 
 export const usePortfolioNavHandler: UsePortfolioNavHandler = (id, {
     enabled = true,
-    params = [],
-    query = undefined
+    ...pathParams
 } = {}) => {
     const navigate = useNavigate();
-
-    const paramString = params.map(param => `/${encodeURIComponent(param)}`).join('');
-    const queryString = query ? '?' + new URLSearchParams(query).toString() : '';
-    const path = `/${id}${paramString}${queryString}`;
+    const path = usePortfolioNavPath(id, pathParams);
 
     return useCallback(() => {
         if (!enabled) return;

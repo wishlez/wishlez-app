@@ -19,7 +19,7 @@ export const AccountEdit: FC = () => {
     const navParent = useNavParent(parent);
 
     useEffect(() => {
-        invoke<Account>('read_account', {id})
+        invoke<Account>('read_account_details', {id})
             .then(setAccount)
             .catch(showError);
     }, [id]);
@@ -29,10 +29,19 @@ export const AccountEdit: FC = () => {
             {account && (
                 <AccountForm
                     key={account.id}
-                    defaultValues={{name: account.name, accountType: account.accountType}}
+                    defaultValues={{
+                        name: account.name,
+                        accountType: account.accountType,
+                        openingBalance: (account.openingBalance ?? 0) / 100
+                    }}
                     isBuiltIn={account.isBuiltIn}
                     onSubmit={async (values) => {
-                        const request: CreateOrUpdateAccountRequest = {id: account.id, isBuiltIn: account.isBuiltIn, ...values};
+                        const request: CreateOrUpdateAccountRequest = {
+                            id: account.id,
+                            ...values,
+                            isBuiltIn: account.isBuiltIn,
+                            openingBalance: Math.round(values.openingBalance * 100)
+                        };
                         await invoke('update_account', {request});
                         navigate(navParent);
                     }}

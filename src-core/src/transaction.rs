@@ -4,8 +4,8 @@ use super::journal::{delete_journal, read_journal};
 use super::sql::*;
 use super::tag_traits::MapTags;
 use super::transaction_models;
-use super::transaction_tag::*;
-use super::transaction_tag_models::*;
+use super::transaction_tag::{create_transaction_tag, delete_transaction_tag};
+use super::transaction_tag_models::TransactionTag;
 use rusqlite::named_params;
 pub use transaction_models::{CreateOrUpdateTransactionRequest, Transaction};
 

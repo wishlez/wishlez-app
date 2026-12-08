@@ -89,7 +89,7 @@ export const Account: FC = () => {
     const deleteTransaction = useDeleteTransaction(transactionRow, refreshAccount);
 
     const editTransactionEntry = usePortfolioNavHandler(PortfolioMenuEvent.transaction_entry_edit, {
-        enabled: Boolean(selected && selected.journal == null),
+        enabled: Boolean(selected && selected.journalId !== account?.id && !account?.isBuiltIn),
         params: selected ? [selected.id] : [],
         query: {parent: accountDetails}
     });
@@ -103,7 +103,8 @@ export const Account: FC = () => {
                     <DataList
                         details={{
                             [t('accounts.columns.type')]: account.accountType,
-                            [t('accounts.columns.balance')]: t('common.amount', {value: balance})
+                            [t('accounts.columns.balance')]: t('common.amount', {value: balance}),
+                            [t('accounts.columns.opening_balance')]: t('common.amount', {value: (account.openingBalance ?? 0) / 100})
                         }}
                     />
                 )}
@@ -116,10 +117,12 @@ export const Account: FC = () => {
                 )}
                 actions={(
                     <div className={'flex gap-2'}>
-                        <Button type={'button'} variant={'outline'} onClick={createTransaction}>
-                            <IconPlus stroke={2}/>
-                            {t('transactions.create_transaction')}
-                        </Button>
+                        {!account.isBuiltIn && (
+                            <Button type={'button'} variant={'outline'} onClick={createTransaction}>
+                                <IconPlus stroke={2}/>
+                                {t('transactions.create_transaction')}
+                            </Button>
+                        )}
                         <Button type={'button'} variant={'outline'} onClick={editAccount}>
                             <IconEdit stroke={2}/>
                             {t('accounts.edit_account')}
@@ -143,14 +146,18 @@ export const Account: FC = () => {
                     onRowSelectionChange={setRowSelection}
                     onRowDoubleClick={editTransactionEntry}
                     getAccount={getAccount}
-                    rowMenu={(row) => (
-                        <>
-                            <ContextMenuItem disabled={row.journalId != null} onClick={quickReconcile}>{t('transactions.quick_reconcile')}</ContextMenuItem>
-                            <ContextMenuSeparator/>
-                            <ContextMenuItem onClick={editTransactionEntry}>{t('transactions.edit_transaction')}</ContextMenuItem>
-                            <ContextMenuItem variant={'destructive'} onClick={deleteTransaction}>{t('transactions.delete_transaction')}</ContextMenuItem>
-                        </>
-                    )}
+                    rowMenu={account.isBuiltIn ? undefined : (row) => {
+                        const isOpeningBalance = row.journalId === account.id;
+
+                        return (
+                            <>
+                                <ContextMenuItem disabled={row.journalId !== null || isOpeningBalance} onClick={quickReconcile}>{t('transactions.quick_reconcile')}</ContextMenuItem>
+                                <ContextMenuSeparator/>
+                                <ContextMenuItem disabled={isOpeningBalance} onClick={editTransactionEntry}>{t('transactions.edit_transaction')}</ContextMenuItem>
+                                <ContextMenuItem disabled={isOpeningBalance} variant={'destructive'} onClick={deleteTransaction}>{t('transactions.delete_transaction')}</ContextMenuItem>
+                            </>
+                        );
+                    }}
                 />
             </Layout>
         </Tabs>

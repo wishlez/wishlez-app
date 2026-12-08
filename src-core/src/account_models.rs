@@ -1,5 +1,6 @@
 use super::WithNewId;
 use super::account_type_models::*;
+use super::opening_balance_traits::WithOpeningBalance;
 use super::sql::*;
 use super::transaction_models::Transaction;
 use super::transaction_traits::WithTransactions;
@@ -17,6 +18,7 @@ pub struct Account {
     pub account_type: AccountType,
     pub is_built_in: bool,
     pub transactions: Option<Vec<Transaction>>,
+    pub opening_balance: Option<i64>,
 }
 
 impl TryFrom<&Row<'_>> for Account {
@@ -29,6 +31,7 @@ impl TryFrom<&Row<'_>> for Account {
             account_type: row.get("account_type")?,
             is_built_in: row.get("is_built_in")?,
             transactions: None,
+            opening_balance: None,
         })
     }
 }
@@ -42,6 +45,16 @@ impl WithTransactions for Account {
 
     fn set_transactions(&mut self, transactions: Vec<Transaction>) {
         self.transactions = Some(transactions);
+    }
+}
+
+impl WithOpeningBalance for Account {
+    fn account_id(&self) -> &str {
+        &self.id
+    }
+
+    fn set_opening_balance(&mut self, opening_balance: i64) {
+        self.opening_balance = Some(opening_balance);
     }
 }
 
@@ -79,6 +92,7 @@ pub struct CreateOrUpdateAccountRequest {
     pub name: String,
     pub account_type: AccountType,
     pub is_built_in: bool,
+    pub opening_balance: i64,
 }
 
 impl WithNewId for CreateOrUpdateAccountRequest {

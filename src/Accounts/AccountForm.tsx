@@ -15,7 +15,8 @@ import {z} from 'zod';
 
 const schema = z.object({
     name: z.string().trim().min(1).max(100),
-    accountType: accountTypeSchema
+    accountType: accountTypeSchema,
+    openingBalance: z.number()
 });
 
 type AccountFormValues = z.infer<typeof schema>;
@@ -36,7 +37,7 @@ export const AccountForm: FC<AccountFormProps> = (props) => {
         formState: {errors, isSubmitting}
     } = useForm<AccountFormValues>({
         resolver: zodResolver(schema),
-        defaultValues: {name: '', accountType: 'Asset', ...props.defaultValues}
+        defaultValues: {name: '', accountType: 'Asset', openingBalance: 0, ...props.defaultValues}
     });
 
     const onSubmit = handleSubmit(async (values) => {
@@ -73,6 +74,18 @@ export const AccountForm: FC<AccountFormProps> = (props) => {
                         )}
                     />
                 </FieldSet>
+
+                <Field data-invalid={!!errors.openingBalance}>
+                    <FieldLabel htmlFor="openingBalance">{t('accounts.form.opening_balance')}</FieldLabel>
+                    <Input
+                        id="openingBalance"
+                        type="number"
+                        step="0.01"
+                        disabled={props.isBuiltIn}
+                        {...register('openingBalance', {valueAsNumber: true})}
+                    />
+                    {errors.openingBalance && <FieldError>{t('errors.code', toCode(9))}</FieldError>}
+                </Field>
 
                 <Separator/>
 

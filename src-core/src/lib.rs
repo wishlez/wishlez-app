@@ -14,6 +14,8 @@ mod transaction_traits;
 pub mod account;
 pub mod journal;
 mod journal_traits;
+mod opening_balance;
+mod opening_balance_traits;
 pub mod portfolio;
 pub mod tag;
 pub mod transaction;

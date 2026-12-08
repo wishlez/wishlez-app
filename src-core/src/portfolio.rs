@@ -22,6 +22,7 @@ pub fn create_portfolio(tx: &rusqlite::Transaction) -> Result<(), WishlezError> 
             name: "Cash Expenses".to_string(),
             account_type: AccountType::Expense,
             is_built_in: true,
+            opening_balance: 0,
         },
     )?;
     create_account(
@@ -31,6 +32,7 @@ pub fn create_portfolio(tx: &rusqlite::Transaction) -> Result<(), WishlezError> 
             name: "Cash Incomes".to_string(),
             account_type: AccountType::Income,
             is_built_in: true,
+            opening_balance: 0,
         },
     )?;
     create_account(
@@ -40,6 +42,7 @@ pub fn create_portfolio(tx: &rusqlite::Transaction) -> Result<(), WishlezError> 
             name: "Opening Balances".to_string(),
             account_type: AccountType::Equity,
             is_built_in: true,
+            opening_balance: 0,
         },
     )?;
 

@@ -18,7 +18,12 @@ export const AccountCreate: FC = () => {
         <Layout parent={parent} title={t('accounts.create_account')}>
             <AccountForm
                 onSubmit={async (values) => {
-                    const request: CreateOrUpdateAccountRequest = {id: null, isBuiltIn: false, ...values};
+                    const request: CreateOrUpdateAccountRequest = {
+                        id: null,
+                        ...values,
+                        isBuiltIn: false,
+                        openingBalance: Math.round(values.openingBalance * 100)
+                    };
                     await invoke('create_account', {request});
                     navigate(navParent);
                 }}

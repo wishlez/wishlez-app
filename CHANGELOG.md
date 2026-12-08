@@ -2,6 +2,12 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1](https://github.com/wishlez/wishlez-app/releases/tag/wishlez-v0.1.1) - 2026-12-08
+
+### Performance
+
+- track accounts current view for back navigation
+
 ## [0.1.0](https://github.com/wishlez/wishlez-app/releases/tag/wishlez-v0.1.0) - 2026-12-08
 
 ### Added

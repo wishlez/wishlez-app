@@ -1,3 +1,12 @@
+[package]
+name = "wishlez"
+version = "0.1.1"
+edition = "2024"
+publish = false
+
+[lib]
+path = "cargo_stub.rs"
+
 [workspace]
 resolver = "3"
 members = ["src-core", "src-tauri", "src-tauri/menu"]

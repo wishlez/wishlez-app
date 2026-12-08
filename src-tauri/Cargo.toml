@@ -1,12 +1,12 @@
 [package]
-name = "wishlez"
+name = "wishlez-tauri"
 version = "0.1.0"
 description = "Wishlez - A Personal Finance Management Application"
 authors = ["Gopikirshna Sathyamurthy"]
 edition = "2024"
 
 [lib]
-name = "wishlez_desktop_lib"
+name = "wishlez_tauri_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

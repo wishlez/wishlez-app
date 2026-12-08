@@ -7,19 +7,18 @@ changelog_path = "./CHANGELOG.md"
 
 [[package]]
 name = "wishlez"
-changelog_include = ["wishlez-menu", "wishlez-core"]
 
 [[package]]
 name = "wishlez-menu"
-git_tag_enable = false
-git_release_enable = false
-changelog_update = false
+release = false
 
 [[package]]
 name = "wishlez-core"
-git_tag_enable = false
-git_release_enable = false
-changelog_update = false
+release = false
+
+[[package]]
+name = "wishlez-tauri"
+release = false
 
 [changelog]
 commit_parsers = [

@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Wishlez - A Personal Finance Management Application"
 authors = ["Gopikirshna Sathyamurthy"]
 edition = "2024"
+license = "AGPL-3.0-or-later"
 
 [lib]
 name = "wishlez_tauri_lib"

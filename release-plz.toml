@@ -1,0 +1,29 @@
+[workspace]
+allow_dirty = true
+git_release_enable = true
+git_only = true
+changelog_update = true
+changelog_path = "./CHANGELOG.md"
+
+[[package]]
+name = "wishlez"
+changelog_include = ["wishlez-menu", "wishlez-core"]
+
+[[package]]
+name = "wishlez-menu"
+git_tag_enable = false
+git_release_enable = false
+changelog_update = false
+
+[[package]]
+name = "wishlez-core"
+git_tag_enable = false
+git_release_enable = false
+changelog_update = false
+
+[changelog]
+commit_parsers = [
+    { message = "^feat", group = "Added" },
+    { message = "^fix", group = "Fixed" },
+    { message = "^perf", group = "Performance" },
+]

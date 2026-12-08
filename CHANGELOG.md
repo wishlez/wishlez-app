@@ -2,6 +2,16 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0](https://github.com/wishlez/wishlez-app/compare/v0.1.1...v0.2.0) - 2026-12-08
+
+### Added
+
+- add account opening balance
+
+### Performance
+
+- handle transaction entry deletions cleanly
+
 ## [0.1.1](https://github.com/wishlez/wishlez-app/releases/tag/wishlez-v0.1.1) - 2026-12-08
 
 ### Performance

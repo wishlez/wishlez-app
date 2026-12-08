@@ -1,5 +1,6 @@
 use super::WishlezError;
 use super::account_traits::MapAccount;
+use super::journal::{delete_journal, read_journal};
 use super::sql::*;
 use super::tag_traits::MapTags;
 use super::transaction_models;
@@ -111,6 +112,26 @@ pub fn update_transaction(
 }
 
 pub fn delete_transaction(tx: &rusqlite::Transaction, id: String) -> Result<(), WishlezError> {
+    let journal_id = read_transaction(tx, id.clone())?.journal_id;
+
     tx.execute(DELETE_TRANSACTION, named_params!(":id": &id))?;
+
+    if let Some(journal_id) = journal_id {
+        let has_user_entries = read_journal(tx, journal_id.clone())?
+            .transactions
+            .unwrap_or_default()
+            .iter()
+            .any(|transaction| {
+                transaction
+                    .account
+                    .as_ref()
+                    .is_some_and(|account| !account.is_built_in)
+            });
+
+        if !has_user_entries {
+            delete_journal(tx, journal_id, false)?;
+        }
+    }
+
     Ok(())
 }

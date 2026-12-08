@@ -30,6 +30,16 @@ below; do not assume or document legacy-repo details (the user provides that con
 - Rust import and visibility rules follow the `rust` skill. In this repo: `src-core/` and `src-tauri/menu/`
   are sub-crates; `state/` and `views/` are app folder modules; `src-tauri/src/*.rs` are flat app files.
 
+## Dev data
+
+- `MyPortfolio.wfolio` at the repo root is the user's live dev portfolio (a SQLite database). It is gitignored
+  (`*.wfolio`).
+- It holds real test data the user is actively using, so treat it as read-only: never write to, delete, or recreate
+  it, and never commit it. To inspect it, query a copy (`cp MyPortfolio.wfolio /tmp/x.db`, then
+  `sqlite3 -readonly /tmp/x.db`), because the running app may have it open.
+- Use it to verify DB behavior after a change (for example, cleanup on delete), and say which rows or accounts the
+  check relied on.
+
 ## Porting from the old app
 
 - The user copies old code as is; only the Tauri wrapper and `portfolio.with_tx` change.

@@ -2,6 +2,7 @@ use super::WishlezError;
 use super::WithNewId;
 use super::account_models;
 use super::sql::*;
+use super::transaction::delete_transaction;
 use super::transaction_traits::{MapTransactions, TransactionInclude};
 pub use account_models::{Account, CreateOrUpdateAccountRequest};
 use rusqlite::named_params;
@@ -64,6 +65,13 @@ pub fn update_account(
 }
 
 pub fn delete_account(tx: &rusqlite::Transaction, id: String) -> Result<(), WishlezError> {
+    read_account(tx, id.clone())?
+        .map_transactions(tx)?
+        .transactions
+        .unwrap_or_default()
+        .into_iter()
+        .try_for_each(|transaction| delete_transaction(tx, transaction.id))?;
+
     tx.execute(DELETE_ACCOUNT, named_params!(":id": &id))?;
     Ok(())
 }

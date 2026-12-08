@@ -53,7 +53,7 @@
     },
     "delete_account": "Delete Account...",
     "delete_title": "Delete Account",
-    "delete_confirmation": "Delete the account \"{{accountName}}\" and all its transactions? This action cannot be undone.",
+    "delete_confirmation": "Delete the account \"{{accountName}}\" and all its transactions?\n\nEntries in other accounts that were balanced against these transactions will be left as unbalanced transactions.\n\nThis action cannot be undone.",
     "edit_account": "Edit Account...",
     "edit_title": "Edit \"{{accountName}}\"",
     "view_account": "View Account"

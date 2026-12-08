@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{% assign list_directory = page.dir | split: "/" | last %}
+{% assign list_name_parts = list_directory | split: "-" %}
+<article class="backlog-card-page">
+  <div class="container">
+    <a class="backlog-return" href="{{ '/backlog/' | relative_url }}">← Back to the backlog</a>
+    <header class="backlog-card-header">
+      <p class="eyebrow">{{ list_name_parts[1] | escape }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.labels %}
+        <div class="backlog-labels" aria-label="Labels">
+          {% for label in page.labels %}
+            <span class="backlog-label">{{ label | replace: "-", " " | escape }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </header>
+    <div class="backlog-prose">
+      {{ content }}
+    </div>
+  </div>
+</article>

@@ -2,7 +2,7 @@
 
 Wishlez is a desktop personal-finance app for understanding where money goes
 across accounts and over time. Accounts act as virtual piggy banks; tags and
-journals support cash-flow analysis without requiring a full accounting workflow.
+transactions support cash-flow analysis without requiring a full accounting workflow.
 
 The app is under active development. Imports, automated tagging, reconciliation,
 and reporting are planned capabilities, not a claim that they are already complete.
@@ -42,3 +42,8 @@ git commit -am "chore: release v${version}"
 git push origin main
 release-plz release --forge github --git-token "$(gh auth token --user Gopikrishna19)"
 ```
+
+## License
+
+Wishlez is open source under the [GNU AGPL v3 or later](../LICENSE).
+Third-party components have their own licenses.

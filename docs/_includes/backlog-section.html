@@ -1,0 +1,25 @@
+{% assign cards = site.pages | where_exp: "card", "card.path contains include.path_prefix" | sort: "title" %}
+<section class="backlog-section" id="{{ include.anchor }}">
+  <details class="backlog-group" {% if include.open %}open{% endif %}>
+    <summary>
+      <span class="backlog-group-title">{{ include.title | escape }}</span>
+      <span class="backlog-count">{{ cards.size }} cards</span>
+    </summary>
+    <ul class="backlog-card-list">
+      {% for card in cards %}
+        <li>
+          <a class="backlog-card-link" href="{{ card.url | relative_url }}">
+            <span class="backlog-card-title">{{ card.title | escape }}</span>
+            {% if card.labels %}
+              <span class="backlog-labels">
+                {% for label in card.labels %}
+                  <span class="backlog-label">{{ label | replace: "-", " " | escape }}</span>
+                {% endfor %}
+              </span>
+            {% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </details>
+</section>

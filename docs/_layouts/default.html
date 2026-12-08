@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="theme-color" content="#f7f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+  <title>{{ page.title | default: site.title | escape }}</title>
+  <link rel="icon" href="{{ '/assets/images/wishlez.png' | relative_url }}" type="image/png">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/backlog.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Wishlez home">
+        <img class="brand-mark" src="{{ '/assets/images/wishlez.png' | relative_url }}" alt="" width="34" height="34">
+        <span>Wishlez</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}#start">Get started</a>
+        <a class="nav-desktop" href="{{ '/changelog/' | relative_url }}">Changelog</a>
+        <a class="nav-desktop" href="{{ '/backlog/' | relative_url }}">Backlog</a>
+        <a class="nav-cta" href="https://github.com/wishlez/wishlez-app/releases">Releases <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="{{ '/' | relative_url }}">
+          <img class="brand-mark" src="{{ '/assets/images/wishlez.png' | relative_url }}" alt="" width="29" height="29">
+          <span>Wishlez</span>
+        </a>
+        <div class="footer-links">
+          <a href="https://github.com/wishlez/wishlez-app">Source</a>
+          <a href="{{ '/changelog/' | relative_url }}">Changelog</a>
+        </div>
+      </div>
+      <p class="footer-license">Wishlez is open source under the <a href="https://github.com/wishlez/wishlez-app/blob/main/LICENSE">GNU AGPL v3 or later</a>. Third-party components have their own licenses.</p>
+    </div>
+  </footer>
+</body>
+</html>

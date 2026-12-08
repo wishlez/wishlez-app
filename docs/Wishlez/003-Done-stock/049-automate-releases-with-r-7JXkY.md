@@ -10,7 +10,7 @@ activity:
   - type: created
     at: 2026-12-08T03:57:00.316Z
 ---
-Tag and release from `main` with notes in the GitHub release body, not in `CHANGELOG.md`.
+Tag and release from `main` with notes in the GitHub release body. The changelog is `docs/CHANGELOG.md` (`changelog_path`), and the project site renders it.
 
 Config lives in `release-plz.toml` (git-only, no publish).
 
@@ -34,6 +34,7 @@ Config lives in `release-plz.toml` (git-only, no publish).
 - Keep `tauri.conf.json` and `package.json` versions in sync with `Cargo.toml`? release-plz doesn't touch them.
 - Run locally or in CI?
 - `perf:` bumps a patch (observed: `perf: track accounts...` produced `0.1.1`); keep as is.
+- `features_always_increment_minor = true`: by default release-plz bumps a patch for `feat:` while the major version is `0`. With the option, `feat:` bumps minor (observed: `feat: add account opening balance` produced `0.2.0`).
 
 ## Notes
 

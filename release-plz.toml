@@ -3,7 +3,7 @@ allow_dirty = true
 git_release_enable = true
 git_only = true
 changelog_update = true
-changelog_path = "./CHANGELOG.md"
+changelog_path = "./docs/CHANGELOG.md"
 features_always_increment_minor = true
 
 [[package]]

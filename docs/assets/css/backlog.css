@@ -1,0 +1,256 @@
+.backlog-page {
+  padding: 68px 0 100px;
+}
+
+.backlog-heading {
+  max-width: 720px;
+  margin-bottom: 38px;
+}
+
+.backlog-heading h1,
+.backlog-card-header h1 {
+  margin-bottom: 18px;
+  font-size: clamp(2.8rem, 6vw, 4.7rem);
+}
+
+.backlog-heading > p:last-child {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.backlog-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 28px 0 40px;
+  padding: 17px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.backlog-note strong {
+  color: var(--ink);
+}
+
+.backlog-section {
+  scroll-margin-top: 24px;
+}
+
+.backlog-group {
+  margin-bottom: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.backlog-group > summary {
+  display: flex;
+  min-height: 67px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 21px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.backlog-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.backlog-group > summary::after {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  content: "";
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 160ms ease;
+}
+
+.backlog-group[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.backlog-group > summary:hover {
+  background: var(--paper);
+}
+
+.backlog-group-title {
+  font-size: 1.02rem;
+  font-weight: 720;
+}
+
+.backlog-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.backlog-card-list {
+  margin: 0;
+  padding: 0 20px 10px;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.backlog-card-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.backlog-card-link {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 2px;
+  text-decoration: none;
+}
+
+.backlog-card-link:hover .backlog-card-title {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.backlog-card-title {
+  font-size: 0.9rem;
+  font-weight: 570;
+}
+
+.backlog-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.backlog-label {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--accent-foreground);
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.backlog-card-page {
+  min-height: 70vh;
+  padding: 56px 0 100px;
+}
+
+.backlog-return {
+  display: inline-block;
+  margin-bottom: 34px;
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.backlog-return:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.backlog-card-header {
+  max-width: 780px;
+  margin-bottom: 35px;
+  padding-bottom: 27px;
+  border-bottom: 1px solid var(--line);
+}
+
+.backlog-card-header .eyebrow {
+  text-transform: capitalize;
+}
+
+.backlog-prose {
+  max-width: 760px;
+  color: var(--accent-foreground);
+  line-height: 1.8;
+}
+
+.backlog-prose h2,
+.backlog-prose h3 {
+  margin: 30px 0 10px;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.backlog-prose h2 {
+  font-size: 1.75rem;
+}
+
+.backlog-prose h3 {
+  font-size: 1.35rem;
+}
+
+.backlog-prose ul,
+.backlog-prose ol {
+  padding-left: 24px;
+}
+
+.backlog-prose li + li {
+  margin-top: 5px;
+}
+
+.backlog-prose input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+.backlog-prose code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--accent-foreground);
+  font-size: 0.88em;
+}
+
+.backlog-prose pre {
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--code-background);
+  color: var(--code-foreground);
+}
+
+.backlog-prose pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+@media (max-width: 620px) {
+  .backlog-page {
+    padding: 52px 0 70px;
+  }
+
+  .backlog-group > summary {
+    min-height: 60px;
+    padding: 14px 15px;
+  }
+
+  .backlog-card-list {
+    padding-inline: 14px;
+  }
+
+  .backlog-card-link {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 2px;
+  }
+
+  .backlog-card-page {
+    padding: 42px 0 70px;
+  }
+}

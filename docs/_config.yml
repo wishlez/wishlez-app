@@ -1,0 +1,13 @@
+title: Wishlez
+description: A desktop personal-finance app for understanding where money goes across accounts and over time.
+baseurl: "/wishlez-app"
+markdown: kramdown
+exclude:
+  - README.md
+  - Wishlez/board-settings.md
+defaults:
+  - scope:
+      path: "Wishlez"
+      type: pages
+    values:
+      layout: backlog-card

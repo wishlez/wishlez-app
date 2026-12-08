@@ -1,0 +1,14 @@
+---
+layout: default
+title: Wishlez changelog
+description: Recent changes to Wishlez.
+permalink: /changelog/
+---
+<article class="backlog-card-page">
+  <div class="container">
+    <div class="backlog-prose">
+      {% capture changelog %}{% include_relative CHANGELOG.md %}{% endcapture %}
+      {{ changelog | markdownify }}
+    </div>
+  </div>
+</article>

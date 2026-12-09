@@ -11,28 +11,28 @@ pub enum WishlezError {
 }
 
 impl From<std::io::Error> for WishlezError {
-    fn from(e: std::io::Error) -> Self {
+    fn from(error: std::io::Error) -> Self {
         WishlezError::GeneralError {
             code: "0001".to_string(),
-            message: e.to_string(),
+            message: error.to_string(),
         }
     }
 }
 
 impl From<rusqlite::Error> for WishlezError {
-    fn from(e: rusqlite::Error) -> Self {
+    fn from(error: rusqlite::Error) -> Self {
         WishlezError::DatabaseError {
             code: "0002".to_string(),
-            message: e.to_string(),
+            message: error.to_string(),
         }
     }
 }
 
 impl From<tauri::Error> for WishlezError {
-    fn from(e: tauri::Error) -> Self {
+    fn from(error: tauri::Error) -> Self {
         WishlezError::GeneralError {
             code: "0005".to_string(),
-            message: e.to_string(),
+            message: error.to_string(),
         }
     }
 }

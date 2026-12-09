@@ -35,8 +35,8 @@ export const TagForm: FC<TagFormProps> = (props) => {
     const onSubmit = handleSubmit(async (values) => {
         try {
             await props.onSubmit(values);
-        } catch (e) {
-            showError(e);
+        } catch (error) {
+            showError(error);
         }
     });
 

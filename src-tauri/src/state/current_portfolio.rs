@@ -30,8 +30,8 @@ impl<'deserialize, RT: Runtime> CommandArg<'deserialize, RT> for CurrentPortfoli
 impl CurrentPortfolio {
     pub fn with_tx<T>(
         &self,
-        f: impl FnOnce(&rusqlite::Transaction) -> Result<T, WishlezError>,
+        runnable: impl FnOnce(&rusqlite::Transaction) -> Result<T, WishlezError>,
     ) -> Result<T, WishlezError> {
-        self.0.lock().unwrap().with_tx(f)
+        self.0.lock().unwrap().with_tx(runnable)
     }
 }

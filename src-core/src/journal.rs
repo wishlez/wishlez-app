@@ -26,13 +26,15 @@ pub fn create_journal(
     let resolve: Result<Vec<_>, WishlezError> = request
         .transactions
         .into_iter()
-        .map(|mut t| {
-            t.journal_id = Option::from(id.clone());
-            t.id = Some(
-                t.id.clone()
+        .map(|mut transaction| {
+            transaction.journal_id = Option::from(id.clone());
+            transaction.id = Some(
+                transaction
+                    .id
+                    .clone()
                     .unwrap_or_else(|| uuid::Uuid::now_v7().to_string()),
             );
-            super::transaction::update_transaction(tx, t)
+            super::transaction::update_transaction(tx, transaction)
         })
         .collect();
     resolve?;

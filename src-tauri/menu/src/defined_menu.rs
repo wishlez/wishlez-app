@@ -45,8 +45,8 @@ impl DefinedMenu {
                     } => {
                         let mut item_builder =
                             MenuItemBuilder::with_id(id.as_str(), label).enabled(enabled);
-                        if let Some(s) = shortcut {
-                            item_builder = item_builder.accelerator(s);
+                        if let Some(shortcut) = shortcut {
+                            item_builder = item_builder.accelerator(shortcut);
                         }
                         let item = item_builder.build(app)?;
                         let sub = sub.item(&item);

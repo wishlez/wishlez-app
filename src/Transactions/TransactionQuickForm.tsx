@@ -47,8 +47,8 @@ export const TransactionQuickForm: FC<TransactionQuickFormProps> = (props) => {
 
     const accountId = watch('accountId');
     const action = watch('action');
-    const userAccounts = accounts.filter((a) => !a.isBuiltIn);
-    const toAccounts = userAccounts.filter((a) => a.id !== accountId);
+    const userAccounts = accounts.filter((account) => !account.isBuiltIn);
+    const toAccounts = userAccounts.filter((account) => account.id !== accountId);
 
     useEffect(() => {
         invoke<Account[]>('read_accounts').then(setAccounts).catch(showError);
@@ -57,8 +57,8 @@ export const TransactionQuickForm: FC<TransactionQuickFormProps> = (props) => {
     const onSubmit = handleSubmit(async (values) => {
         try {
             await props.onSubmit(values);
-        } catch (e) {
-            showError(e);
+        } catch (error) {
+            showError(error);
         }
     });
 

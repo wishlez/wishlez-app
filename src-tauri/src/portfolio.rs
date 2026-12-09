@@ -37,10 +37,10 @@ impl Portfolio {
 
     pub fn with_tx<T>(
         &mut self,
-        f: impl FnOnce(&rusqlite::Transaction) -> Result<T, WishlezError>,
+        runnable: impl FnOnce(&rusqlite::Transaction) -> Result<T, WishlezError>,
     ) -> Result<T, WishlezError> {
         let tx = self.conn.transaction()?;
-        let result = f(&tx)?;
+        let result = runnable(&tx)?;
         tx.commit()?;
 
         Ok(result)

@@ -18,7 +18,7 @@ impl<Item: WithOpeningBalance> MapOpeningBalance for Item {
         let journal = match read_journal(tx, self.account_id().to_string()) {
             Ok(journal) => Some(journal),
             Err(rusqlite::Error::QueryReturnedNoRows) => None,
-            Err(e) => return Err(e),
+            Err(error) => return Err(error),
         };
 
         if let Some(journal) = journal {

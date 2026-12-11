@@ -38,6 +38,7 @@ pub const SELECT_TRANSACTIONS_OF_JOURNAL: &str =
     include_str!("sql/select_transactions_of_journal.sql");
 pub const SELECT_TRANSACTIONS_WITHOUT_JOURNAL: &str =
     include_str!("sql/select_transactions_without_journal.sql");
+pub const SELECT_MATCHING_TRANSACTIONS: &str = include_str!("sql/select_matching_transactions.sql");
 pub const SELECT_TRANSACTIONS_OF_TAGS: &str = include_str!("sql/select_transactions_of_tags.sql");
 
 pub const INSERT_TRANSACTION_TAG: &str = include_str!("sql/insert_transaction_tag.sql");

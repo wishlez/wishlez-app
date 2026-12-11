@@ -19,4 +19,5 @@ export const usePortfolioNav = (): void => {
     usePortfolioMenuEvent(PortfolioMenuEvent.tag_list, handleEvent);
     usePortfolioMenuEvent(PortfolioMenuEvent.transaction_create, handleEvent);
     usePortfolioMenuEvent(PortfolioMenuEvent.transaction_list, handleEvent);
+    usePortfolioMenuEvent(PortfolioMenuEvent.transaction_reconcile, handleEvent);
 };

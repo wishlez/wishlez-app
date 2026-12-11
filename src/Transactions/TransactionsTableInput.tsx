@@ -6,6 +6,7 @@ import {Transaction} from '@/components/types/Transaction.ts';
 import {Button} from '@/components/ui/button.tsx';
 import {ContextMenuItem} from '@/components/ui/context-menu.tsx';
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog.tsx';
+import {toCreateOrUpdateTransactionRequest} from '@/src/Transactions/toCreateOrUpdateTransactionRequest.ts';
 import {TransactionEntryForm, TransactionEntryFormValues} from '@/src/Transactions/TransactionEntryForm.tsx';
 import {TransactionsPicker} from '@/src/Transactions/TransactionsPicker.tsx';
 import {TransactionsTable} from '@/src/Transactions/TransactionsTable.tsx';
@@ -19,16 +20,6 @@ export type TransactionsTableInputProps = {
     onChange: (value: CreateOrUpdateTransactionRequest[]) => void;
     onSavedRowDelete?: (row: CreateOrUpdateTransactionRequest) => Promise<boolean>;
 };
-
-const toCreateOrUpdateTransactionRequest = (transaction: Transaction): CreateOrUpdateTransactionRequest => ({
-    id: transaction.id,
-    description: transaction.description,
-    amount: transaction.amount,
-    date: transaction.date,
-    accountId: transaction.accountId,
-    journalId: transaction.journalId,
-    approvedTags: transaction.tags ?? []
-});
 
 export const TransactionsTableInput: FC<TransactionsTableInputProps> = (props) => {
     const {t} = useTranslation();

@@ -1,12 +1,11 @@
 import {Layout} from '@/components/Layout.tsx';
-import {quickReconcileTransaction} from '@/components/quickReconcileTransaction.ts';
-import {CreateOrUpdateJournalRequest} from '@/components/types/CreateOrUpdateJournalRequest.ts';
 import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/components/ui/tabs.tsx';
 import {useNavParent} from '@/components/useNavParent.ts';
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
+import {toQuickTransaction} from '@/src/Transactions/toQuickTransaction.ts';
 import {TransactionDetailedForm} from '@/src/Transactions/TransactionDetailedForm.tsx';
 import {TransactionQuickForm} from '@/src/Transactions/TransactionQuickForm.tsx';
-import {invoke} from '@tauri-apps/api/core';
+import {useCreateTransaction} from '@/src/Transactions/useCreateTransaction.ts';
 import {FC} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useNavigate, useSearchParams} from 'react-router';
@@ -18,6 +17,7 @@ export const TransactionCreate: FC = () => {
     const navParent = useNavParent(parent);
     const [params] = useSearchParams();
     const accountId = params.get('accountId') ?? undefined;
+    const createTransaction = useCreateTransaction(() => navigate(navParent));
 
     return (
         <Tabs defaultValue={'simple'}>
@@ -34,25 +34,18 @@ export const TransactionCreate: FC = () => {
                 <TabsContent value={'simple'}>
                     <TransactionQuickForm
                         submitButtonText={t('transactions.create_transaction')}
-                        onSubmit={async (values) => {
-                            await quickReconcileTransaction(values);
-                            navigate(navParent);
-                        }}
+                        onSubmit={(values) => createTransaction(toQuickTransaction(values))}
                         defaultValues={{accountId}}
                     />
                 </TabsContent>
                 <TabsContent value={'detailed'}>
                     <TransactionDetailedForm
                         submitButtonText={t('transactions.create_transaction')}
-                        onSubmit={async (values) => {
-                            const request: CreateOrUpdateJournalRequest = {
-                                id: null,
-                                description: values.description,
-                                transactions: values.transactions
-                            };
-                            await invoke('create_journal', {request});
-                            navigate(navParent);
-                        }}
+                        onSubmit={(values) => createTransaction({
+                            id: null,
+                            description: values.description,
+                            transactions: values.transactions
+                        })}
                     />
                 </TabsContent>
             </Layout>

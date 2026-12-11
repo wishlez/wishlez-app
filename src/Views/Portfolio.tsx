@@ -12,6 +12,7 @@ import {Tags} from '@/src/Tags/Tags.tsx';
 import {TransactionEdit} from '@/src/Transactions/TransactionEdit.tsx';
 import {TransactionEntryEdit} from '@/src/Transactions/TransactionEntryEdit.tsx';
 import {TransactionCreate} from '@/src/Transactions/TransactionCreate.tsx';
+import {TransactionReconcile} from '@/src/Transactions/TransactionReconcile.tsx';
 import {Transactions} from '@/src/Transactions/Transactions.tsx';
 import {FC} from 'react';
 import {Route, Routes} from 'react-router';
@@ -35,6 +36,7 @@ export const Portfolio: FC = () => {
                 {/**/}
                 <Route path={`/${PortfolioMenuEvent.transaction_list}`} element={<Transactions/>}/>
                 <Route path={`/${PortfolioMenuEvent.transaction_create}`} element={<TransactionCreate/>}/>
+                <Route path={`/${PortfolioMenuEvent.transaction_reconcile}`} element={<TransactionReconcile/>}/>
                 <Route path={`/${PortfolioMenuEvent.transaction_entry_edit}/:id`} element={<TransactionEntryEdit/>}/>
                 <Route path={`/${PortfolioMenuEvent.transaction_edit}/:id`} element={<TransactionEdit/>}/>
             </Routes>

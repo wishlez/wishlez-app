@@ -74,8 +74,7 @@
         {
           "type": "item",
           "id": "transaction_reconcile",
-          "label": "Reconcile...",
-          "enabled": false
+          "label": "Reconcile..."
         }
       ]
     },

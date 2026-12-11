@@ -38,6 +38,24 @@ pub fn read_transactions_without_journal(
     Ok(transactions)
 }
 
+pub fn read_matching_transactions(
+    tx: &rusqlite::Transaction,
+    date: String,
+    amount: i64,
+) -> Result<Vec<Transaction>, WishlezError> {
+    let mut stmt = tx.prepare(SELECT_MATCHING_TRANSACTIONS)?;
+    let transactions = stmt
+        .query_map(
+            named_params! { ":date": &date, ":amount": &amount },
+            |row| Transaction::try_from(row),
+        )?
+        .collect::<Result<Vec<Transaction>, _>>()?
+        .map_tags(tx)?
+        .map_account(tx)?;
+
+    Ok(transactions)
+}
+
 pub fn read_transaction(
     tx: &rusqlite::Transaction,
     id: String,

@@ -1,4 +1,3 @@
-import {QuickReconcile, QuickReconcileSchema} from '@/components/quickReconcileTransaction.ts';
 import {showError, toCode} from '@/components/showError.ts';
 import {Account} from '@/components/types/Account.ts';
 import {Button} from '@/components/ui/button.tsx';
@@ -8,6 +7,7 @@ import {Input} from '@/components/ui/input.tsx';
 import {Separator} from '@/components/ui/separator.tsx';
 import {ToggleGroup, ToggleGroupItem} from '@/components/ui/toggle-group.tsx';
 import {AccountSelect} from '@/src/Accounts/AccountSelect.tsx';
+import {QuickReconcile, QuickReconcileSchema} from '@/src/Transactions/QuickReconcileSchema.ts';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {invoke} from '@tauri-apps/api/core';
 import {FC, useEffect, useState} from 'react';

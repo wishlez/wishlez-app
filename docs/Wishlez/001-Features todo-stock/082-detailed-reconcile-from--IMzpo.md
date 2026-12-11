@@ -22,3 +22,7 @@ Counterpart to quick reconcile. On an unbalanced transaction, the context menu g
 
 - Whether it also gets a menu event / shortcut like Quick Reconcile.
 - Whether the detailed form can add more existing unbalanced transactions to the same journal.
+
+## Notes
+
+- The "Reconcile..." menu item now opens the sequential reconcile page (see "Sequential reconcile page"), so this card covers only the per-transaction context-menu entry that opens the detailed form. The page's "Reconcile with transactions" option covers adding other unbalanced transactions to the same journal.

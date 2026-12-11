@@ -32,3 +32,4 @@ Every place that shows a transaction table gets the same filters: a search box, 
 - Whether filter state is kept per window or per page.
 - How it combines with the existing all / untagged / uncategorized filter on the account page.
 - Overlap with "Add tag, merchant and date range filtering" under Reports: same controls, different surface. Share the component if both are built.
+- Whether the Reconcile page's matches table should also offer an "add more" button using `TransactionsPicker` once it has search (from the done Sequential reconcile page).

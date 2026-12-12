@@ -10,8 +10,8 @@ import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
 import {usePortfolioNavToggle} from '@/components/usePortfolioNavToggle.ts';
 import {TransactionAccounts} from '@/src/Transactions/TransactionAccounts.tsx';
 import {TransactionAmount} from '@/src/Transactions/TransactionAmount.tsx';
-import {TransactionRow} from '@/src/Transactions/TransactionRow.ts';
 import {TransactionFilters} from '@/src/Transactions/TransactionFilters.tsx';
+import {TransactionRow} from '@/src/Transactions/TransactionRow.ts';
 import {TransactionRowWarning} from '@/src/Transactions/TransactionRowWarning.tsx';
 import {useDeleteTransaction} from '@/src/Transactions/useDeleteTransaction.ts';
 import {useFilteredTransactionRows} from '@/src/Transactions/useFilteredTransactions.ts';
@@ -112,6 +112,7 @@ export const Transactions: FC = () => {
     return (
         <Layout
             title={t('transactions.list_title')}
+            views={<TransactionFilters value={filter} onChange={setFilter} transactions={allEntries}/>}
             actions={
                 <Button variant={'link'} onClick={createTransaction}>
                     <IconPlus stroke={2}/>
@@ -119,7 +120,6 @@ export const Transactions: FC = () => {
                 </Button>
             }
         >
-            <TransactionFilters value={filter} onChange={setFilter} transactions={allEntries}/>
             <DataTable
                 columns={columns}
                 data={filteredRows}

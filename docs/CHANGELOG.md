@@ -2,6 +2,25 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0](https://github.com/wishlez/wishlez-app/compare/v0.3.0...v0.4.0) - 2026-12-12
+
+### Added
+
+- enable transactions filtering
+- add full reconciliation of transaction entries
+
+### Performance
+
+- consistently sort the transactions
+
+### Ci
+
+- enable github pages workflow
+
+### Style
+
+- use full variable names
+
 ## [0.3.0](https://github.com/wishlez/wishlez-app/compare/v0.2.0...v0.3.0) - 2026-12-08
 
 ### Added

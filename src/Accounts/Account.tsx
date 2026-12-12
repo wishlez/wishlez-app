@@ -8,8 +8,10 @@ import {Tabs, TabsList, TabsTrigger} from '@/components/ui/tabs.tsx';
 import {PortfolioMenuEvent} from '@/components/usePortfolioMenuEvent.ts';
 import {usePortfolioNavHandler} from '@/components/usePortfolioNavHandler.ts';
 import {usePortfolioNavPath} from '@/components/usePortfolioNavPath.ts';
+import {TransactionFilters} from '@/src/Transactions/TransactionFilters.tsx';
 import {TransactionsTable} from '@/src/Transactions/TransactionsTable.tsx';
 import {useDeleteTransaction} from '@/src/Transactions/useDeleteTransaction.ts';
+import {useFilteredTransactions} from '@/src/Transactions/useFilteredTransactions.ts';
 import {useQuickReconcile} from '@/src/Transactions/useQuickReconcile.ts';
 import {IconEdit, IconPlus, IconTrash} from '@tabler/icons-react';
 import {RowSelectionState} from '@tanstack/react-table';
@@ -38,8 +40,10 @@ export const Account: FC = () => {
         return true;
     }) ?? [];
 
+    const [filter, setFilter, filteredTransactions] = useFilteredTransactions(visibleTransactions);
+
     const balance = (account?.transactions?.reduce((sum, transaction) => sum + transaction.amount, 0) ?? 0) / 100;
-    const selected = visibleTransactions.find(transaction => rowSelection[transaction.id]);
+    const selected = filteredTransactions.find(transaction => rowSelection[transaction.id]);
     const transactionRow = selected ? {id: selected.id, journal: null, transactions: [selected]} : undefined;
 
     const loadAccount = useCallback(() => {
@@ -140,8 +144,9 @@ export const Account: FC = () => {
                     </div>
                 )}
             >
+                <TransactionFilters value={filter} onChange={setFilter} transactions={account.transactions ?? []} showAccountFilter={false}/>
                 <TransactionsTable
-                    transactions={visibleTransactions}
+                    transactions={filteredTransactions}
                     rowSelection={rowSelection}
                     onRowSelectionChange={setRowSelection}
                     onRowDoubleClick={editTransactionEntry}

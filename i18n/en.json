@@ -82,6 +82,13 @@
     "list_title": "Transactions",
     "untagged": "Untagged",
     "unbalanced": "Unbalanced",
+    "filters": {
+      "search": "Search description or amount",
+      "from": "From date",
+      "to": "To date",
+      "tags": "Tags",
+      "all_accounts": "All accounts"
+    },
     "add_transaction": "Add Transaction",
     "add_existing_transactions": "Add Existing Transactions",
     "create_transaction": "Create Transaction",

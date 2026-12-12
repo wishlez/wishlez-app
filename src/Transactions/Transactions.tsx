@@ -11,8 +11,10 @@ import {usePortfolioNavToggle} from '@/components/usePortfolioNavToggle.ts';
 import {TransactionAccounts} from '@/src/Transactions/TransactionAccounts.tsx';
 import {TransactionAmount} from '@/src/Transactions/TransactionAmount.tsx';
 import {TransactionRow} from '@/src/Transactions/TransactionRow.ts';
+import {TransactionFilters} from '@/src/Transactions/TransactionFilters.tsx';
 import {TransactionRowWarning} from '@/src/Transactions/TransactionRowWarning.tsx';
 import {useDeleteTransaction} from '@/src/Transactions/useDeleteTransaction.ts';
+import {useFilteredTransactionRows} from '@/src/Transactions/useFilteredTransactions.ts';
 import {useQuickReconcile} from '@/src/Transactions/useQuickReconcile.ts';
 import {IconPlus} from '@tabler/icons-react';
 import {createColumnHelper, RowSelectionState} from '@tanstack/react-table';
@@ -61,7 +63,9 @@ export const Transactions: FC = () => {
         })
     ]), [t]);
 
-    const selected = transactions.find(row => rowSelection[row.id]);
+    const [filter, setFilter, filteredRows] = useFilteredTransactionRows(transactions);
+    const allEntries = useMemo(() => transactions.flatMap(row => row.transactions), [transactions]);
+    const selected = filteredRows.find(row => rowSelection[row.id]);
 
     const createTransaction = usePortfolioNavHandler(PortfolioMenuEvent.transaction_create);
 
@@ -115,9 +119,10 @@ export const Transactions: FC = () => {
                 </Button>
             }
         >
+            <TransactionFilters value={filter} onChange={setFilter} transactions={allEntries}/>
             <DataTable
                 columns={columns}
-                data={transactions}
+                data={filteredRows}
                 getRowId={row => row.id}
                 rowSelection={rowSelection}
                 onRowSelectionChange={setRowSelection}

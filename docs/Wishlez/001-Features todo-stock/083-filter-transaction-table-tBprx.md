@@ -14,18 +14,19 @@ activity:
 ---
 Every place that shows a transaction table gets the same filters: a search box, a date filter and a tag filter. This includes the transactions page, the account page and the transaction picker (`TransactionsPicker.tsx`, used for selecting multiple transactions), which currently has no search.
 
-- [ ] Search box: matches the description and the amount
-- [ ] Date filter: a from/to range
-- [ ] Tag filter: one or more tags
-- [ ] Account filter: shown only on tables that mix accounts (hidden on the account page)
-- [ ] Build the filter bar into the shared transaction table component, so every table gets it without extra wiring
-- [ ] Check the transactions page, the account page and `TransactionsPicker` each get the filters
+- [x] Search box: matches the description, the amount and the date (Fuse.js fuzzy search)
+- [x] Date filter: a from/to range, using the shadcn calendar in a popover (`DateInput`)
+- [x] Tag filter: one or more tags
+- [x] Account filter: shown only on tables that mix accounts (hidden on the account page)
+- [x] Build the filters as a separate `TransactionFilters` bar plus a `useFilteredTransactions` hook, so any table can plug them in
+- [x] Check the transactions page, the account page and `TransactionsPicker` each get the filters
+- [ ] Reconcile matches table gets the filters (see decision points)
 
 ## Decided
 
 - Filtering runs in the frontend over the loaded rows.
-- The search matches the description and the amount.
-- The filter bar is part of the transaction table, so it appears wherever the table is used.
+- The search is fuzzy (Fuse.js) over the description, the amount and the date.
+- The filter bar is a separate component and hook, `[filters, setFilters, filteredTransactions] = useFilteredTransactions(transactions)`, used next to the table rather than inside it.
 
 ## Decision points
 

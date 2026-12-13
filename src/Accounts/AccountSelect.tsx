@@ -11,10 +11,11 @@ type AccountSelectProps = {
     accounts: Account[];
     value: string | null;
     onChange: (value: string) => void;
+    className?: string;
 }
 
 export const AccountSelect: FC<AccountSelectProps> = (props) => (
-    <Field data-invalid={!!props.error}>
+    <Field data-invalid={!!props.error} className={props.className}>
         <FieldLabel>{props.label}</FieldLabel>
         <Select
             items={props.accounts.map((account) => ({value: account.id, label: account.name}))}

@@ -17,6 +17,14 @@
           "type": "separator"
         },
         {
+          "type": "item",
+          "id": "file_import_transactions",
+          "label": "Import Transactions..."
+        },
+        {
+          "type": "separator"
+        },
+        {
           "type": "predefined",
           "kind": "close"
         },

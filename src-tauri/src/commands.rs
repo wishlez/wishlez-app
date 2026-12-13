@@ -40,6 +40,7 @@ macro_rules! extend_core_commands {
             $crate::commands::read_transactions_without_journal,
             $crate::commands::read_matching_transactions,
             $crate::commands::read_transaction,
+            $crate::commands::create_transactions,
             $crate::commands::update_transaction,
             $crate::commands::delete_transaction,
             $($extra),*
@@ -73,5 +74,6 @@ core_command!(
     transaction::read_matching_transactions(date: String, amount: i64) -> Vec<Transaction>
 );
 core_command!(transaction::read_transaction(id: String) -> Transaction);
+core_command!(transaction::create_transactions(request: Vec<CreateOrUpdateTransactionRequest>) -> ());
 core_command!(transaction::update_transaction(request: CreateOrUpdateTransactionRequest) -> ());
 core_command!(transaction::delete_transaction(id: String) -> ());

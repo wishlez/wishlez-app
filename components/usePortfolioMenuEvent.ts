@@ -28,6 +28,7 @@ export const PortfolioMenuEvent: {
     transaction_delete: 'transaction_delete',
     transaction_quick_reconcile: 'transaction_quick_reconcile',
     transaction_reconcile: 'transaction_reconcile',
+    file_import_transactions: 'file_import_transactions',
     //
     open_file_launcher: 'open_file_launcher',
     open_about: 'open_about',

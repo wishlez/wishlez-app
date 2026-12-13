@@ -4,6 +4,7 @@
 pub enum MenuId {
     FileCreate,
     FileOpen,
+    FileImportTransactions,
     //
     AccountList,
     AccountCreate,

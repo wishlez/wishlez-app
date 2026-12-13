@@ -15,8 +15,8 @@ type DataTableProps<TData extends RowData> = {
     columns: ColumnDef<DataTableFeatures, TData>[];
     data: TData[];
     getRowId: (row: TData) => string;
-    rowSelection: RowSelectionState;
-    onRowSelectionChange: OnChangeFn<RowSelectionState>;
+    rowSelection?: RowSelectionState;
+    onRowSelectionChange?: OnChangeFn<RowSelectionState>;
     onRowDoubleClick?: (row: TData) => void;
     rowMenu?: (row: TData) => ReactNode;
     multiRowSelection?: boolean;

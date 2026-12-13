@@ -24,7 +24,9 @@
     "code_0014": "Amount must be greater than zero",
     "code_0015": "An account is required",
     "code_0016": "Add at least one transaction",
-    "code_0017": "The total must be zero"
+    "code_0017": "The total must be zero",
+    "code_0018": "Select a column",
+    "code_0019": "Amount must be a number"
   },
   "accounts": {
     "list_title": "Accounts",
@@ -149,6 +151,22 @@
     "delete_entries_success_other": "Transaction \"{{description}}\" has been deleted successfully along with {{count}} entries.",
     "detach_title": "Remove from transaction",
     "detach_confirmation": "\"{{description}}\" will be removed from this transaction now and become a unbalanced entry. Continue?"
+  },
+  "import": {
+    "title": "Import Transactions",
+    "row_error": "Row {{row}}: {{message}}",
+    "open": "Open CSV",
+    "hint": "Open a CSV file to import transactions",
+    "hint_detail": "Ensure that the CSV file has a header and is properly formatted with equal numbers of columns in all rows.",
+    "description_column": "Description",
+    "date_column": "Date",
+    "date_format": "Date format",
+    "amount_column": "Amount",
+    "column_placeholder": "Select a column",
+    "target_account": "Target account",
+    "button": "Import",
+    "success_one": "Imported {{count}} transaction.",
+    "success_other": "Imported {{count}} transactions."
   },
   "launcher": {
     "create": "Create",

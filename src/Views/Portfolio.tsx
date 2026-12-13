@@ -5,13 +5,14 @@ import {Account} from '@/src/Accounts/Account.tsx';
 import {AccountCreate} from '@/src/Accounts/AccountCreate.tsx';
 import {AccountEdit} from '@/src/Accounts/AccountEdit.tsx';
 import {Accounts} from '@/src/Accounts/Accounts.tsx';
+import {ImportTransactions} from '@/src/Import/ImportTransactions.tsx';
 import {Overview} from '@/src/Portfolio/Overview.tsx';
 import {TagCreate} from '@/src/Tags/TagCreate.tsx';
 import {TagEdit} from '@/src/Tags/TagEdit.tsx';
 import {Tags} from '@/src/Tags/Tags.tsx';
+import {TransactionCreate} from '@/src/Transactions/TransactionCreate.tsx';
 import {TransactionEdit} from '@/src/Transactions/TransactionEdit.tsx';
 import {TransactionEntryEdit} from '@/src/Transactions/TransactionEntryEdit.tsx';
-import {TransactionCreate} from '@/src/Transactions/TransactionCreate.tsx';
 import {TransactionReconcile} from '@/src/Transactions/TransactionReconcile.tsx';
 import {Transactions} from '@/src/Transactions/Transactions.tsx';
 import {FC} from 'react';
@@ -37,6 +38,7 @@ export const Portfolio: FC = () => {
                 <Route path={`/${PortfolioMenuEvent.transaction_list}`} element={<Transactions/>}/>
                 <Route path={`/${PortfolioMenuEvent.transaction_create}`} element={<TransactionCreate/>}/>
                 <Route path={`/${PortfolioMenuEvent.transaction_reconcile}`} element={<TransactionReconcile/>}/>
+                <Route path={`/${PortfolioMenuEvent.file_import_transactions}`} element={<ImportTransactions/>}/>
                 <Route path={`/${PortfolioMenuEvent.transaction_entry_edit}/:id`} element={<TransactionEntryEdit/>}/>
                 <Route path={`/${PortfolioMenuEvent.transaction_edit}/:id`} element={<TransactionEdit/>}/>
             </Routes>

@@ -20,7 +20,7 @@ Every place that shows a transaction table gets the same filters: a search box, 
 - [x] Account filter: shown only on tables that mix accounts (hidden on the account page)
 - [x] Build the filters as a separate `TransactionFilters` bar plus a `useFilteredTransactions` hook, so any table can plug them in
 - [x] Check the transactions page, the account page and `TransactionsPicker` each get the filters
-- [ ] Reconcile matches table gets the filters (see decision points)
+- [ ] Parked: Reconcile tables get the filters, only if they grow long enough to need them (the user is checking). Reconcile already uses `TransactionsTable`; it would just need `useFilteredTransactions` and `TransactionFilters` wired in. Open questions: which of the two tables (`TransactionReconcile.tsx` lines 89 and 126), and where the bar goes on the stepper page
 
 ## Decided
 

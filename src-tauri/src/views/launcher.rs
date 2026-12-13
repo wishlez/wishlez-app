@@ -15,7 +15,7 @@ fn open_launcher(app: &AppHandle) -> tauri::Result<()> {
         WebviewWindowBuilder::new(app, LAUNCHER, WebviewUrl::App("src/launcher.html".into()))
             .title("Wishlez")
             .inner_size(800.0, 600.0)
-            .min_inner_size(320.0, 480.0)
+            .min_inner_size(800.0, 600.0)
             .build()?;
 
     let menu = Arc::new(LauncherMenu::new(app)?);

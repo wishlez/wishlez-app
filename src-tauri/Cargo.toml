@@ -1,6 +1,6 @@
 [package]
 name = "wishlez-tauri"
-version = "0.1.0"
+version.workspace = true
 description = "Wishlez - A Personal Finance Management Application"
 authors = ["Gopikirshna Sathyamurthy"]
 edition = "2024"

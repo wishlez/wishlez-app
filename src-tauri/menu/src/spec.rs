@@ -7,9 +7,18 @@ pub struct Menu {
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MenuRole {
+    Window,
+    Help,
+}
+
+#[derive(Deserialize)]
 pub struct Section {
     pub title: String,
     pub entries: Vec<Entry>,
+    #[serde(default)]
+    pub role: Option<MenuRole>,
 }
 
 #[derive(Deserialize)]
@@ -33,6 +42,12 @@ pub enum Entry {
 pub enum PredefinedKind {
     Close,
     Quit,
+    Undo,
+    Redo,
+    Cut,
+    Copy,
+    Paste,
+    SelectAll,
 }
 
 fn yes() -> bool {

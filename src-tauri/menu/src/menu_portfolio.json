@@ -17,20 +17,47 @@
           "type": "separator"
         },
         {
-          "type": "item",
-          "id": "file_open_launcher",
-          "label": "Open Launcher"
-        },
-        {
-          "type": "separator"
-        },
-        {
           "type": "predefined",
           "kind": "close"
         },
         {
           "type": "predefined",
           "kind": "quit"
+        }
+      ]
+    },
+    {
+      "title": "Edit",
+      "entries": [
+        {
+          "type": "predefined",
+          "kind": "undo"
+        },
+        {
+          "type": "predefined",
+          "kind": "redo"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "predefined",
+          "kind": "cut"
+        },
+        {
+          "type": "predefined",
+          "kind": "copy"
+        },
+        {
+          "type": "predefined",
+          "kind": "paste"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "predefined",
+          "kind": "select_all"
         }
       ]
     },
@@ -137,6 +164,28 @@
           "enabled": false
         }
       ]
+    },
+    {
+      "title": "Window",
+      "entries": [
+        {
+          "type": "item",
+          "id": "open_file_launcher",
+          "label": "Open Launcher"
+        }
+      ],
+      "role": "window"
+    },
+    {
+      "title": "Help",
+      "entries": [
+        {
+          "type": "item",
+          "id": "open_about",
+          "label": "About Wishlez"
+        }
+      ],
+      "role": "help"
     }
   ]
 }

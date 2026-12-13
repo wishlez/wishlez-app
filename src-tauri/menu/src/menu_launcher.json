@@ -21,6 +21,28 @@
           "kind": "quit"
         }
       ]
+    },
+    {
+      "title": "Window",
+      "entries": [
+        {
+          "type": "item",
+          "id": "open_file_launcher",
+          "label": "Open Launcher"
+        }
+      ],
+      "role": "window"
+    },
+    {
+      "title": "Help",
+      "entries": [
+        {
+          "type": "item",
+          "id": "open_about",
+          "label": "About Wishlez"
+        }
+      ],
+      "role": "help"
     }
   ]
 }

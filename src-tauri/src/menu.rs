@@ -1,3 +1,4 @@
+use crate::views::about;
 use crate::views::launcher;
 use std::sync::Mutex;
 use tauri::{AppHandle, Emitter, Manager, menu::MenuEvent};
@@ -16,8 +17,13 @@ impl ActiveWindow {
 }
 
 pub fn handle_event(app: &AppHandle, event: MenuEvent) {
-    if event.id().as_ref() == MenuId::FileOpenLauncher.as_str() {
+    if event.id().as_ref() == MenuId::OpenFileLauncher.as_str() {
         launcher::open(app);
+        return;
+    }
+
+    if event.id().as_ref() == MenuId::OpenAbout.as_str() {
+        about::open(app);
         return;
     }
 

@@ -4,7 +4,6 @@
 pub enum MenuId {
     FileCreate,
     FileOpen,
-    FileOpenLauncher,
     //
     AccountList,
     AccountCreate,
@@ -22,6 +21,9 @@ pub enum MenuId {
     TransactionDelete,
     TransactionQuickReconcile,
     TransactionReconcile,
+    //
+    OpenFileLauncher,
+    OpenAbout,
 }
 
 impl MenuId {

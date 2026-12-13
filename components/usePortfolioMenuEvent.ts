@@ -11,7 +11,6 @@ export const PortfolioMenuEvent: {
 } = {
     file_create: 'file_create',
     file_open: 'file_open',
-    file_open_launcher: 'file_open_launcher',
     //
     account_list: 'account_list',
     account_create: 'account_create',
@@ -29,6 +28,9 @@ export const PortfolioMenuEvent: {
     transaction_delete: 'transaction_delete',
     transaction_quick_reconcile: 'transaction_quick_reconcile',
     transaction_reconcile: 'transaction_reconcile',
+    //
+    open_file_launcher: 'open_file_launcher',
+    open_about: 'open_about',
     //
     account_details: 'account_details',
     transaction_entry_edit: 'transaction_entry_edit',

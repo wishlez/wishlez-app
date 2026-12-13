@@ -1,6 +1,7 @@
 use crate::{menu, state};
 use tauri::Manager;
 
+pub mod about;
 pub mod launcher;
 pub mod portfolio;
 
@@ -35,6 +36,11 @@ pub fn handle_event(window: &tauri::Window, event: &tauri::WindowEvent) {
                 if let Some(Err(err)) = result {
                     eprintln!("Failed to set menu: {:?}", err);
                 }
+            }
+        }
+        tauri::WindowEvent::Focused(false) if window.label() == about::ABOUT => {
+            if let Err(error) = window.close() {
+                eprintln!("Failed to close about window: {error}");
             }
         }
         tauri::WindowEvent::Destroyed if window.label().starts_with("portfolio-") => {

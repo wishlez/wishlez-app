@@ -1,7 +1,7 @@
-import {defineConfig} from 'vite';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import process from 'node:process';
-import tailwindcss from '@tailwindcss/vite';
+import {defineConfig} from 'vite';
 
 const host = process.env.TAURI_DEV_HOST;
 
@@ -33,7 +33,8 @@ export default defineConfig(() => ({
         rolldownOptions: {
             input: {
                 portfolio: 'src/portfolio.html',
-                launcher: 'src/launcher.html'
+                launcher: 'src/launcher.html',
+                about: 'src/about.html'
             }
         }
     }

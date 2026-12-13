@@ -19,7 +19,7 @@ Config lives in `release-plz.toml` (git-only, no publish).
 - Scope by commits, not crate code: a root `wishlez` package (stub lib `cargo_stub.rs`, `publish = false`) so frontend-only commits count. The other crates (`wishlez-core`, `wishlez-menu`, `wishlez-tauri`) are `release = false`, with no `changelog_include`.
 - Single plain tag `vX.Y.Z` (release-plz's default for one public package); the baseline is `v0.1.0` on the first release commit.
 - The release-plz changelog and the version bump come from `release-plz update`; `commit_parsers` group feat/fix/perf.
-- The old `0.0.0` baseline and shared `[workspace.package]` version are dropped.
+- The old `0.0.0` baseline is dropped. The root `[workspace.package]` version is back: the root `wishlez` and `wishlez-tauri` inherit it, and `tauri.conf.json` has no `version`, so the About window's `getVersion()` shows the released version. `release-plz update` was confirmed to still bump it.
 
 ## Tasks
 
@@ -31,7 +31,7 @@ Config lives in `release-plz.toml` (git-only, no publish).
 
 ## Decision points
 
-- Keep `tauri.conf.json` and `package.json` versions in sync with `Cargo.toml`? release-plz doesn't touch them.
+- Keep `package.json` in sync with `Cargo.toml`? release-plz doesn't touch it (`tauri.conf.json` is now covered by inheritance).
 - Run locally or in CI?
 - `perf:` bumps a patch (observed: `perf: track accounts...` produced `0.1.1`); keep as is.
 - `features_always_increment_minor = true`: by default release-plz bumps a patch for `feat:` while the major version is `0`. With the option, `feat:` bumps minor (observed: `feat: add account opening balance` produced `0.2.0`).

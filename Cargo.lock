@@ -4649,7 +4649,7 @@ dependencies = [
 
 [[package]]
 name = "wishlez"
-version = "0.4.0"
+version = "0.5.0"
 
 [[package]]
 name = "wishlez-core"
@@ -4673,7 +4673,7 @@ dependencies = [
 
 [[package]]
 name = "wishlez-tauri"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "rusqlite",
  "serde",

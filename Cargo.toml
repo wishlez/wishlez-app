@@ -13,7 +13,7 @@ resolver = "3"
 members = ["src-core", "src-tauri", "src-tauri/menu"]
 
 [workspace.package]
-version = "0.4.0"
+version = "0.5.0"
 
 [workspace.dependencies]
 tauri = { version = "2", features = [] }

@@ -2,6 +2,21 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0](https://github.com/wishlez/wishlez-app/compare/v0.4.0...v0.5.0) - 2026-12-13
+
+### Added
+
+- implement transactions import form
+- add about page
+
+### Performance
+
+- enable text selection and editing options
+
+### Docs
+
+- update backlog
+
 ## [0.4.0](https://github.com/wishlez/wishlez-app/compare/v0.3.0...v0.4.0) - 2026-12-12
 
 ### Added
